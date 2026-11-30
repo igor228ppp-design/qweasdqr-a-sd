@@ -1,0 +1,22 @@
+# Пример списка для ./tv-clean.sh <IP> freeze lists/example.txt
+# Один пакет в строке, # — комментарий.
+# ВНИМАНИЕ: имена пакетов зависят от прошивки. Перед заморозкой получите свой
+# список: adb shell pm list packages > installed-all.txt — и оставьте только те,
+# что реально есть у вас. Этот файл — образец, а не готовый набор.
+
+# Рекомендации и реклама Google TV / Android TV
+com.google.android.tv.recommendations
+com.google.android.apps.tv.recommendations
+com.google.android.tungsten.setupwraith
+
+# Демо-контент для магазинов
+com.android.demomode
+
+# Аналитика и отчёты об ошибках
+com.google.android.tv.bugreportsender
+com.google.android.feedback
+
+# Лишние сервисы (пример для некоторых прошивок)
+com.android.printspooler
+com.google.android.syncadapters.calendar
+com.google.android.syncadapters.contacts
