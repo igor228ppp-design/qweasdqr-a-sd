@@ -747,19 +747,19 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 5,
     "tierLabel": "Т5-В",
-    "name": "Печать Тишины",
-    "st1": "+50 Маг • +12% КД",
-    "st2": "КД 7с: сало на мага",
-    "shape": "scythe",
+    "name": "Наплечник Стужи",
+    "st1": "+52 Маг • +8 Брони • +10% КД",
+    "st2": "КД 6с: ледяная волна + замедление!",
+    "shape": "spikes",
     "c1": [
-      192,
-      132,
-      252
+      56,
+      189,
+      248
     ],
     "c2": [
-      233,
-      213,
-      255
+      186,
+      230,
+      253
     ],
     "seed": 114,
     "nextIds": [
@@ -768,16 +768,16 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 50,
-      "cdrPct": 12
+      "magDmg": 52,
+      "armor": 8,
+      "cdrPct": 10
     },
     "skill": {
-      "type": "hex",
-      "cd": 7.0,
-      "targets": 1,
-      "dur": 1.6,
-      "power": 273,
-      "label": "Ветра контроля"
+      "type": "frostNova",
+      "cd": 6.0,
+      "dur": 2.8,
+      "power": 260,
+      "label": "Ледяная Волна"
     }
   },
   {
@@ -787,14 +787,14 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 6,
     "tierLabel": "Т6-В ★",
-    "name": "Посох Вихрей",
-    "st1": "+106 Маг • +18% КД",
-    "st2": "КД 6с: ветра! (РАЗВИЛКА)",
-    "shape": "scythe",
+    "name": "Панцирь Вьюги",
+    "st1": "+108 Маг • +14 Брони • +16% КД",
+    "st2": "Широкая волна льда! (РАЗВИЛКА)",
+    "shape": "spikes",
     "c1": [
-      168,
-      85,
-      247
+      34,
+      211,
+      238
     ],
     "c2": [
       250,
@@ -809,16 +809,16 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "magDmg": 106,
-      "cdrPct": 18
+      "magDmg": 108,
+      "armor": 14,
+      "cdrPct": 16
     },
     "skill": {
-      "type": "hex",
-      "cd": 6.0,
-      "targets": 1,
-      "dur": 1.6,
-      "power": 572,
-      "label": "Ветра контроля"
+      "type": "frostNova",
+      "cd": 5.0,
+      "dur": 3.2,
+      "power": 560,
+      "label": "Ледяная Волна"
     }
   },
   {
@@ -4183,9 +4183,9 @@ export const ITEMS_LIST = [
     "skill": {
       "type": "frostNova",
       "cd": 5.2,
-      "dur": 2.0,
+      "dur": 3.2,
       "power": 1880,
-      "label": "Ледяная Нова"
+      "label": "Ледяная Волна Стража"
     }
   },
   {
@@ -4222,9 +4222,9 @@ export const ITEMS_LIST = [
     "skill": {
       "type": "frostNova",
       "cd": 4.2,
-      "dur": 2.0,
+      "dur": 3.2,
       "power": 4000,
-      "label": "Ледяная Нова"
+      "label": "Ледяная Волна Стража"
     }
   },
   {
@@ -4259,9 +4259,9 @@ export const ITEMS_LIST = [
     "skill": {
       "type": "frostNova",
       "cd": 3.2,
-      "dur": 2.0,
+      "dur": 3.2,
       "power": 8600,
-      "label": "Ледяная Нова"
+      "label": "Ледяная Волна Стража"
     }
   },
   {

@@ -215,6 +215,19 @@ export default function ArenaCanvas({
         dy: 0,
       },
       slotSkills,
+      activeSkillSlot: -1,
+      handDamage: 0,
+      slotReport: [0, 1, 2, 3, 4, 5].map((idx) => {
+        const inst = idx < unlockedSlots ? equipped[idx] : null;
+        const it = inst ? ITEMS_BY_ID[inst.itemId] : null;
+        return it
+          ? { slotIndex: idx, itemId: it.id, star: inst.star || 0, dmg: 0, heal: 0, gold: 0 }
+          : null;
+      }),
+      frostWaves: [],
+      midEventSpawned: false,
+      shrine: null,
+      shrineBuff: false,
       enemies: [],
       heroBullets: [],
       enemyBullets: [],
@@ -338,9 +351,38 @@ export default function ArenaCanvas({
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerUp);
 
+    const buildDpsReport = () => {
+      const rows = [
+        {
+          key: 'hand',
+          label: 'Атака с руки Альтухи',
+          isHand: true,
+          dmg: Math.round(st.handDamage),
+          heal: 0,
+          gold: 0,
+        },
+      ];
+      for (const r of st.slotReport) {
+        if (!r) continue;
+        rows.push({
+          key: `slot_${r.slotIndex}`,
+          slotIndex: r.slotIndex,
+          itemId: r.itemId,
+          star: r.star,
+          dmg: Math.round(r.dmg),
+          heal: Math.round(r.heal),
+          gold: Math.round(r.gold),
+        });
+      }
+      return rows;
+    };
+
     // Helper functions inside simulation
     const addHeal = (amount, sourceIsSkill = false) => {
       if (amount <= 0) return;
+      if (sourceIsSkill && st.activeSkillSlot >= 0 && st.slotReport[st.activeSkillSlot]) {
+        st.slotReport[st.activeSkillSlot].heal += amount;
+      }
       const h = st.hero;
       const missing = st.stats.maxHp - h.hp;
       const toHp = Math.min(missing, amount);
@@ -369,9 +411,16 @@ export default function ArenaCanvas({
       }
     };
 
-    const dealDamageToEnemy = (e, rawDmg, isMagic = false, canCrit = false, labelOverride = null) => {
+    const dealDamageToEnemy = (
+      e,
+      rawDmg,
+      isMagic = false,
+      canCrit = false,
+      labelOverride = null,
+      slotOverride = undefined
+    ) => {
       if (!e || e.hp <= 0) return 0;
-      let dmg = rawDmg;
+      let dmg = rawDmg * (st.shrineBuff ? 1.35 : 1);
       let isCrit = false;
 
       if (canCrit && Math.random() * 100 < st.stats.critChance) {
@@ -386,7 +435,16 @@ export default function ArenaCanvas({
         dmg *= 100 / (100 + effArmor * 4);
       }
       dmg = Math.max(1, Math.round(dmg));
+      const actualDealt = Math.min(e.hp, dmg);
       e.hp -= dmg;
+
+      // Attribute damage to exact item slot or hand attack for Post-Wave DPS Meter!
+      const attribSlot = slotOverride !== undefined ? slotOverride : st.activeSkillSlot;
+      if (attribSlot >= 0 && st.slotReport[attribSlot]) {
+        st.slotReport[attribSlot].dmg += actualDealt;
+      } else if (attribSlot === -1) {
+        st.handDamage += actualDealt;
+      }
 
       // Lifesteal & Spellvamp
       if (!isMagic && st.stats.lifestealPct > 0) {
@@ -575,6 +633,7 @@ export default function ArenaCanvas({
                 goldEarned: Math.round(st.waveGold),
                 kills: st.kills,
                 droppedItems: st.droppedItems,
+                dpsReport: buildDpsReport(),
               });
             },
           });
@@ -586,6 +645,7 @@ export default function ArenaCanvas({
             goldEarned: Math.round(st.waveGold),
             kills: st.kills,
             droppedItems: st.droppedItems,
+            dpsReport: buildDpsReport(),
           });
         }
       }
@@ -752,6 +812,7 @@ export default function ArenaCanvas({
             r: 6,
             pierce: 2,
             life: 1.0,
+            slotIdx: slot.slotIndex,
           });
         }
         return true;
@@ -806,7 +867,9 @@ export default function ArenaCanvas({
             hitAny = true;
             dealDamageToEnemy(e, pwr + physScale * 1.25, sk.type === 'holyNova' || sk.type === 'sunPulse', true);
             if (sk.type === 'goldSlash') {
-              st.waveGold += 2 + Math.floor(wave * 0.4);
+              const gGain = 2 + Math.floor(wave * 0.4);
+              st.waveGold += gGain;
+              if (st.slotReport[slot.slotIndex]) st.slotReport[slot.slotIndex].gold += gGain;
             }
           }
         }
@@ -824,19 +887,32 @@ export default function ArenaCanvas({
             r: 11,
             pierce: 4,
             life: 1.1,
+            slotIdx: slot.slotIndex,
           });
         }
         return true;
       }
 
       if (sk.type === 'frostNova') {
-        st.rings.push({ x: h.x, y: h.y, r: 18, maxR: 220, color: '#38bdf8', alpha: 1, lw: 7 });
-        for (const e of living) {
-          if (Math.hypot(e.x - h.x, e.y - h.y) <= 225 + e.r) {
-            e.slowTimer = Math.max(e.slowTimer, sk.dur || 2.5);
-            dealDamageToEnemy(e, pwr + magScale * 1.2, true, false);
-          }
-        }
+        // Authentic Shiva's Guard expanding Arctic Frost Wave!
+        st.frostWaves.push({
+          x: h.x,
+          y: h.y,
+          r: 22,
+          maxR: 325,
+          speed: 370,
+          dmg: pwr + magScale * 1.3,
+          slowDur: sk.dur || 3.0,
+          slotIdx: slot.slotIndex,
+          hitIds: new Set(),
+        });
+        st.texts.push({
+          x: h.x,
+          y: h.y - 36,
+          txt: '❄️ ЛЕДЯНАЯ ВОЛНА!',
+          color: '#7dd3fc',
+          life: 0.9,
+        });
         return true;
       }
 
@@ -890,6 +966,7 @@ export default function ArenaCanvas({
             )
           );
           st.waveGold += bonusGold;
+          if (st.slotReport[slot.slotIndex]) st.slotReport[slot.slotIndex].gold += bonusGold;
           if (!t.isBoss) {
             t.hp = 0;
           } else {
@@ -1067,13 +1144,113 @@ export default function ArenaCanvas({
         }
       }
 
-      // Radiance Solar Burn Aura (`Уголь Пламени` -> `Сверхновая Солнечного Бога`)
+      // Solar Burn Aura (`Уголь Пламени` -> `Сверхновая Солнечного Бога`, Radiance-analog)
       if (st.stats.radianceDps > 0) {
         const rad = 215;
+        const radSlotIdx = st.slotReport.findIndex(
+          (r) => r && ITEMS_BY_ID[r.itemId]?.stats?.radianceDps > 0
+        );
         for (const e of st.enemies) {
           if (e.hp > 0 && Math.hypot(e.x - h.x, e.y - h.y) <= rad + e.r) {
-            e.hp -= st.stats.radianceDps * dt;
+            const tickDmg = st.stats.radianceDps * dt * (st.shrineBuff ? 1.35 : 1);
+            const dealt = Math.min(e.hp, tickDmg);
+            e.hp -= tickDmg;
+            if (radSlotIdx >= 0) st.slotReport[radSlotIdx].dmg += dealt;
           }
+        }
+      }
+
+      // Mid-Wave Mini-Event (~19s into wave): Treasure Goblin Thief OR Power Shrine!
+      if (!st.midEventSpawned && st.elapsed >= 19 && st.timeLeft > 14) {
+        st.midEventSpawned = true;
+        if (Math.random() < 0.52) {
+          // Event A: Золотой Вор-Гоблин!
+          const gx = h.x < WORLD_W / 2 ? WORLD_W - 70 : 70;
+          const gy = 110 + Math.random() * (WORLD_H - 220);
+          const gobHp = Math.round(95 * Math.pow(1.26, wave - 1) * diffCfg.hpMult);
+          st.enemies.push({
+            id: Math.random(),
+            kind: 'goblinThief',
+            isBoss: false,
+            isGoblin: true,
+            x: gx,
+            y: gy,
+            r: 17,
+            color: '#facc15',
+            hp: gobHp,
+            maxHp: gobHp,
+            speed: 142,
+            dmg: 0,
+            armor: 0,
+            castCd: 99,
+            hitCd: 99,
+            stunTimer: 0,
+            hexTimer: 0,
+            slowTimer: 0,
+            escapeTimer: 9.5,
+            maxEscape: 9.5,
+            wanderAng: Math.random() * Math.PI * 2,
+            goldVal: Math.round(22 + wave * 8),
+          });
+          st.texts.push({
+            x: h.x,
+            y: h.y - 54,
+            txt: '💰 ПОЯВИЛСЯ ЗОЛОТОЙ ВОР! УСПЕЙ СЛИТЬ ЗА 9 СЕК!',
+            color: '#fde047',
+            life: 2.2,
+            big: true,
+          });
+        } else {
+          // Event B: Святилище Мощи на полу!
+          const sx = Math.max(150, Math.min(WORLD_W - 150, WORLD_W / 2 + (Math.random() - 0.5) * 320));
+          const sy = Math.max(150, Math.min(WORLD_H - 150, WORLD_H / 2 + (Math.random() - 0.5) * 240));
+          st.shrine = { x: sx, y: sy, r: 84, charge: 0, need: 2.8, life: 15 };
+          st.texts.push({
+            x: sx,
+            y: sy - 42,
+            txt: '⛩️ СВЯТИЛИЩЕ! ПРОСТОЙ В КРУГЕ 3 СЕК!',
+            color: '#67e8f9',
+            life: 2.3,
+            big: true,
+          });
+        }
+      }
+
+      // Tick active Shrine circle
+      if (st.shrine) {
+        st.shrine.life -= dt;
+        if (Math.hypot(h.x - st.shrine.x, h.y - st.shrine.y) <= st.shrine.r) {
+          st.shrine.charge += dt;
+          //Standing inside shrine pauses anti-AFK penalty so player can capture it fairly!
+          st.afkTimer = 0;
+          if (st.shrine.charge >= st.shrine.need) {
+            st.shrineBuff = true;
+            addHeal(st.stats.maxHp * 0.35, true);
+            const bonusG = Math.round((14 + wave * 5) * diffCfg.goldMult);
+            st.waveGold += bonusG;
+            SFX.waveWin();
+            st.rings.push({
+              x: st.shrine.x,
+              y: st.shrine.y,
+              r: 20,
+              maxR: 210,
+              color: '#38bdf8',
+              alpha: 1,
+              lw: 7,
+            });
+            st.texts.push({
+              x: h.x,
+              y: h.y - 48,
+              txt: `⚡ БЛАГОСЛОВЕНИЕ +35% УРОНА И +${bonusG}🪙!`,
+              color: '#67e8f9',
+              life: 1.9,
+              big: true,
+            });
+            st.shrine = null;
+          }
+        }
+        if (st.shrine && st.shrine.life <= 0) {
+          st.shrine = null;
         }
       }
 
@@ -1097,7 +1274,12 @@ export default function ArenaCanvas({
         my /= mLen;
       }
 
-      const baseSpd = 215 * (1 + st.stats.moveSpeedPct / 100) * (h.hasteTimer > 0 ? 1.28 : 1) * (h.slowTimer > 0 ? 0.62 : 1);
+      const baseSpd =
+        215 *
+        (1 + st.stats.moveSpeedPct / 100) *
+        (h.hasteTimer > 0 ? 1.28 : 1) *
+        (st.shrineBuff ? 1.18 : 1) *
+        (h.slowTimer > 0 ? 0.62 : 1);
       h.vx = mx * baseSpd;
       h.vy = my * baseSpd;
       h.x = Math.max(36, Math.min(WORLD_W - 36, h.x + h.vx * dt));
@@ -1203,11 +1385,29 @@ export default function ArenaCanvas({
         } else {
           slot.cdLeft -= dt;
           if (slot.cdLeft <= 0) {
+            st.activeSkillSlot = slot.slotIndex;
             const fired = fireAutoSkill(slot);
+            st.activeSkillSlot = -1;
             slot.cdLeft = fired ? slot.maxCd : 0.35;
             if (fired) slot.flash = 0.85;
           }
         }
+      }
+
+      // Sweep Shiva's-style Expanding Frost Waves!
+      for (let i = st.frostWaves.length - 1; i >= 0; i--) {
+        const fw = st.frostWaves[i];
+        fw.r += fw.speed * dt;
+        for (const e of st.enemies) {
+          if (e.hp <= 0 || fw.hitIds.has(e.id)) continue;
+          const d = Math.hypot(e.x - fw.x, e.y - fw.y);
+          if (d <= fw.r + e.r) {
+            fw.hitIds.add(e.id);
+            e.slowTimer = Math.max(e.slowTimer, fw.slowDur);
+            dealDamageToEnemy(e, fw.dmg, true, false, null, fw.slotIdx);
+          }
+        }
+        if (fw.r >= fw.maxR) st.frostWaves.splice(i, 1);
       }
 
       // Active Greed Vortexes pull enemies in
@@ -1243,7 +1443,9 @@ export default function ArenaCanvas({
         if (hz.t >= hz.delay - 0.12 && Math.hypot(h.x - hz.x, h.y - hz.y) < hz.r) {
           const blinkSlot = st.slotSkills.find((s) => s && s.skill.type === 'autoBlink' && s.cdLeft <= 0.4);
           if (blinkSlot) {
+            st.activeSkillSlot = blinkSlot.slotIndex;
             fireAutoSkill(blinkSlot);
+            st.activeSkillSlot = -1;
             blinkSlot.cdLeft = blinkSlot.maxCd;
             blinkSlot.flash = 1;
           }
@@ -1301,6 +1503,18 @@ export default function ArenaCanvas({
               life: 0.45 + Math.random() * 0.3,
             });
           }
+          if (e.isGoblin) {
+            const chestTier = Math.min(3, 1 + Math.floor(wave / 5));
+            st.droppedItems.push(chestTier);
+            st.texts.push({
+              x: e.x,
+              y: e.y - 34,
+              txt: `🎉 ВОР ПОВЕРЖЕН! +ШМОТКА Т${chestTier}!`,
+              color: '#fde047',
+              life: 1.8,
+              big: true,
+            });
+          }
           const killedWasBoss = e.isBoss;
           st.enemies.splice(i, 1);
 
@@ -1321,9 +1535,39 @@ export default function ArenaCanvas({
               goldEarned: Math.round(st.waveGold + (16 + wave * 5) * diffCfg.goldMult),
               kills: st.kills,
               droppedItems: st.droppedItems,
+              dpsReport: buildDpsReport(),
             });
             return;
           }
+          continue;
+        }
+
+        // Treasure Goblin Thief escape timer & evasive run!
+        if (e.isGoblin) {
+          e.escapeTimer -= dt;
+          if (e.escapeTimer <= 0) {
+            st.texts.push({
+              x: e.x,
+              y: e.y - 24,
+              txt: '💨 ЗОЛОТОЙ ВОР СБЕЖАЛ!',
+              color: '#94a3b8',
+              life: 1.3,
+            });
+            st.enemies.splice(i, 1);
+            continue;
+          }
+          e.wanderAng += (Math.random() - 0.5) * 3.5 * dt;
+          const awayAng = Math.atan2(e.y - h.y, e.x - h.x);
+          const mixAng = Math.hypot(e.x - h.x, e.y - h.y) < 210 ? awayAng : e.wanderAng;
+          const gSpd = e.speed * (e.slowTimer > 0 ? 0.52 : 1) * (e.hexTimer > 0 ? 0.35 : 1);
+          if (e.stunTimer <= 0) {
+            e.x = Math.max(45, Math.min(WORLD_W - 45, e.x + Math.cos(mixAng) * gSpd * dt));
+            e.y = Math.max(45, Math.min(WORLD_H - 45, e.y + Math.sin(mixAng) * gSpd * dt));
+          } else {
+            e.stunTimer -= dt;
+          }
+          if (e.slowTimer > 0) e.slowTimer -= dt;
+          if (e.hexTimer > 0) e.hexTimer -= dt;
           continue;
         }
 
@@ -1358,9 +1602,9 @@ export default function ArenaCanvas({
         e.x = Math.max(e.r, Math.min(WORLD_W - e.r, e.x));
         e.y = Math.max(e.r, Math.min(WORLD_H - e.r, e.y));
 
-        // Enemy special attacks (disabled while Hexed into a Frog!)
+        // Enemy special attacks (disabled while Hexed into a Frog, and 42% slower when Chilled by Frost Wave!)
         if (e.hexTimer <= 0) {
-          e.castCd -= dt;
+          e.castCd -= dt * (e.slowTimer > 0 ? 0.58 : 1);
           if (e.kind === 'archer' && e.castCd <= 0 && dist < 370) {
             e.castCd = 2.85;
             st.enemyBullets.push({
@@ -1426,9 +1670,9 @@ export default function ArenaCanvas({
           }
         }
 
-        // Melee collision with Altushka
+        // Melee collision with Altushka (also slowed when Chilled!)
         if (dist <= e.r + 18 && e.hitCd <= 0 && e.hexTimer <= 0) {
-          e.hitCd = 0.55;
+          e.hitCd = e.slowTimer > 0 ? 0.88 : 0.55;
           damageHero(e.dmg, e, false);
         }
       }
@@ -1441,15 +1685,16 @@ export default function ArenaCanvas({
         b.life -= dt;
         let remove = b.life <= 0 || b.x < 0 || b.x > WORLD_W || b.y < 0 || b.y > WORLD_H;
         if (!remove) {
+          const projSlot = b.slotIdx !== undefined ? b.slotIdx : -1;
           for (const e of st.enemies) {
             if (e.hp <= 0 || b.lastHit === e.id) continue;
             if (Math.hypot(e.x - b.x, e.y - b.y) <= e.r + b.r + 4) {
-              dealDamageToEnemy(e, b.dmg, false, true);
+              dealDamageToEnemy(e, b.dmg, false, true, null, projSlot);
               // Cleave splash
               if (b.cleavePct > 0) {
                 for (const other of st.enemies) {
                   if (other.id !== e.id && other.hp > 0 && Math.hypot(other.x - e.x, other.y - e.y) < 95) {
-                    dealDamageToEnemy(other, (b.dmg * b.cleavePct) / 100, false, false);
+                    dealDamageToEnemy(other, (b.dmg * b.cleavePct) / 100, false, false, null, projSlot);
                   }
                 }
               }
@@ -1546,6 +1791,7 @@ export default function ArenaCanvas({
             goldEarned: Math.round(st.waveGold),
             kills: st.kills,
             droppedItems: st.droppedItems,
+            dpsReport: buildDpsReport(),
           });
         } else {
           SFX.waveWin();
@@ -1555,6 +1801,7 @@ export default function ArenaCanvas({
             goldEarned: Math.round(st.waveGold + (8 + wave * 3) * diffCfg.goldMult),
             kills: st.kills,
             droppedItems: st.droppedItems,
+            dpsReport: buildDpsReport(),
           });
         }
       }
@@ -1722,17 +1969,72 @@ export default function ArenaCanvas({
       ctx.lineWidth = 5;
       ctx.strokeRect(2, 2, WORLD_W - 4, WORLD_H - 4);
 
-      // Radiance Solar Burn Aura
+      // Solar Burn Aura + Crisp Fiery Outline (`Аура Пекла` / Radiance-analog at 215px!)
       if (st.stats.radianceDps > 0) {
-        const pulseR = 210 + Math.sin(st.elapsed * 6) * 8;
-        const rg = ctx.createRadialGradient(h.x, h.y, 20, h.x, h.y, pulseR);
-        rg.addColorStop(0, 'rgba(251, 146, 60, 0.04)');
-        rg.addColorStop(0.75, 'rgba(251, 146, 60, 0.16)');
-        rg.addColorStop(1, 'rgba(250, 204, 21, 0.34)');
+        const burnRad = 215;
+        const rg = ctx.createRadialGradient(h.x, h.y, 24, h.x, h.y, burnRad);
+        rg.addColorStop(0, 'rgba(251, 146, 60, 0.02)');
+        rg.addColorStop(0.78, 'rgba(251, 146, 60, 0.11)');
+        rg.addColorStop(1, 'rgba(249, 115, 22, 0.24)');
         ctx.fillStyle = rg;
         ctx.beginPath();
-        ctx.arc(h.x, h.y, pulseR, 0, Math.PI * 2);
+        ctx.arc(h.x, h.y, burnRad, 0, Math.PI * 2);
         ctx.fill();
+
+        // Crisp fiery boundary outline so player sees exact burn circle!
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.58)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, burnRad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // Mid-Wave Power Shrine Circle on floor
+      if (st.shrine) {
+        const sh = st.shrine;
+        const prog = Math.min(1, sh.charge / sh.need);
+        ctx.save();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.13)';
+        ctx.strokeStyle = 'rgba(103, 232, 249, 0.72)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, sh.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (prog > 0) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.34)';
+          ctx.beginPath();
+          ctx.arc(sh.x, sh.y, sh.r * prog, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`⛩️ СВЯТИЛИЩЕ ${Math.round(prog * 100)}%`, sh.x, sh.y + 4);
+        ctx.restore();
+      }
+
+      // Expanding Shiva's Guard Frost Waves!
+      for (const fw of st.frostWaves) {
+        const fade = Math.max(0.18, 1 - fw.r / fw.maxR);
+        ctx.save();
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.88 * fade})`;
+        ctx.lineWidth = 10 * fade + 3;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(224, 242, 254, ${0.95 * fade})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, Math.max(4, fw.r - 6), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       }
 
       // Chrono domes
@@ -1772,49 +2074,15 @@ export default function ArenaCanvas({
         ctx.fill();
       }
 
-      // COIN-MAGNET PICKUP OUTLINE ("обводка подбора монет") around Altushka!
+      // SUBTLE THIN GREY COIN-MAGNET PICKUP OUTLINE ("тоненькая серая обводка подбора монет")
       const pickupRad = 95 + st.stats.magnetBonus;
-      const pullingCoins = st.coins.filter(
-        (c) => Math.hypot(c.x - h.x, c.y - h.y) <= pickupRad
-      );
-      const isPullingAny = pullingCoins.length > 0;
-
       ctx.save();
-      // Subtle soft golden aura ring at outer rim
-      ctx.fillStyle = isPullingAny
-        ? 'rgba(250, 204, 21, 0.075)'
-        : 'rgba(250, 204, 21, 0.032)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(h.x, h.y, pickupRad, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Rotating neon-gold dashed pickup outline
-      ctx.translate(h.x, h.y);
-      ctx.rotate(st.elapsed * 0.45);
-      ctx.strokeStyle = isPullingAny
-        ? 'rgba(253, 224, 71, 0.78)'
-        : 'rgba(250, 204, 21, 0.38)';
-      ctx.lineWidth = isPullingAny ? 2.4 : 1.7;
-      ctx.setLineDash([9, 7]);
-      ctx.beginPath();
-      ctx.arc(0, 0, pickupRad, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.setLineDash([]);
       ctx.restore();
-
-      // Golden magnetic pull threads when coins enter the outline!
-      if (isPullingAny) {
-        ctx.save();
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.42)';
-        ctx.lineWidth = 1.4;
-        for (const pc of pullingCoins) {
-          ctx.beginPath();
-          ctx.moveTo(pc.x, pc.y);
-          ctx.lineTo(h.x, h.y);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
 
       // Gold coins
       for (const c of st.coins) {
@@ -1909,8 +2177,15 @@ export default function ArenaCanvas({
           }
         }
 
+        // Treasure Goblin Thief escape timer bar + label!
+        if (e.isGoblin) {
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`💰 ВОР ${Math.ceil(e.escapeTimer)}с`, 0, -e.r - 17);
+        }
         // Enemy HP mini-bar if damaged
-        if (e.hp < e.maxHp && !e.isBoss) {
+        if ((e.hp < e.maxHp || e.isGoblin) && !e.isBoss) {
           const bw = Math.max(26, e.r * 1.8);
           ctx.fillStyle = 'rgba(0,0,0,0.65)';
           ctx.fillRect(-bw / 2, -e.r - 12, bw, 4.5);

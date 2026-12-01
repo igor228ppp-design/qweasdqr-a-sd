@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BRANCHES,
+  DIFFICULTY_LEVELS,
   ITEMS_BY_ID,
   ITEMS_LIST,
   computeHeroStats,
@@ -109,6 +110,8 @@ function createFreshRun() {
     forgeLevel: 1,
     rerollCount: 0,
     rerollCost: calcPersistentRerollCost(0),
+    freeRerollAvailable: true,
+    shopAdGoldClaimed: false,
     shopLocked: false,
     shopOffers: rollShopOffers([0], 1),
     activeRunes: { damage: 0, hp: 0, arcane: 0, gold: 0 },
@@ -295,6 +298,8 @@ export default function App() {
         gold: prev.gold - off.cost,
         equipped: eq,
         bag: bg,
+        // Buying an item consumes the pre-purchase free reroll opportunity for this wave!
+        freeRerollAvailable: false,
         shopOffers: nextOffers,
       };
     });
@@ -304,6 +309,18 @@ export default function App() {
     unlockAudioOnce();
     setRun((prev) => {
       if (!prev) return prev;
+      // 1 FREE refresh before buying anything on this wave!
+      if (prev.freeRerollAvailable !== false) {
+        SFX.click();
+        showToast('🔄 Бесплатное обновление до покупки использовано!');
+        return {
+          ...prev,
+          freeRerollAvailable: false,
+          shopLocked: false,
+          shopOffers: rollShopOffers(prev.unlockedBranches, prev.forgeLevel),
+        };
+      }
+
       const curCount = prev.rerollCount || 0;
       const curCost = prev.rerollCost ?? calcPersistentRerollCost(curCount);
       if (prev.gold < curCost) return prev;
@@ -317,6 +334,49 @@ export default function App() {
         shopLocked: false,
         shopOffers: rollShopOffers(prev.unlockedBranches, prev.forgeLevel),
       };
+    });
+  };
+
+  const handleWatchShopGoldAd = () => {
+    unlockAudioOnce();
+    if (!run || run.shopAdGoldClaimed) return;
+    const rewardCoins = 24 + (run.wave || 1) * 10;
+    showRewardedAd({
+      simulateFallback: runSimulatedAdFallback,
+      onRewarded: () => {
+        SFX.midas();
+        setRun((prev) =>
+          prev
+            ? {
+                ...prev,
+                gold: prev.gold + rewardCoins,
+                shopAdGoldClaimed: true,
+              }
+            : prev
+        );
+        showToast(`💰 Получено +${rewardCoins} 🪙 за просмотр рекламы!`);
+      },
+      onError: () => {
+        showToast('Реклама сейчас недоступна, попробуй чуть позже');
+      },
+    });
+  };
+
+  const handleWatchDoublePouchAd = () => {
+    unlockAudioOnce();
+    if (!waveBanner || !waveBanner.pouchGold || waveBanner.pouchDoubled) return;
+    const bonus = waveBanner.pouchGold;
+    showRewardedAd({
+      simulateFallback: runSimulatedAdFallback,
+      onRewarded: () => {
+        SFX.midas();
+        setRun((prev) => (prev ? { ...prev, gold: prev.gold + bonus } : prev));
+        setWaveBanner((wb) => (wb ? { ...wb, pouchDoubled: true } : wb));
+        showToast(`💰 Мешок монет удвоен! +${bonus} 🪙!`);
+      },
+      onError: () => {
+        showToast('Реклама сейчас недоступна, попробуй чуть позже');
+      },
     });
   };
 
@@ -591,19 +651,22 @@ export default function App() {
   };
 
   const handleWaveComplete = useCallback(
-    ({ won, bossKilled, bossTimeout, goldEarned, kills, droppedItems }) => {
+    ({ won, bossKilled, bossTimeout, goldEarned, kills, droppedItems, dpsReport }) => {
       setComebackModal(null);
 
       setRun((prev) => {
         if (!prev) return prev;
 
         const stats = computeHeroStats(prev.equipped, prev.activeRunes);
+        const diffCfg = DIFFICULTY_LEVELS[prev.difficulty || 'normal'] || DIFFICULTY_LEVELS.normal;
+        // Guaranteed Coin Pouch reward for clearing a wave ("мешок монет вознаграждения за пройденный уровень")!
+        const pouchGold = won ? Math.round((14 + prev.wave * 7) * diffCfg.goldMult) : 0;
         // Bank Interest (`Корона Магната` / `Философский Камень`)
         const interest =
           won && stats.bankInterestPct > 0
             ? Math.round((prev.gold * stats.bankInterestPct) / 100)
             : 0;
-        const totalGoldGain = Math.max(4, goldEarned + interest);
+        const totalGoldGain = Math.max(4, goldEarned + pouchGold + interest);
         let nextGold = prev.gold + totalGoldGain;
         let nextWave = won ? prev.wave + 1 : prev.wave;
         let nextUnlocked = [...prev.unlockedBranches];
@@ -686,11 +749,14 @@ export default function App() {
           won,
           clearedWave: prev.wave,
           bossTimeout,
-          goldEarned: totalGoldGain,
+          goldEarned: Math.max(0, goldEarned),
+          pouchGold,
+          pouchDoubled: false,
           interest,
           kills,
           unlockedBranch: newlyUnlockedBranchObj,
           bonusDropsNames,
+          dpsReport: dpsReport || [],
         });
 
         const curRerollCount = prev.rerollCount || 0;
@@ -705,6 +771,9 @@ export default function App() {
           activeRunes: nextRunes,
           rerollCount: curRerollCount,
           rerollCost: prev.rerollCost ?? calcPersistentRerollCost(curRerollCount),
+          // Grant fresh 1 free pre-purchase refresh & reset shop ad gold for the new wave!
+          freeRerollAvailable: true,
+          shopAdGoldClaimed: false,
           shopOffers: prev.shopLocked
             ? prev.shopOffers
             : rollShopOffers(nextUnlocked, prev.forgeLevel),
@@ -782,6 +851,9 @@ export default function App() {
           forgeLevel={run.forgeLevel}
           rerollCost={run.rerollCost ?? calcPersistentRerollCost(run.rerollCount || 0)}
           rerollCount={run.rerollCount || 0}
+          freeRerollAvailable={run.freeRerollAvailable !== false}
+          shopAdGoldClaimed={Boolean(run.shopAdGoldClaimed)}
+          onWatchShopGoldAd={handleWatchShopGoldAd}
           activeRunes={run.activeRunes}
           discoveredCount={(meta.discoveredIds || []).length}
           onBuyOffer={handleBuyOffer}
@@ -885,10 +957,85 @@ export default function App() {
             </div>
 
             <div className="summary-gold-line">
-              Добыто золота: <strong>+{waveBanner.goldEarned} 🪙</strong>
-              {waveBanner.interest > 0 ? ` (включая +${waveBanner.interest}🪙 банк!)` : ''} • Убито мобов:{' '}
+              Собрано в бою: <strong>+{waveBanner.goldEarned} 🪙</strong>
+              {waveBanner.interest > 0 ? ` • Банк: +${waveBanner.interest}🪙` : ''} • Убито мобов:{' '}
               <strong>{waveBanner.kills}</strong>
             </div>
+
+            {/* Guaranteed Coin Pouch for clearing the wave + Rewarded Ad Doubler! */}
+            {waveBanner.won && waveBanner.pouchGold > 0 && (
+              <div className="reward-pouch-card">
+                <div className="rpc-top">
+                  <span className="rpc-bag-ico">💰</span>
+                  <div className="rpc-txt">
+                    <div className="rpc-title">МЕШОК МОНЕТ ЗА ПРОЙДЕННЫЙ УРОВЕНЬ!</div>
+                    <div className="rpc-val">
+                      +{waveBanner.pouchGold} 🪙{' '}
+                      {waveBanner.pouchDoubled ? '(УДВОЕНО ×2!)' : 'уже в твоём кошельке'}
+                    </div>
+                  </div>
+                </div>
+                {!waveBanner.pouchDoubled && (
+                  <button
+                    type="button"
+                    className="btn-watch-ad pouch-ad-btn"
+                    onClick={handleWatchDoublePouchAd}
+                  >
+                    🎬 Посмотреть рекламу — получить ещё +{waveBanner.pouchGold} 🪙!
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Post-Wave DPS / Slot Contribution Meter (Idea #5!) */}
+            {waveBanner.dpsReport?.length > 0 && (
+              <div className="dps-meter-box">
+                <div className="dps-meter-title">📊 ВКЛАД ПРЕДМЕТОВ ЗА ВОЛНУ (ДПС-МЕТР):</div>
+                <div className="dps-rows">
+                  {(() => {
+                    const maxDmg = Math.max(
+                      1,
+                      ...waveBanner.dpsReport.map((r) => r.dmg || 0)
+                    );
+                    return waveBanner.dpsReport.map((r) => {
+                      const it = r.itemId ? ITEMS_BY_ID[r.itemId] : null;
+                      const pct = Math.max(4, Math.round(((r.dmg || 0) / maxDmg) * 100));
+                      return (
+                        <div key={r.key} className="dps-row">
+                          <div className="dps-row-head">
+                            <span className="dps-item-lbl">
+                              {it ? (
+                                <>
+                                  <img
+                                    src={getItemIconUrl(it, r.star || 0)}
+                                    alt={it.name}
+                                    className="dps-mini-ico"
+                                  />
+                                  {it.name}
+                                </>
+                              ) : (
+                                `🗡️ ${r.label}`
+                              )}
+                            </span>
+                            <span className="dps-nums">
+                              ⚔️ {r.dmg} ур.
+                              {r.heal > 0 ? ` • 💚 +${r.heal} ХП` : ''}
+                              {r.gold > 0 ? ` • 🪙 +${r.gold}` : ''}
+                            </span>
+                          </div>
+                          <div className="dps-bar-track">
+                            <div
+                              className={`dps-bar-fill ${r.isHand ? 'hand' : ''}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </div>
+            )}
 
             {waveBanner.unlockedBranch && (
               <div className="unlock-celebration">

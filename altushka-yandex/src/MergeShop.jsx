@@ -46,6 +46,9 @@ export default function MergeShop({
   forgeLevel,
   rerollCost,
   rerollCount,
+  freeRerollAvailable = true,
+  shopAdGoldClaimed = false,
+  onWatchShopGoldAd,
   activeRunes,
   discoveredCount,
   onBuyOffer,
@@ -286,6 +289,17 @@ export default function MergeShop({
             {upcomingBoss && <span className="boss-alert-chip">👹 БОСС: {upcomingBoss.name}</span>}
           </div>
           <div className="gold-pill">🪙 {gold}</div>
+          <button
+            type="button"
+            disabled={shopAdGoldClaimed}
+            onClick={onWatchShopGoldAd}
+            className={`btn-top-ad-gold ${shopAdGoldClaimed ? 'claimed' : ''}`}
+            title="Посмотреть короткий ролик и сразу получить мешок монет!"
+          >
+            {shopAdGoldClaimed
+              ? '✓ Бонус монет взят'
+              : `🎬 +${24 + wave * 10}🪙 за рекламу`}
+          </button>
         </div>
 
         <div className="shop-main-tabs">
@@ -822,11 +836,13 @@ export default function MergeShop({
               <div className="shop-controls-row">
                 <button
                   type="button"
-                  disabled={gold < rerollCost}
-                  className="btn-shop-util reroll"
+                  disabled={!freeRerollAvailable && gold < rerollCost}
+                  className={`btn-shop-util reroll ${freeRerollAvailable ? 'free-reroll-ready' : ''}`}
                   onClick={onRerollShop}
                 >
-                  🔄 Обновить за {rerollCost}🪙 (исп. {rerollCount} • цена не сбрасывается!)
+                  {freeRerollAvailable
+                    ? '🔄 Обновить БЕСПЛАТНО (1 раз до покупки!)'
+                    : `🔄 Обновить за ${rerollCost}🪙 (исп. ${rerollCount})`}
                 </button>
 
                 <button
