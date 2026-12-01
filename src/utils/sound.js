@@ -2,48 +2,19 @@ import { getIconUrl } from './iconUrl';
 
 let audioCtx = null;
 let activeAnnouncerAudio = null;
-let externalMuted = false;
+let tabHidden = false;
+let adShowing = false;
+let sdkPaused = false;
 let mobileUnlocked = false;
+const suspensionListeners = new Set();
 
-function ensureMobileAudioUnlock() {
-  if (typeof window === 'undefined' || mobileUnlocked) return;
-  const unlock = () => {
-    try {
-      if (typeof navigator !== 'undefined' && 'audioSession' in navigator && navigator.audioSession) {
-        navigator.audioSession.type = 'playback';
-      }
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx && Ctx) {
-        audioCtx = new Ctx();
-      }
-      if (audioCtx) {
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        const buf = audioCtx.createBuffer(1, 1, 22050);
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        src.connect(audioCtx.destination);
-        src.start(0);
-      }
-      mobileUnlocked = true;
-      window.removeEventListener('touchstart', unlock, true);
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('click', unlock, true);
-    } catch {
-      // ignore
-    }
-  };
-  window.addEventListener('touchstart', unlock, true);
-  window.addEventListener('pointerdown', unlock, true);
-  window.addEventListener('click', unlock, true);
+function isSuspended() {
+  return tabHidden || adShowing || sdkPaused;
 }
 
-ensureMobileAudioUnlock();
-
-export function setGlobalAudioSuspension(muted) {
-  externalMuted = Boolean(muted);
-  if (externalMuted) {
+function notifySuspensionListeners() {
+  const muted = isSuspended();
+  if (muted) {
     if (activeAnnouncerAudio) {
       activeAnnouncerAudio.pause();
     }
@@ -53,10 +24,95 @@ export function setGlobalAudioSuspension(muted) {
   } else if (audioCtx && audioCtx.state === 'suspended') {
     audioCtx.resume().catch(() => {});
   }
+  suspensionListeners.forEach((fn) => {
+    try {
+      fn(muted);
+    } catch {
+      // ignore listener error
+    }
+  });
 }
 
+export function subscribeAudioSuspension(listener) {
+  suspensionListeners.add(listener);
+  return () => suspensionListeners.delete(listener);
+}
+
+export function isGloballyAudioSuspended() {
+  return isSuspended();
+}
+
+export function setTabHiddenAudioSuspension(hidden) {
+  tabHidden = Boolean(hidden);
+  notifySuspensionListeners();
+}
+
+export function setAdAudioSuspension(showing) {
+  adShowing = Boolean(showing);
+  notifySuspensionListeners();
+}
+
+export function setSdkPauseAudioSuspension(paused) {
+  sdkPaused = Boolean(paused);
+  notifySuspensionListeners();
+}
+
+// Backwards-compatible helper used by App.jsx demo ad modal
+export function setGlobalAudioSuspension(muted) {
+  adShowing = Boolean(muted);
+  notifySuspensionListeners();
+}
+
+function ensureMobileAndIframeAudioUnlock() {
+  if (typeof window === 'undefined') return;
+  const onUserInteract = () => {
+    try {
+      // If user actively clicks inside the visible game iframe while no ad is showing,
+      // clear any stale sdkPaused state from debug overlays and resume AudioContext.
+      if (!adShowing && typeof document !== 'undefined' && document.visibilityState !== 'hidden') {
+        if (sdkPaused) {
+          sdkPaused = false;
+          notifySuspensionListeners();
+        }
+        if (tabHidden) {
+          tabHidden = false;
+          notifySuspensionListeners();
+        }
+      }
+
+      if (typeof navigator !== 'undefined' && 'audioSession' in navigator && navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && Ctx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx && !isSuspended()) {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (!mobileUnlocked) {
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+          mobileUnlocked = true;
+        }
+      }
+    } catch {
+      // ignore
+    }
+  };
+  window.addEventListener('touchstart', onUserInteract, true);
+  window.addEventListener('pointerdown', onUserInteract, true);
+  window.addEventListener('click', onUserInteract, true);
+}
+
+ensureMobileAndIframeAudioUnlock();
+
 function getCtx() {
-  if (typeof window === 'undefined' || externalMuted) return null;
+  if (typeof window === 'undefined' || isSuspended()) return null;
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) audioCtx = new Ctx();
@@ -83,7 +139,7 @@ export function getMultikillInfo(streak) {
 }
 
 export function playStreakOrCorrectSound(streak = 1, enabled = true) {
-  if (!enabled || externalMuted) return;
+  if (!enabled || isSuspended()) return;
 
   const fileKey = streak >= 5 ? 5 : streak;
   const soundPath = STREAK_FILES[fileKey];
@@ -96,7 +152,6 @@ export function playStreakOrCorrectSound(streak = 1, enabled = true) {
       }
       const audio = new window.Audio(getIconUrl(soundPath));
       audio.volume = 0.88;
-      // Slight pitch shift (+4%) so audio fingerprint differs while staying punchy
       audio.playbackRate = 1.04;
       activeAnnouncerAudio = audio;
       audio.play().catch(() => {
@@ -135,13 +190,12 @@ function playCorrectChime(streak = 1) {
 }
 
 export function playBuybackSound(enabled = true) {
-  if (!enabled || externalMuted) return;
+  if (!enabled || isSuspended()) return;
   const ctx = getCtx();
   if (!ctx) return;
 
   const now = ctx.currentTime;
 
-  // 1. Deep epic brass/horn chord (MOBA Buyback sting!)
   [146.83, 220.0, 293.66].forEach((freq) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -157,7 +211,6 @@ export function playBuybackSound(enabled = true) {
     osc.stop(now + 0.68);
   });
 
-  // 2. Cascading golden coin ring
   [880, 1174.66, 1318.5, 1760].forEach((freq, i) => {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -175,7 +228,7 @@ export function playBuybackSound(enabled = true) {
 }
 
 export function playWrongSound(enabled = true) {
-  if (!enabled || externalMuted) return;
+  if (!enabled || isSuspended()) return;
   if (activeAnnouncerAudio) {
     activeAnnouncerAudio.pause();
     activeAnnouncerAudio = null;
@@ -199,7 +252,7 @@ export function playWrongSound(enabled = true) {
 }
 
 export function playBlitzEndSound(enabled = true) {
-  if (!enabled || externalMuted) return;
+  if (!enabled || isSuspended()) return;
   const ctx = getCtx();
   if (!ctx) return;
 

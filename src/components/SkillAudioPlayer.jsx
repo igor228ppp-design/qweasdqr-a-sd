@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Play, Square, Volume2, Loader2, FastForward } from 'lucide-react';
+import { getIconUrl } from '../utils/iconUrl';
+import { subscribeAudioSuspension, isGloballyAudioSuspended } from '../utils/sound';
 
 const STAGES = [10, 30, 60, 100];
 
 export default function SkillAudioPlayer({
   ability,
+  soundEnabled = true,
   isPrimaryMode = false,
   isAnswered = false,
   onPlayingChange,
@@ -54,6 +57,15 @@ export default function SkillAudioPlayer({
     onPlayingChange?.(false);
   }, [clearLoadTimeout, onPlayingChange]);
 
+  // Pause skill audio immediately if tab is minimized, SDK pauses, or Rewarded Ad opens (Yandex Req 4.3)
+  useEffect(() => {
+    return subscribeAudioSuspension((muted) => {
+      if (muted) {
+        stopPlayback();
+      }
+    });
+  }, [stopPlayback]);
+
   // Reset when ability changes
   useEffect(() => {
     stopPlayback();
@@ -75,6 +87,13 @@ export default function SkillAudioPlayer({
       setUnlockedMaxPct(100);
     }
   }, [isAnswered]);
+
+  // Sync header mute toggle with skill audio element
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.muted = !soundEnabled;
+    }
+  }, [soundEnabled]);
 
   const startSliceLoop = useCallback(
     (audio, pct) => {
@@ -123,10 +142,10 @@ export default function SkillAudioPlayer({
     }
 
     const audio = new Audio();
-    audio.referrerPolicy = 'no-referrer';
     audio.preload = 'metadata';
     audio.playsInline = true;
     audio.volume = 0.88;
+    audio.muted = !soundEnabled;
     audioRef.current = audio;
 
     const onLoadedMeta = () => {
@@ -173,10 +192,9 @@ export default function SkillAudioPlayer({
     audio.addEventListener('playing', onPlaying);
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('error', handleFail);
-    audio.src = currentUrl;
+    audio.src = getIconUrl(currentUrl);
 
-    // If we switched to fallback URL idx after an error, try playing it
-    if (autoPlayOnSwitchRef.current !== null) {
+    if (autoPlayOnSwitchRef.current !== null && !isGloballyAudioSuspended()) {
       const pct = autoPlayOnSwitchRef.current;
       audio
         .play()
@@ -210,7 +228,7 @@ export default function SkillAudioPlayer({
   }, [ability?.id, hasSound, urlIdx, urls, clearLoadTimeout, onPlayingChange, startSliceLoop]);
 
   const playPercentage = (pct) => {
-    if (!hasSound || loadError) return;
+    if (!hasSound || loadError || isGloballyAudioSuspended()) return;
 
     try {
       if (typeof navigator !== 'undefined' && 'audioSession' in navigator && navigator.audioSession) {
@@ -246,7 +264,6 @@ export default function SkillAudioPlayer({
     setIsLoading(true);
     autoPlayOnSwitchRef.current = pct;
 
-    // Watchdog in case mobile ISP throttles external wiki CDN
     timeoutRef.current = setTimeout(() => {
       if (audioRef.current !== audio) return;
       if (audio.paused) {
@@ -263,7 +280,6 @@ export default function SkillAudioPlayer({
       }
     }, 6000);
 
-    // IMPORTANT for iOS Safari / Android Chrome: call audio.play() synchronously inside tap gesture!
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise

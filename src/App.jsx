@@ -1070,6 +1070,7 @@ export default function App() {
                 {showAudioPlayer && (
                   <SkillAudioPlayer
                     ability={target}
+                    soundEnabled={soundOn}
                     isPrimaryMode={mode === 'sound'}
                     isAnswered={isAnswered}
                     onPlayingChange={setIsPlayingSkillAudio}
