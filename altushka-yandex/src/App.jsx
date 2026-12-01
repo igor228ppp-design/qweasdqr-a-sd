@@ -101,6 +101,7 @@ function createFreshRun() {
   const bag = Array(12).fill(null);
   return {
     wave: 1,
+    roundsPlayed: 0,
     difficulty: 'normal',
     gold: 18,
     equipped,
@@ -143,6 +144,8 @@ export default function App() {
     loadJson(META_KEY, { bestWave: 1, discoveredIds: ['b0_t1'] })
   );
   const [run, setRun] = useState(() => loadJson(SAVE_KEY, null) || createFreshRun());
+  const runRef = useRef(run);
+  runRef.current = run;
 
   // Modals & Overlays
   const [atlasOpen, setAtlasOpen] = useState(false);
@@ -229,11 +232,19 @@ export default function App() {
   };
 
   const runSimulatedAdFallback = useCallback((done) => {
-    setSimAdCountdown('🎬 Рекламный ролик Яндекс Игр (тест)...');
+    setSimAdCountdown('🎬 Рекламный ролик за вознаграждение Яндекс Игр (тест)...');
     setTimeout(() => {
       setSimAdCountdown(null);
       done();
     }, 1150);
+  }, []);
+
+  const runSimulatedInterstitialFallback = useCallback((done) => {
+    setSimAdCountdown('📺 Межстраничная реклама Яндекс Игр (после каждого 3-го раунда)...');
+    setTimeout(() => {
+      setSimAdCountdown(null);
+      done();
+    }, 1250);
   }, []);
 
   const startNewRun = () => {
@@ -653,9 +664,17 @@ export default function App() {
   const handleWaveComplete = useCallback(
     ({ won, bossKilled, bossTimeout, goldEarned, kills, droppedItems, dpsReport }) => {
       setComebackModal(null);
+      const curSnap = runRef.current;
+      const baseRounds =
+        curSnap?.roundsPlayed ?? Math.max(0, (curSnap?.wave || 1) - 1);
+      const syncNextRounds = baseRounds + 1;
+      const shouldTriggerInterstitial =
+        syncNextRounds >= 3 && syncNextRounds % 3 === 0;
 
       setRun((prev) => {
         if (!prev) return prev;
+        const prevRounds = prev.roundsPlayed ?? Math.max(0, (prev.wave || 1) - 1);
+        const nextRoundsPlayed = prevRounds + 1;
 
         const stats = computeHeroStats(prev.equipped, prev.activeRunes);
         const diffCfg = DIFFICULTY_LEVELS[prev.difficulty || 'normal'] || DIFFICULTY_LEVELS.normal;
@@ -763,6 +782,7 @@ export default function App() {
         return {
           ...prev,
           wave: nextWave,
+          roundsPlayed: nextRoundsPlayed,
           gold: nextGold,
           equipped: eq,
           bag: bg,
@@ -780,11 +800,16 @@ export default function App() {
         };
       });
 
-      maybeShowInterstitialAd(() => {
+      if (shouldTriggerInterstitial) {
+        maybeShowInterstitialAd({
+          simulateFallback: runSimulatedInterstitialFallback,
+          onDone: () => setScreen('shop'),
+        });
+      } else {
         setScreen('shop');
-      });
+      }
     },
-    [discoverItems]
+    [discoverItems, runSimulatedInterstitialFallback]
   );
 
   const handleWatchComebackAd = () => {

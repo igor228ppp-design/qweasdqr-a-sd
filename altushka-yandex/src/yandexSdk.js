@@ -178,26 +178,56 @@ export function showRewardedAd({ onOpen, onRewarded, onClose, onError, simulateF
 
 let lastInterstitialAt = 0;
 
-export function maybeShowInterstitialAd(onDone) {
+/**
+ * Official Yandex Games Fullscreen Interstitial Ad (`ysdk.adv.showFullscreenAdv`).
+ * Triggered strictly after every 3rd round (3, 6, 9...) outside active combat,
+ * muting audio & stopping GameplayAPI during display per Yandex Moderation rules.
+ */
+export function maybeShowInterstitialAd({ onDone, simulateFallback } = {}) {
   const now = Date.now();
-  if (!ysdkInstance?.adv?.showFullscreenAdv || now - lastInterstitialAt < 95000) {
+  // Minimum 65s safety guard so rapid retreats can never spam Yandex ad requests
+  if (now - lastInterstitialAt < 65000) {
     onDone?.();
     return;
   }
-  lastInterstitialAt = now;
-  ysdkInstance.adv.showFullscreenAdv({
-    callbacks: {
-      onOpen: () => setAdPlayingAudio(true),
-      onClose: () => {
-        setAdPlayingAudio(false);
-        onDone?.();
+
+  if (ysdkInstance?.adv?.showFullscreenAdv) {
+    lastInterstitialAt = now;
+    setGameplayActive(false);
+    ysdkInstance.adv.showFullscreenAdv({
+      callbacks: {
+        onOpen: () => {
+          setAdPlayingAudio(true);
+        },
+        onClose: () => {
+          setAdPlayingAudio(false);
+          onDone?.();
+        },
+        onError: () => {
+          setAdPlayingAudio(false);
+          onDone?.();
+        },
+        onOffline: () => {
+          setAdPlayingAudio(false);
+          onDone?.();
+        },
       },
-      onError: () => {
-        setAdPlayingAudio(false);
-        onDone?.();
-      },
-    },
-  });
+    });
+    return;
+  }
+
+  // Outside Yandex domain (local preview / test link): show visual test indicator so dev sees exact placement!
+  if (simulateFallback) {
+    lastInterstitialAt = now;
+    setAdPlayingAudio(true);
+    simulateFallback(() => {
+      setAdPlayingAudio(false);
+      onDone?.();
+    });
+    return;
+  }
+
+  onDone?.();
 }
 
 let yandexPlayerPromise = null;

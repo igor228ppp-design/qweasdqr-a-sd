@@ -894,13 +894,13 @@ export default function ArenaCanvas({
       }
 
       if (sk.type === 'frostNova') {
-        // Authentic Shiva's Guard expanding Arctic Frost Wave!
+        // Authentic Shiva's Guard expanding Arctic Frost Wave (compact balanced 195px radius!)
         st.frostWaves.push({
           x: h.x,
           y: h.y,
-          r: 22,
-          maxR: 325,
-          speed: 370,
+          r: 20,
+          maxR: 195,
+          speed: 275,
           dmg: pwr + magScale * 1.3,
           slowDur: sk.dur || 3.0,
           slotIdx: slot.slotIndex,
