@@ -1,0 +1,2020 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ITEMS_BY_ID, computeHeroStats, getStarMultiplier } from './itemsData';
+import { getItemIconUrl } from './iconGenerator';
+import { SFX } from './soundEngine';
+
+const BOSS_CONFIGS = {
+  3: { name: 'Гнилой Древень', color: '#ef4444', radius: 34, unlockBranch: 1 },
+  6: { name: 'Крылатый Потрошитель', color: '#10b981', radius: 36, unlockBranch: 2 },
+  10: { name: 'Каменный Титан Бездны', color: '#f97316', radius: 40, unlockBranch: 3 },
+  15: { name: 'Кровавая Графиня', color: '#ec4899', radius: 38, unlockBranch: 4 },
+  20: { name: 'Золотой Дракон Алчности', color: '#eab308', radius: 44, unlockBranch: 5 },
+};
+
+export function isBossWave(wave) {
+  return wave === 3 || wave === 6 || wave === 10 || wave === 15 || wave === 20 || (wave >= 25 && wave % 5 === 0);
+}
+
+export function getBossInfo(wave) {
+  if (BOSS_CONFIGS[wave]) return BOSS_CONFIGS[wave];
+  if (wave >= 25 && wave % 5 === 0) {
+    const names = ['Архонт Хаоса', 'Пожиратель Звёзд', 'Владыка Пепла', 'Император Пустоты'];
+    return {
+      name: `${names[(Math.floor(wave / 5) - 5) % names.length]} (Ур. ${wave})`,
+      color: '#c084fc',
+      radius: 44,
+      unlockBranch: null,
+    };
+  }
+  return null;
+}
+
+export default function ArenaCanvas({
+  wave,
+  equipped,
+  unlockedSlots,
+  activeRunes,
+  gold,
+  sdkPaused,
+  reviveSignal,
+  onLowHpComebackOffer,
+  onWaveComplete,
+}) {
+  const canvasRef = useRef(null);
+  const [hudState, setHudState] = useState({
+    hp: 220,
+    maxHp: 220,
+    shield: 0,
+    timeLeft: 28,
+    waveGold: 0,
+    kills: 0,
+    bossHp: 0,
+    bossMaxHp: 0,
+    bossName: '',
+    slotCds: [0, 0, 0, 0, 0, 0],
+    slotMaxCds: [1, 1, 1, 1, 1, 1],
+    slotFlash: [0, 0, 0, 0, 0, 0],
+    bkbActive: false,
+    linkenReady: false,
+  });
+
+  const stateRef = useRef(null);
+  const pausedRef = useRef(sdkPaused);
+  pausedRef.current = sdkPaused;
+
+  // Handle Rewarded Ad Comeback Revive!
+  useEffect(() => {
+    if (!reviveSignal || !stateRef.current) return;
+    const st = stateRef.current;
+    if (st.awaitingRevive) {
+      st.awaitingRevive = false;
+      st.hero.hp = st.stats.maxHp;
+      st.hero.shield = Math.round(st.stats.maxHp * 0.35);
+      st.hero.bkbTimer = 3.5;
+      st.shake = 14;
+      SFX.bkb();
+      // Knockback & heavy blast around Altushka
+      st.rings.push({
+        x: st.hero.x,
+        y: st.hero.y,
+        r: 16,
+        maxR: 260,
+        color: '#fde047',
+        alpha: 1,
+        lw: 7,
+      });
+      st.texts.push({
+        x: st.hero.x,
+        y: st.hero.y - 42,
+        txt: 'КАМБЭК АЛЬТУХИ! БЕССМЕРТИЕ 3.5С!',
+        color: '#fde047',
+        life: 1.5,
+        big: true,
+      });
+      for (const e of st.enemies) {
+        const dx = e.x - st.hero.x;
+        const dy = e.y - st.hero.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < 280) {
+          e.hp -= st.stats.maxHp * 0.8 + st.stats.physDmg * 4;
+          e.stunTimer = Math.max(e.stunTimer, 1.8);
+          if (!e.isBoss) {
+            e.x += (dx / dist) * 110;
+            e.y += (dy / dist) * 110;
+          }
+        }
+      }
+    }
+  }, [reviveSignal]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const stats = computeHeroStats(equipped, activeRunes);
+    // Gold -> Damage scaling (`Трон Золотого Императора` etc.)
+    const bonusGoldDmg = stats.goldToDmgPct > 0 ? Math.round((gold * stats.goldToDmgPct) / 100) : 0;
+    stats.physDmg += bonusGoldDmg;
+
+    const bossInfo = getBossInfo(wave);
+    const waveDuration = bossInfo ? 48 : Math.min(36, 22 + Math.floor(wave * 0.7));
+
+    // Arena world dimensions
+    const WORLD_W = 1040;
+    const WORLD_H = 740;
+
+    // Build slot auto-skills
+    const cdrFactor = Math.max(0.28, 1 - stats.cdrPct / 100);
+    const slotSkills = equipped.map((inst, idx) => {
+      if (!inst || idx >= unlockedSlots) return null;
+      const item = ITEMS_BY_ID[inst.itemId];
+      if (!item || !item.skill) return null;
+      const mult = getStarMultiplier(inst.star || 0);
+      const rawCd = item.skill.cd || 6;
+      const cd = Math.max(0.65, rawCd * cdrFactor);
+      return {
+        slotIndex: idx,
+        item,
+        star: inst.star || 0,
+        mult,
+        skill: item.skill,
+        maxCd: cd,
+        cdLeft: item.skill.type === 'spellblock' ? 0 : cd * (0.25 + idx * 0.1),
+        ready: item.skill.type === 'spellblock',
+        flash: 0,
+      };
+    });
+
+    const st = {
+      stats,
+      bossInfo,
+      worldW: WORLD_W,
+      worldH: WORLD_H,
+      timeLeft: waveDuration,
+      elapsed: 0,
+      waveGold: 0,
+      goldCarry: 0,
+      kills: 0,
+      droppedItems: [],
+      comebackUsed: false,
+      awaitingRevive: false,
+      finished: false,
+      rebirthLeft: stats.rebirthTier >= 7 ? 1 : 0,
+      rebirthCd: 0,
+      shake: 0,
+      hero: {
+        x: WORLD_W / 2,
+        y: WORLD_H / 2,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        hp: stats.maxHp,
+        shield: 0,
+        atkCd: 0.25,
+        bkbTimer: 0,
+        satanicTimer: 0,
+        hasteTimer: 0,
+        slowTimer: 0,
+        invulnTimer: 0.8,
+        anim: 0,
+      },
+      keys: {},
+      joy: {
+        active: false,
+        id: null,
+        ox: 0,
+        oy: 0,
+        cx: 0,
+        cy: 0,
+        dx: 0,
+        dy: 0,
+      },
+      slotSkills,
+      enemies: [],
+      heroBullets: [],
+      enemyBullets: [],
+      hazards: [],
+      coins: [],
+      beams: [],
+      rings: [],
+      vortexes: [],
+      chronoZones: [],
+      particles: [],
+      texts: [],
+      spawnTimer: 0.4,
+      bossSpawned: false,
+    };
+
+    stateRef.current = st;
+
+    // Spawn Boss immediately on Boss Waves!
+    if (bossInfo) {
+      st.bossSpawned = true;
+      SFX.bossWarn();
+      const bossHp = Math.round(420 * Math.pow(1.37, wave - 1) * (wave <= 3 ? 0.82 : 1));
+      const bossDmg = Math.round(18 * Math.pow(1.21, wave - 1));
+      st.enemies.push({
+        id: Math.random(),
+        kind: 'boss',
+        isBoss: true,
+        name: bossInfo.name,
+        x: WORLD_W / 2,
+        y: 120,
+        r: bossInfo.radius,
+        color: bossInfo.color,
+        hp: bossHp,
+        maxHp: bossHp,
+        speed: 74 + Math.min(45, wave * 1.6),
+        dmg: bossDmg,
+        armor: Math.min(35, 3 + wave),
+        castCd: 3.2,
+        hitCd: 0,
+        stunTimer: 0,
+        hexTimer: 0,
+        slowTimer: 0,
+        goldVal: Math.round(45 + wave * 18),
+      });
+      st.texts.push({
+        x: WORLD_W / 2,
+        y: 190,
+        txt: `⚠️ БОСС ВОЛНЫ: ${bossInfo.name.toUpperCase()}!`,
+        color: '#fde047',
+        life: 2.2,
+        big: true,
+      });
+    }
+
+    // Keyboard support for Yandex desktop browser
+    const onKeyDown = (e) => {
+      st.keys[e.code] = true;
+    };
+    const onKeyUp = (e) => {
+      st.keys[e.code] = false;
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+
+    // Floating Touch / Pointer Joystick
+    const getCanvasLocal = (clientX, clientY) => {
+      const rect = canvas.getBoundingClientRect();
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    };
+
+    const onPointerDown = (e) => {
+      if (st.joy.active) return;
+      canvas.setPointerCapture?.(e.pointerId);
+      const pt = getCanvasLocal(e.clientX, e.clientY);
+      st.joy.active = true;
+      st.joy.id = e.pointerId;
+      st.joy.ox = pt.x;
+      st.joy.oy = pt.y;
+      st.joy.cx = pt.x;
+      st.joy.cy = pt.y;
+      st.joy.dx = 0;
+      st.joy.dy = 0;
+    };
+
+    const onPointerMove = (e) => {
+      if (!st.joy.active || st.joy.id !== e.pointerId) return;
+      const pt = getCanvasLocal(e.clientX, e.clientY);
+      const rx = pt.x - st.joy.ox;
+      const ry = pt.y - st.joy.oy;
+      const maxJoy = 48;
+      const d = Math.hypot(rx, ry);
+      if (d > maxJoy) {
+        st.joy.cx = st.joy.ox + (rx / d) * maxJoy;
+        st.joy.cy = st.joy.oy + (ry / d) * maxJoy;
+        st.joy.dx = rx / d;
+        st.joy.dy = ry / d;
+      } else {
+        st.joy.cx = pt.x;
+        st.joy.cy = pt.y;
+        st.joy.dx = d > 5 ? rx / maxJoy : 0;
+        st.joy.dy = d > 5 ? ry / maxJoy : 0;
+      }
+    };
+
+    const onPointerUp = (e) => {
+      if (st.joy.active && st.joy.id === e.pointerId) {
+        st.joy.active = false;
+        st.joy.id = null;
+        st.joy.dx = 0;
+        st.joy.dy = 0;
+      }
+    };
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+
+    // Helper functions inside simulation
+    const addHeal = (amount, sourceIsSkill = false) => {
+      if (amount <= 0) return;
+      const h = st.hero;
+      const missing = st.stats.maxHp - h.hp;
+      const toHp = Math.min(missing, amount);
+      h.hp += toHp;
+      const extra = amount - toHp;
+      if (extra > 0 && st.stats.overhealShield > 0) {
+        h.shield = Math.min(st.stats.maxHp, h.shield + extra * 0.75);
+      }
+      // Holy Heal -> Pure Damage Aura (`Сердце Богини Жизни`)
+      if (st.stats.healToDmg > 0 && amount >= 4) {
+        const burn = amount * st.stats.healToDmg;
+        for (const e of st.enemies) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) < 185) {
+            e.hp -= burn;
+          }
+        }
+      }
+      if (sourceIsSkill && amount >= 18) {
+        st.texts.push({
+          x: h.x + (Math.random() - 0.5) * 24,
+          y: h.y - 28,
+          txt: `+${Math.round(amount)} ХП`,
+          color: '#4ade80',
+          life: 0.75,
+        });
+      }
+    };
+
+    const dealDamageToEnemy = (e, rawDmg, isMagic = false, canCrit = false, labelOverride = null) => {
+      if (!e || e.hp <= 0) return 0;
+      let dmg = rawDmg;
+      let isCrit = false;
+
+      if (canCrit && Math.random() * 100 < st.stats.critChance) {
+        isCrit = true;
+        dmg *= st.stats.critMult;
+      }
+      if (e.hexTimer > 0) {
+        dmg *= 1.45; // Frogs take +45% bonus damage!
+      }
+      if (!isMagic) {
+        const effArmor = Math.max(0, (e.armor || 0) - st.stats.armorPierce);
+        dmg *= 100 / (100 + effArmor * 4);
+      }
+      dmg = Math.max(1, Math.round(dmg));
+      e.hp -= dmg;
+
+      // Lifesteal & Spellvamp
+      if (!isMagic && st.stats.lifestealPct > 0) {
+        const mult = st.hero.satanicTimer > 0 ? 3.2 : 1;
+        addHeal((dmg * st.stats.lifestealPct * mult) / 100, false);
+      }
+      if (isMagic && st.stats.spellvampPct > 0) {
+        addHeal((dmg * st.stats.spellvampPct) / 100, false);
+      }
+
+      if (st.texts.length < 42 && (isCrit || isMagic || dmg >= e.maxHp * 0.08 || Math.random() < 0.45)) {
+        st.texts.push({
+          x: e.x + (Math.random() - 0.5) * 20,
+          y: e.y - e.r - 6,
+          txt: labelOverride || (isCrit ? `${dmg}!` : `${dmg}`),
+          color: isCrit ? '#fb7185' : isMagic ? '#67e8f9' : '#f8fafc',
+          life: isCrit ? 0.8 : 0.55,
+          big: isCrit,
+        });
+      }
+      return dmg;
+    };
+
+    const tryBlockIncomingControlOrSpell = (attacker) => {
+      // 1. Golden BKB Avatar blocks ALL control & magic!
+      if (st.hero.bkbTimer > 0) {
+        st.texts.push({
+          x: st.hero.x,
+          y: st.hero.y - 34,
+          txt: 'ИММУНИТЕТ БКБ!',
+          color: '#fde047',
+          life: 0.75,
+        });
+        return true;
+      }
+      // 2. Auto-Linken / Lotus Sphere (`spellblock`)!
+      const sphereSlot = st.slotSkills.find((s) => s && s.skill.type === 'spellblock' && s.ready);
+      if (sphereSlot) {
+        sphereSlot.ready = false;
+        sphereSlot.cdLeft = sphereSlot.maxCd;
+        sphereSlot.flash = 0.8;
+        SFX.block();
+        st.rings.push({
+          x: st.hero.x,
+          y: st.hero.y,
+          r: 18,
+          maxR: 92,
+          color: '#38bdf8',
+          alpha: 1,
+          lw: 5,
+        });
+        const reflectMult = sphereSlot.skill.reflect || 0;
+        if (reflectMult > 0 && attacker && attacker.hp > 0) {
+          attacker.hexTimer = Math.max(attacker.hexTimer, 2.5);
+          dealDamageToEnemy(
+            attacker,
+            (sphereSlot.skill.power + st.stats.magDmg * 2.2) * sphereSlot.mult * reflectMult,
+            true,
+            false,
+            'ОТРАЖЕНИЕ ХЕКСА!'
+          );
+          st.beams.push({
+            x1: st.hero.x,
+            y1: st.hero.y,
+            x2: attacker.x,
+            y2: attacker.y,
+            color: '#22d3ee',
+            w: 6,
+            life: 0.3,
+          });
+        } else {
+          st.texts.push({
+            x: st.hero.x,
+            y: st.hero.y - 36,
+            txt: 'БЛОК СФЕРЫ!',
+            color: '#38bdf8',
+            life: 0.9,
+            big: true,
+          });
+        }
+        return true;
+      }
+      return false;
+    };
+
+    const damageHero = (rawDmg, attacker = null, isMagicOrControl = false) => {
+      const h = st.hero;
+      if (h.invulnTimer > 0 || st.awaitingRevive || st.finished) return;
+      if (h.bkbTimer > 0) {
+        if (Math.random() < 0.35) {
+          st.texts.push({ x: h.x, y: h.y - 32, txt: 'АВАТАР 0', color: '#fde047', life: 0.5 });
+        }
+        return;
+      }
+      if (isMagicOrControl && tryBlockIncomingControlOrSpell(attacker)) {
+        return;
+      }
+      // Evasion check (also counter-dagger at high evasion!)
+      if (!isMagicOrControl && Math.random() * 100 < st.stats.evasionPct) {
+        st.texts.push({ x: h.x, y: h.y - 28, txt: 'УВОРОТ!', color: '#86efac', life: 0.55 });
+        if (st.stats.evasionPct >= 35 && attacker && attacker.hp > 0) {
+          st.heroBullets.push({
+            x: h.x,
+            y: h.y,
+            vx: ((attacker.x - h.x) / (Math.hypot(attacker.x - h.x, attacker.y - h.y) || 1)) * 520,
+            vy: ((attacker.y - h.y) / (Math.hypot(attacker.x - h.x, attacker.y - h.y) || 1)) * 520,
+            dmg: st.stats.physDmg * 1.4,
+            color: '#bef264',
+            r: 6,
+            life: 0.9,
+          });
+        }
+        return;
+      }
+
+      let dmg = rawDmg;
+      dmg = Math.max(1, dmg - st.stats.flatBlock);
+      dmg *= 100 / (100 + Math.max(0, st.stats.armor) * 4.2);
+      dmg *= 1 - st.stats.dmgReductionPct / 100;
+
+      // Archangel One-Shot Protection (`Корона Архангела`)
+      if (st.stats.oneshotCapPct > 0) {
+        const cap = (st.stats.maxHp * st.stats.oneshotCapPct) / 100;
+        if (dmg > cap) dmg = cap;
+      }
+      dmg = Math.max(1, Math.round(dmg));
+
+      // Thorns reflect (`Шипастая Кольчуга` -> `Трон Мученика`)
+      if (st.stats.thornsPct > 0 && attacker && attacker.hp > 0) {
+        const refDmg = (rawDmg * st.stats.thornsPct) / 100 + st.stats.maxHp * 0.015;
+        dealDamageToEnemy(attacker, refDmg, true, false);
+      }
+
+      // Absorb with Blood Shield first
+      if (h.shield > 0) {
+        const ab = Math.min(h.shield, dmg);
+        h.shield -= ab;
+        dmg -= ab;
+      }
+      h.hp -= dmg;
+      st.shake = Math.min(10, st.shake + 3.5);
+
+      // Check lethal damage -> Phoenix Rebirth item FIRST, then Rewarded Ad Comeback!
+      if (h.hp <= 0) {
+        if (st.rebirthLeft > 0 || (st.stats.rebirthTier === 9 && st.rebirthCd <= 0)) {
+          if (st.stats.rebirthTier < 9) st.rebirthLeft -= 1;
+          st.rebirthCd = 20;
+          h.hp = Math.round(st.stats.maxHp * (st.stats.rebirthTier >= 8 ? 1.0 : 0.55));
+          h.invulnTimer = 1.6;
+          SFX.bkb();
+          st.rings.push({ x: h.x, y: h.y, r: 15, maxR: 230, color: '#fb923c', alpha: 1, lw: 7 });
+          st.texts.push({
+            x: h.x,
+            y: h.y - 40,
+            txt: '🔥 ВОСКРЕШЕНИЕ ФЕНИКСА!',
+            color: '#fde047',
+            life: 1.4,
+            big: true,
+          });
+          for (const e of st.enemies) {
+            if (Math.hypot(e.x - h.x, e.y - h.y) < 230) {
+              e.stunTimer = Math.max(e.stunTimer, 1.8);
+              dealDamageToEnemy(e, st.stats.magDmg * 4 + 180, true, false);
+            }
+          }
+          return;
+        }
+
+        h.hp = 0;
+        if (!st.comebackUsed) {
+          st.comebackUsed = true;
+          st.awaitingRevive = true;
+          SFX.defeat();
+          onLowHpComebackOffer?.({
+            finishDefeat: () => {
+              if (st.finished) return;
+              st.finished = true;
+              onWaveComplete({
+                won: false,
+                goldEarned: Math.round(st.waveGold),
+                kills: st.kills,
+                droppedItems: st.droppedItems,
+              });
+            },
+          });
+        } else if (!st.finished) {
+          st.finished = true;
+          SFX.defeat();
+          onWaveComplete({
+            won: false,
+            goldEarned: Math.round(st.waveGold),
+            kills: st.kills,
+            droppedItems: st.droppedItems,
+          });
+        }
+      }
+    };
+
+    const fireAutoSkill = (slot) => {
+      const h = st.hero;
+      const sk = slot.skill;
+      const pwr = (sk.power || 40) * slot.mult;
+      const magScale = st.stats.magDmg * 1.45;
+      const physScale = st.stats.physDmg * 1.45;
+
+      // Sort living enemies by distance & by maxHp
+      const living = st.enemies.filter((e) => e.hp > 0);
+      const nearest = [...living].sort(
+        (a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y)
+      );
+      const toughest = [...living].sort((a, b) => b.hp - a.hp);
+
+      if (sk.type === 'spellblock') {
+        slot.ready = true;
+        slot.flash = 0.5;
+        return true;
+      }
+
+      if (sk.type === 'goldenBkb') {
+        h.bkbTimer = Math.max(h.bkbTimer, sk.dur || 2.0);
+        SFX.bkb();
+        st.rings.push({ x: h.x, y: h.y, r: 16, maxR: 135, color: '#facc15', alpha: 1, lw: 6 });
+        st.texts.push({
+          x: h.x,
+          y: h.y - 40,
+          txt: `👑 ЗОЛОТОЙ АВАТАР ${sk.dur}С!`,
+          color: '#fde047',
+          life: 1.1,
+          big: true,
+        });
+        for (const e of nearest) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) < 140) {
+            dealDamageToEnemy(e, pwr + physScale, true, false);
+          }
+        }
+        return true;
+      }
+
+      if (sk.type === 'healBurst' || sk.type === 'manaPulse' || sk.type === 'holyBarrier') {
+        h.slowTimer = 0;
+        addHeal(pwr + st.stats.maxHp * 0.08, true);
+        st.rings.push({ x: h.x, y: h.y, r: 14, maxR: 130, color: '#34d399', alpha: 0.9, lw: 4 });
+        for (const e of nearest) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) < 135) {
+            dealDamageToEnemy(e, pwr * 0.7 + magScale, true, false);
+          }
+        }
+        return true;
+      }
+
+      if (sk.type === 'satanicSurge') {
+        h.satanicTimer = Math.max(h.satanicTimer, sk.dur || 2.5);
+        st.rings.push({ x: h.x, y: h.y, r: 14, maxR: 120, color: '#f43f5e', alpha: 0.95, lw: 5 });
+        st.texts.push({ x: h.x, y: h.y - 36, txt: '🧛 САТАНИК ОТЖОР!', color: '#fb7185', life: 0.95 });
+        return true;
+      }
+
+      if (sk.type === 'warCry') {
+        h.hasteTimer = 3.0;
+        st.rings.push({ x: h.x, y: h.y, r: 16, maxR: 180, color: '#fbbf24', alpha: 0.85, lw: 4 });
+        st.texts.push({ x: h.x, y: h.y - 34, txt: '⚡ МАРШ УСКОРЕНИЯ!', color: '#fde047', life: 0.85 });
+        return true;
+      }
+
+      // Offensive / Control skills require at least 1 enemy in arena
+      if (living.length === 0) return false;
+
+      if (sk.type === 'laser') {
+        const t = toughest[0];
+        SFX.laser();
+        const dmg = dealDamageToEnemy(t, pwr + magScale * 2.2, true, false);
+        if (sk.healPct > 0) addHeal(dmg * sk.healPct, true);
+        st.beams.push({ x1: h.x, y1: h.y, x2: t.x, y2: t.y, color: '#fb7185', w: 8, life: 0.28 });
+        st.rings.push({ x: t.x, y: t.y, r: 8, maxR: 52, color: '#f43f5e', alpha: 1, lw: 4 });
+        return true;
+      }
+
+      if (sk.type === 'meteor') {
+        const count = sk.count || 1;
+        for (let i = 0; i < count; i++) {
+          const target = living[Math.floor(Math.random() * living.length)] || nearest[0];
+          const mx = target.x + (Math.random() - 0.5) * 45;
+          const my = target.y + (Math.random() - 0.5) * 45;
+          st.rings.push({ x: mx, y: my, r: 10, maxR: 115, color: '#fb923c', alpha: 1, lw: 6 });
+          st.beams.push({ x1: mx - 60, y1: my - 180, x2: mx, y2: my, color: '#fdba74', w: 10, life: 0.25 });
+          for (const e of living) {
+            if (Math.hypot(e.x - mx, e.y - my) < 115 + e.r) {
+              dealDamageToEnemy(e, pwr + magScale * 1.5, true, false);
+            }
+          }
+        }
+        st.shake = Math.min(10, st.shake + 4);
+        return true;
+      }
+
+      if (sk.type === 'chrono') {
+        const t = toughest[0];
+        st.chronoZones.push({ x: t.x, y: t.y, r: 135, life: sk.dur || 1.6 });
+        st.texts.push({ x: t.x, y: t.y - 40, txt: '⏳ ХРОНОСФЕРА!', color: '#a5b4fc', life: 1.1, big: true });
+        for (const e of living) {
+          if (Math.hypot(e.x - t.x, e.y - t.y) < 140 + e.r) {
+            e.stunTimer = Math.max(e.stunTimer, sk.dur || 1.6);
+            dealDamageToEnemy(e, pwr + magScale, true, false);
+          }
+        }
+        return true;
+      }
+
+      if (sk.type === 'hex') {
+        const cnt = sk.targets || 1;
+        SFX.hex();
+        toughest.slice(0, cnt).forEach((t) => {
+          t.hexTimer = Math.max(t.hexTimer, sk.dur || 2.2);
+          dealDamageToEnemy(t, pwr + magScale, true, false, '🐸 В ЖАБКУ!');
+          st.rings.push({ x: t.x, y: t.y, r: 8, maxR: 48, color: '#e879f9', alpha: 1, lw: 4 });
+        });
+        return true;
+      }
+
+      if (sk.type === 'rootChains') {
+        nearest.slice(0, 5).forEach((t) => {
+          t.stunTimer = Math.max(t.stunTimer, sk.dur || 1.4);
+          dealDamageToEnemy(t, pwr + magScale * 1.1, true, false);
+          st.beams.push({ x1: h.x, y1: h.y, x2: t.x, y2: t.y, color: '#c084fc', w: 4, life: 0.25 });
+        });
+        return true;
+      }
+
+      if (sk.type === 'chainLightning') {
+        const bounces = sk.bounces || 4;
+        const targets = nearest.slice(0, bounces);
+        let px = h.x;
+        let py = h.y;
+        targets.forEach((t) => {
+          st.beams.push({ x1: px, y1: py, x2: t.x, y2: t.y, color: '#38bdf8', w: 4.5, life: 0.2 });
+          dealDamageToEnemy(t, pwr + magScale * 0.9 + physScale * 0.6, true, false);
+          px = t.x;
+          py = t.y;
+        });
+        return true;
+      }
+
+      if (sk.type === 'multishot' || sk.type === 'clonePulse') {
+        const arrows = sk.arrows || 5;
+        const baseTarget = nearest[0];
+        const baseAng = Math.atan2(baseTarget.y - h.y, baseTarget.x - h.x);
+        for (let i = 0; i < arrows; i++) {
+          const offset = (i - (arrows - 1) / 2) * 0.2;
+          const a = baseAng + offset;
+          st.heroBullets.push({
+            x: h.x,
+            y: h.y,
+            vx: Math.cos(a) * 540,
+            vy: Math.sin(a) * 540,
+            dmg: pwr * 0.65 + physScale * 0.85,
+            color: '#6ee7b7',
+            r: 6,
+            pierce: 2,
+            life: 1.0,
+          });
+        }
+        return true;
+      }
+
+      if (sk.type === 'autoBlink') {
+        // Blink away from closest threat or out of hazard circle!
+        const threat = nearest[0];
+        if (Math.hypot(threat.x - h.x, threat.y - h.y) > 220 && st.hazards.length === 0) {
+          return false; // Hold Auto-Blink until threat is close!
+        }
+        st.rings.push({ x: h.x, y: h.y, r: 12, maxR: 110, color: '#e879f9', alpha: 1, lw: 5 });
+        for (const e of nearest) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) < 120) {
+            dealDamageToEnemy(e, pwr + physScale, true, false);
+          }
+        }
+        const awayAng = Math.atan2(h.y - threat.y, h.x - threat.x) + (Math.random() - 0.5) * 0.7;
+        h.x = Math.max(54, Math.min(st.worldW - 54, h.x + Math.cos(awayAng) * 165));
+        h.y = Math.max(54, Math.min(st.worldH - 54, h.y + Math.sin(awayAng) * 165));
+        h.invulnTimer = Math.max(h.invulnTimer, 0.55);
+        st.rings.push({ x: h.x, y: h.y, r: 8, maxR: 70, color: '#f0abfc', alpha: 1, lw: 4 });
+        st.texts.push({ x: h.x, y: h.y - 34, txt: '✨ АВТО-БЛИНК!', color: '#f0abfc', life: 0.8 });
+        return true;
+      }
+
+      if (
+        sk.type === 'whirlwind' ||
+        sk.type === 'cleaveWave' ||
+        sk.type === 'critSlash' ||
+        sk.type === 'goldSlash' ||
+        sk.type === 'spikeNova' ||
+        sk.type === 'shieldPulse' ||
+        sk.type === 'holyNova' ||
+        sk.type === 'sunPulse'
+      ) {
+        const rad = sk.type === 'whirlwind' || sk.type === 'goldSlash' ? 185 : 165;
+        const colMap = {
+          whirlwind: '#fb923c',
+          cleaveWave: '#fde047',
+          critSlash: '#f43f5e',
+          goldSlash: '#facc15',
+          spikeNova: '#e879f9',
+          shieldPulse: '#fb923c',
+          holyNova: '#fef08a',
+          sunPulse: '#f97316',
+        };
+        st.rings.push({ x: h.x, y: h.y, r: 18, maxR: rad, color: colMap[sk.type] || '#fb923c', alpha: 1, lw: 6 });
+        let hitAny = false;
+        for (const e of living) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) <= rad + e.r) {
+            hitAny = true;
+            dealDamageToEnemy(e, pwr + physScale * 1.25, sk.type === 'holyNova' || sk.type === 'sunPulse', true);
+            if (sk.type === 'goldSlash') {
+              st.waveGold += 2 + Math.floor(wave * 0.4);
+            }
+          }
+        }
+        if (!hitAny && nearest[0]) {
+          // Throw projectile slash toward nearest enemy if nobody is in melee range
+          const t = nearest[0];
+          const a = Math.atan2(t.y - h.y, t.x - h.x);
+          st.heroBullets.push({
+            x: h.x,
+            y: h.y,
+            vx: Math.cos(a) * 480,
+            vy: Math.sin(a) * 480,
+            dmg: pwr + physScale * 1.2,
+            color: colMap[sk.type] || '#fb923c',
+            r: 11,
+            pierce: 4,
+            life: 1.1,
+          });
+        }
+        return true;
+      }
+
+      if (sk.type === 'frostNova') {
+        st.rings.push({ x: h.x, y: h.y, r: 18, maxR: 220, color: '#38bdf8', alpha: 1, lw: 7 });
+        for (const e of living) {
+          if (Math.hypot(e.x - h.x, e.y - h.y) <= 225 + e.r) {
+            e.slowTimer = Math.max(e.slowTimer, sk.dur || 2.5);
+            dealDamageToEnemy(e, pwr + magScale * 1.2, true, false);
+          }
+        }
+        return true;
+      }
+
+      if (sk.type === 'bashSlam') {
+        const t = nearest[0];
+        st.rings.push({ x: t.x, y: t.y, r: 12, maxR: 115, color: '#facc15', alpha: 1, lw: 6 });
+        for (const e of living) {
+          if (Math.hypot(e.x - t.x, e.y - t.y) <= 115 + e.r) {
+            e.stunTimer = Math.max(e.stunTimer, sk.dur || 1.2);
+            dealDamageToEnemy(e, pwr + physScale * 1.35, false, true, 'БАШ!');
+          }
+        }
+        return true;
+      }
+
+      if (sk.type === 'shadowStrike') {
+        const t = toughest[0];
+        st.beams.push({ x1: h.x, y1: h.y, x2: t.x, y2: t.y, color: '#a855f7', w: 6, life: 0.22 });
+        if (sk.execPct > 0 && !t.isBoss && t.hp / t.maxHp <= sk.execPct) {
+          t.hp = 0;
+          st.texts.push({ x: t.x, y: t.y - 24, txt: '💀 КАЗНЬ!', color: '#e879f9', life: 0.9, big: true });
+        } else {
+          dealDamageToEnemy(t, pwr + physScale * 1.8, false, true);
+        }
+        return true;
+      }
+
+      if (sk.type === 'soulDrain') {
+        const t = toughest[0];
+        const pctDmg = Math.min(t.maxHp * 0.22, (t.hp * (sk.drainPct || 8)) / 100);
+        const dealt = dealDamageToEnemy(t, pwr + magScale + pctDmg, true, false);
+        addHeal(dealt * 0.65, true);
+        st.beams.push({ x1: t.x, y1: t.y, x2: h.x, y2: h.y, color: '#f472b6', w: 6, life: 0.28 });
+        return true;
+      }
+
+      if (sk.type === 'midas') {
+        SFX.midas();
+        const nonBoss = living.filter((e) => !e.isBoss);
+        const pool = nonBoss.length > 0 ? nonBoss : living;
+        const targets = pool.slice(0, sk.targets || 1);
+        targets.forEach((t) => {
+          const bonusGold = Math.max(
+            6,
+            Math.round((t.goldVal || 5) * (sk.mult || 5) * (1 + st.stats.goldBonusPct / 100) * 0.45)
+          );
+          st.waveGold += bonusGold;
+          if (!t.isBoss) {
+            t.hp = 0;
+          } else {
+            dealDamageToEnemy(t, pwr + magScale * 2, true, false);
+          }
+          st.beams.push({ x1: h.x, y1: h.y, x2: t.x, y2: t.y, color: '#fde047', w: 7, life: 0.3 });
+          st.rings.push({ x: t.x, y: t.y, r: 8, maxR: 65, color: '#facc15', alpha: 1, lw: 5 });
+          st.texts.push({
+            x: t.x,
+            y: t.y - 28,
+            txt: `✋ МИДАС +${bonusGold}🪙!`,
+            color: '#fde047',
+            life: 1.1,
+            big: true,
+          });
+          // Contraband free item drop chance (`Сундук Контрабанды` / `Философский Камень`)
+          if (st.stats.lootDropTier > 0 && st.droppedItems.length < 2 && Math.random() < 0.28) {
+            st.droppedItems.push(st.stats.lootDropTier);
+            st.texts.push({
+              x: t.x,
+              y: t.y - 52,
+              txt: `🎁 ВЫПАЛ СУНДУК Т${st.stats.lootDropTier}!`,
+              color: '#6ee7b7',
+              life: 1.4,
+              big: true,
+            });
+          }
+        });
+        return true;
+      }
+
+      if (sk.type === 'greedVortex') {
+        const t = toughest[0];
+        st.vortexes.push({ x: t.x, y: t.y, r: 175, life: sk.dur || 1.7, dps: pwr + magScale });
+        st.texts.push({ x: t.x, y: t.y - 36, txt: '🌀 ВОРОНКА АЛЧНОСТИ!', color: '#facc15', life: 1.0, big: true });
+        return true;
+      }
+
+      return false;
+    };
+
+    const spawnMob = () => {
+      // Spawn on perimeter away from hero
+      const edge = Math.floor(Math.random() * 4);
+      let x = 40;
+      let y = 40;
+      if (edge === 0) {
+        x = Math.random() * WORLD_W;
+        y = 32;
+      } else if (edge === 1) {
+        x = Math.random() * WORLD_W;
+        y = WORLD_H - 32;
+      } else if (edge === 2) {
+        x = 32;
+        y = Math.random() * WORLD_H;
+      } else {
+        x = WORLD_W - 32;
+        y = Math.random() * WORLD_H;
+      }
+
+      const hpScale = Math.pow(1.27, wave - 1);
+      const dmgScale = Math.pow(1.17, wave - 1);
+      const roll = Math.random();
+
+      let kind = 'runner';
+      if (wave >= 4 && roll > 0.82) kind = 'charger';
+      else if (wave >= 3 && roll > 0.62) kind = 'shaman';
+      else if (wave >= 2 && roll > 0.42) kind = 'archer';
+
+      const templates = {
+        runner: { r: 14, color: '#f87171', hp: 28, speed: 108, dmg: 9, gold: 3 },
+        archer: { r: 15, color: '#a78bfa', hp: 24, speed: 78, dmg: 11, gold: 4 },
+        shaman: { r: 17, color: '#e879f9', hp: 38, speed: 72, dmg: 12, gold: 6 },
+        charger: { r: 21, color: '#fb923c', hp: 68, speed: 88, dmg: 16, gold: 7 },
+      };
+      const tp = templates[kind];
+      st.enemies.push({
+        id: Math.random(),
+        kind,
+        isBoss: false,
+        x,
+        y,
+        r: tp.r,
+        color: tp.color,
+        hp: Math.round(tp.hp * hpScale),
+        maxHp: Math.round(tp.hp * hpScale),
+        speed: tp.speed + Math.min(45, wave * 1.4),
+        dmg: Math.round(tp.dmg * dmgScale),
+        armor: Math.floor(wave * 0.6),
+        castCd: 1.5 + Math.random() * 1.8,
+        hitCd: 0,
+        stunTimer: 0,
+        hexTimer: 0,
+        slowTimer: 0,
+        dashTimer: 0,
+        dashVx: 0,
+        dashVy: 0,
+        goldVal: Math.round(tp.gold * (1 + wave * 0.22)),
+      });
+    };
+
+    let lastTime = performance.now();
+    let hudSyncTimer = 0;
+    let rafId = 0;
+
+    const tick = (now) => {
+      rafId = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!pausedRef.current && !st.awaitingRevive && !st.finished) {
+        updateSim(dt);
+      }
+      renderScene();
+
+      hudSyncTimer -= dt;
+      if (hudSyncTimer <= 0) {
+        hudSyncTimer = 0.08;
+        const boss = st.enemies.find((e) => e.isBoss && e.hp > 0);
+        setHudState({
+          hp: Math.max(0, Math.round(st.hero.hp)),
+          maxHp: st.stats.maxHp,
+          shield: Math.round(st.hero.shield),
+          timeLeft: Math.max(0, Math.ceil(st.timeLeft)),
+          waveGold: Math.round(st.waveGold),
+          kills: st.kills,
+          bossHp: boss ? Math.max(0, Math.round(boss.hp)) : 0,
+          bossMaxHp: boss ? boss.maxHp : 0,
+          bossName: boss ? boss.name : '',
+          slotCds: st.slotSkills.map((s) => (s ? s.cdLeft : 0)),
+          slotMaxCds: st.slotSkills.map((s) => (s ? s.maxCd : 1)),
+          slotFlash: st.slotSkills.map((s) => (s ? s.flash : 0)),
+          bkbActive: st.hero.bkbTimer > 0,
+          linkenReady: st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready),
+        });
+      }
+    };
+
+    function updateSim(dt) {
+      const h = st.hero;
+      st.elapsed += dt;
+      st.timeLeft -= dt;
+      if (st.rebirthCd > 0) st.rebirthCd -= dt;
+      if (st.shake > 0) st.shake = Math.max(0, st.shake - dt * 28);
+
+      // Passive HP regen & Gold/sec
+      const regenPerSec = st.stats.hpRegen + (st.stats.maxHp * st.stats.hpRegenPct) / 100;
+      if (regenPerSec > 0) addHeal(regenPerSec * dt, false);
+
+      if (st.stats.goldPerSec > 0) {
+        st.goldCarry += st.stats.goldPerSec * dt;
+        if (st.goldCarry >= 1) {
+          const whole = Math.floor(st.goldCarry);
+          st.waveGold += whole;
+          st.goldCarry -= whole;
+        }
+      }
+
+      // Radiance Solar Burn Aura (`Уголь Пламени` -> `Сверхновая Солнечного Бога`)
+      if (st.stats.radianceDps > 0) {
+        const rad = 215;
+        for (const e of st.enemies) {
+          if (e.hp > 0 && Math.hypot(e.x - h.x, e.y - h.y) <= rad + e.r) {
+            e.hp -= st.stats.radianceDps * dt;
+          }
+        }
+      }
+
+      // Hero timers
+      if (h.bkbTimer > 0) h.bkbTimer -= dt;
+      if (h.satanicTimer > 0) h.satanicTimer -= dt;
+      if (h.hasteTimer > 0) h.hasteTimer -= dt;
+      if (h.slowTimer > 0) h.slowTimer -= dt;
+      if (h.invulnTimer > 0) h.invulnTimer -= dt;
+
+      // Movement vector (Floating Joystick + WASD)
+      let mx = st.joy.dx;
+      let my = st.joy.dy;
+      if (st.keys.KeyW || st.keys.ArrowUp) my -= 1;
+      if (st.keys.KeyS || st.keys.ArrowDown) my += 1;
+      if (st.keys.KeyA || st.keys.ArrowLeft) mx -= 1;
+      if (st.keys.KeyD || st.keys.ArrowRight) mx += 1;
+      const mLen = Math.hypot(mx, my);
+      if (mLen > 1) {
+        mx /= mLen;
+        my /= mLen;
+      }
+
+      const baseSpd = 215 * (1 + st.stats.moveSpeedPct / 100) * (h.hasteTimer > 0 ? 1.28 : 1) * (h.slowTimer > 0 ? 0.62 : 1);
+      h.vx = mx * baseSpd;
+      h.vy = my * baseSpd;
+      h.x = Math.max(36, Math.min(WORLD_W - 36, h.x + h.vx * dt));
+      h.y = Math.max(36, Math.min(WORLD_H - 36, h.y + h.vy * dt));
+      if (Math.abs(mx) > 0.08) h.facing = mx > 0 ? 1 : -1;
+      if (mLen > 0.08) h.anim += dt * 11;
+
+      // Hero Auto-Basic Attack ( + Altushka Clones!)
+      h.atkCd -= dt;
+      if (h.atkCd <= 0 && st.enemies.length > 0) {
+        let best = null;
+        let bestD = 370;
+        for (const e of st.enemies) {
+          if (e.hp <= 0) continue;
+          const d = Math.hypot(e.x - h.x, e.y - h.y);
+          if (d < bestD) {
+            bestD = d;
+            best = e;
+          }
+        }
+        if (best) {
+          const atkRate = 1.45 * (1 + st.stats.atkSpeedPct / 100) * (h.hasteTimer > 0 ? 1.35 : 1);
+          h.atkCd = Math.max(0.14, 1 / atkRate);
+          const ang = Math.atan2(best.y - h.y, best.x - h.x);
+          const baseShotDmg = st.stats.physDmg + st.stats.magDmg * 0.55;
+          st.heroBullets.push({
+            x: h.x,
+            y: h.y,
+            vx: Math.cos(ang) * 560,
+            vy: Math.sin(ang) * 560,
+            dmg: baseShotDmg,
+            color: h.bkbTimer > 0 ? '#fde047' : '#f472b6',
+            r: 6,
+            pierce: st.stats.cleavePct >= 65 ? 2 : 1,
+            cleavePct: st.stats.cleavePct,
+            life: 0.85,
+          });
+          SFX.hit();
+
+          // Altushka Clones also fire alongside her!
+          for (let c = 0; c < st.stats.clones; c++) {
+            const ca = st.elapsed * 2.4 + (c * Math.PI * 2) / st.stats.clones;
+            const cx = h.x + Math.cos(ca) * 44;
+            const cy = h.y + Math.sin(ca) * 44;
+            const cAng = Math.atan2(best.y - cy, best.x - cx);
+            st.heroBullets.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(cAng) * 560,
+              vy: Math.sin(cAng) * 560,
+              dmg: baseShotDmg * 0.65,
+              color: '#5eead4',
+              r: 5,
+              pierce: 1,
+              life: 0.8,
+            });
+          }
+        }
+      }
+
+      // Tick all 6 Equipped Item Auto-Skills!
+      for (const slot of st.slotSkills) {
+        if (!slot) continue;
+        if (slot.flash > 0) slot.flash = Math.max(0, slot.flash - dt * 2.2);
+        if (slot.skill.type === 'spellblock') {
+          if (!slot.ready) {
+            slot.cdLeft -= dt;
+            if (slot.cdLeft <= 0) {
+              slot.cdLeft = 0;
+              slot.ready = true;
+              slot.flash = 0.6;
+            }
+          }
+        } else {
+          slot.cdLeft -= dt;
+          if (slot.cdLeft <= 0) {
+            const fired = fireAutoSkill(slot);
+            slot.cdLeft = fired ? slot.maxCd : 0.35;
+            if (fired) slot.flash = 0.85;
+          }
+        }
+      }
+
+      // Active Greed Vortexes pull enemies in
+      for (let i = st.vortexes.length - 1; i >= 0; i--) {
+        const v = st.vortexes[i];
+        v.life -= dt;
+        for (const e of st.enemies) {
+          const dx = v.x - e.x;
+          const dy = v.y - e.y;
+          const d = Math.hypot(dx, dy) || 1;
+          if (d < v.r) {
+            if (!e.isBoss) {
+              e.x += (dx / d) * 155 * dt;
+              e.y += (dy / d) * 155 * dt;
+            }
+            e.hp -= v.dps * 0.55 * dt;
+          }
+        }
+        if (v.life <= 0) st.vortexes.splice(i, 1);
+      }
+
+      // Chrono zones
+      for (let i = st.chronoZones.length - 1; i >= 0; i--) {
+        st.chronoZones[i].life -= dt;
+        if (st.chronoZones[i].life <= 0) st.chronoZones.splice(i, 1);
+      }
+
+      // Boss / Charger ground hazard telegraphs
+      for (let i = st.hazards.length - 1; i >= 0; i--) {
+        const hz = st.hazards[i];
+        hz.t += dt;
+        // If Altushka has Auto-Blink ready right before slam hits, Auto-Blink saves her!
+        if (hz.t >= hz.delay - 0.12 && Math.hypot(h.x - hz.x, h.y - hz.y) < hz.r) {
+          const blinkSlot = st.slotSkills.find((s) => s && s.skill.type === 'autoBlink' && s.cdLeft <= 0.4);
+          if (blinkSlot) {
+            fireAutoSkill(blinkSlot);
+            blinkSlot.cdLeft = blinkSlot.maxCd;
+            blinkSlot.flash = 1;
+          }
+        }
+        if (hz.t >= hz.delay) {
+          st.rings.push({ x: hz.x, y: hz.y, r: 12, maxR: hz.r, color: '#ef4444', alpha: 1, lw: 6 });
+          if (Math.hypot(h.x - hz.x, h.y - hz.y) <= hz.r + 12) {
+            damageHero(hz.dmg, hz.owner, true);
+          }
+          st.hazards.splice(i, 1);
+        }
+      }
+
+      // Spawn regular mobs
+      st.spawnTimer -= dt;
+      const maxAlive = st.bossInfo ? 16 : Math.min(34, 12 + wave * 2);
+      if (st.spawnTimer <= 0 && st.timeLeft > 1.5 && st.enemies.length < maxAlive) {
+        const batch = st.bossInfo ? 1 : wave >= 8 ? 2 : 1;
+        for (let b = 0; b < batch; b++) spawnMob();
+        st.spawnTimer = st.bossInfo ? 1.55 : Math.max(0.36, 1.15 - wave * 0.035);
+      }
+
+      // Update enemies
+      for (let i = st.enemies.length - 1; i >= 0; i--) {
+        const e = st.enemies[i];
+        if (e.hp <= 0) {
+          st.kills += 1;
+          if (st.stats.killHeal > 0) addHeal(st.stats.killHeal, false);
+          const gVal = Math.max(1, Math.round(e.goldVal * (1 + st.stats.goldBonusPct / 100)));
+          st.coins.push({ x: e.x, y: e.y, val: gVal });
+          for (let p = 0; p < (e.isBoss ? 22 : 6); p++) {
+            const a = Math.random() * Math.PI * 2;
+            const sp = 50 + Math.random() * 130;
+            st.particles.push({
+              x: e.x,
+              y: e.y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              color: e.color,
+              life: 0.45 + Math.random() * 0.3,
+            });
+          }
+          const killedWasBoss = e.isBoss;
+          st.enemies.splice(i, 1);
+
+          // Killing the Wave Boss clears the Boss Wave in triumph!
+          if (killedWasBoss && !st.finished) {
+            st.finished = true;
+            // Collect remaining ground coins automatically!
+            for (const c of st.coins) st.waveGold += c.val;
+            st.coins.length = 0;
+            SFX.waveWin();
+            onWaveComplete({
+              won: true,
+              bossKilled: true,
+              goldEarned: Math.round(st.waveGold + 35 + wave * 12),
+              kills: st.kills,
+              droppedItems: st.droppedItems,
+            });
+            return;
+          }
+          continue;
+        }
+
+        if (e.hitCd > 0) e.hitCd -= dt;
+        if (e.stunTimer > 0) {
+          e.stunTimer -= dt;
+          continue;
+        }
+        if (e.hexTimer > 0) e.hexTimer -= dt;
+        if (e.slowTimer > 0) e.slowTimer -= dt;
+
+        const dx = h.x - e.x;
+        const dy = h.y - e.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const spdMult = (e.hexTimer > 0 ? 0.35 : 1) * (e.slowTimer > 0 ? 0.52 : 1);
+
+        if (e.dashTimer > 0) {
+          e.dashTimer -= dt;
+          e.x += e.dashVx * dt;
+          e.y += e.dashVy * dt;
+        } else if (e.kind === 'archer' && dist < 235 && e.hexTimer <= 0) {
+          // Keep slight range
+          if (dist < 155) {
+            e.x -= (dx / dist) * e.speed * 0.6 * spdMult * dt;
+            e.y -= (dy / dist) * e.speed * 0.6 * spdMult * dt;
+          }
+        } else {
+          e.x += (dx / dist) * e.speed * spdMult * dt;
+          e.y += (dy / dist) * e.speed * spdMult * dt;
+        }
+
+        e.x = Math.max(e.r, Math.min(WORLD_W - e.r, e.x));
+        e.y = Math.max(e.r, Math.min(WORLD_H - e.r, e.y));
+
+        // Enemy special attacks (disabled while Hexed into a Frog!)
+        if (e.hexTimer <= 0) {
+          e.castCd -= dt;
+          if (e.kind === 'archer' && e.castCd <= 0 && dist < 380) {
+            e.castCd = 2.4;
+            st.enemyBullets.push({
+              x: e.x,
+              y: e.y,
+              vx: (dx / dist) * 255,
+              vy: (dy / dist) * 255,
+              dmg: e.dmg,
+              isControl: false,
+              color: '#f87171',
+              r: 6,
+              owner: e,
+              life: 2.2,
+            });
+          } else if (e.kind === 'shaman' && e.castCd <= 0 && dist < 420) {
+            // Swamp Shaman fires a purple HEX/CONTROL bolt -> Linken Sphere & Golden BKB counter it!
+            e.castCd = 3.6;
+            st.enemyBullets.push({
+              x: e.x,
+              y: e.y,
+              vx: (dx / dist) * 240,
+              vy: (dy / dist) * 240,
+              dmg: e.dmg,
+              isControl: true,
+              color: '#e879f9',
+              r: 8,
+              owner: e,
+              life: 2.4,
+            });
+          } else if (e.kind === 'charger' && e.castCd <= 0 && dist < 290) {
+            e.castCd = 3.8;
+            e.dashTimer = 0.42;
+            e.dashVx = (dx / dist) * 320;
+            e.dashVy = (dy / dist) * 320;
+          } else if (e.isBoss && e.castCd <= 0) {
+            e.castCd = 3.1;
+            // Boss places telegraphed ground slam under Altushka + fires radial bolts!
+            st.hazards.push({
+              x: h.x,
+              y: h.y,
+              r: 95,
+              t: 0,
+              delay: 1.15,
+              dmg: e.dmg * 1.65,
+              owner: e,
+            });
+            const radial = 6 + Math.min(6, Math.floor(wave / 4));
+            for (let k = 0; k < radial; k++) {
+              const ba = (k * Math.PI * 2) / radial + st.elapsed;
+              st.enemyBullets.push({
+                x: e.x,
+                y: e.y,
+                vx: Math.cos(ba) * 220,
+                vy: Math.sin(ba) * 220,
+                dmg: e.dmg * 0.9,
+                isControl: k % 3 === 0,
+                color: k % 3 === 0 ? '#e879f9' : '#fb923c',
+                r: 7,
+                owner: e,
+                life: 2.8,
+              });
+            }
+          }
+        }
+
+        // Melee collision with Altushka
+        if (dist <= e.r + 18 && e.hitCd <= 0 && e.hexTimer <= 0) {
+          e.hitCd = 0.75;
+          damageHero(e.dmg, e, false);
+        }
+      }
+
+      // Hero projectiles
+      for (let i = st.heroBullets.length - 1; i >= 0; i--) {
+        const b = st.heroBullets[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.life -= dt;
+        let remove = b.life <= 0 || b.x < 0 || b.x > WORLD_W || b.y < 0 || b.y > WORLD_H;
+        if (!remove) {
+          for (const e of st.enemies) {
+            if (e.hp <= 0 || b.lastHit === e.id) continue;
+            if (Math.hypot(e.x - b.x, e.y - b.y) <= e.r + b.r + 4) {
+              dealDamageToEnemy(e, b.dmg, false, true);
+              // Cleave splash
+              if (b.cleavePct > 0) {
+                for (const other of st.enemies) {
+                  if (other.id !== e.id && other.hp > 0 && Math.hypot(other.x - e.x, other.y - e.y) < 95) {
+                    dealDamageToEnemy(other, (b.dmg * b.cleavePct) / 100, false, false);
+                  }
+                }
+              }
+              b.lastHit = e.id;
+              b.pierce = (b.pierce || 1) - 1;
+              if (b.pierce <= 0) {
+                remove = true;
+                break;
+              }
+            }
+          }
+        }
+        if (remove) st.heroBullets.splice(i, 1);
+      }
+
+      // Enemy projectiles
+      for (let i = st.enemyBullets.length - 1; i >= 0; i--) {
+        const b = st.enemyBullets[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.life -= dt;
+        if (Math.hypot(b.x - h.x, b.y - h.y) <= b.r + 16) {
+          if (b.isControl) {
+            if (!tryBlockIncomingControlOrSpell(b.owner)) {
+              h.slowTimer = 1.1;
+              damageHero(b.dmg, b.owner, false);
+              st.texts.push({ x: h.x, y: h.y - 34, txt: 'ПРОКЛЯТИЕ ШАМАНА!', color: '#e879f9', life: 0.8 });
+            }
+          } else {
+            damageHero(b.dmg, b.owner, false);
+          }
+          st.enemyBullets.splice(i, 1);
+          continue;
+        }
+        if (b.life <= 0 || b.x < 0 || b.x > WORLD_W || b.y < 0 || b.y > WORLD_H) {
+          st.enemyBullets.splice(i, 1);
+        }
+      }
+
+      // Coins magnet & pickup
+      const pickupRad = 95 + st.stats.magnetBonus;
+      for (let i = st.coins.length - 1; i >= 0; i--) {
+        const c = st.coins[i];
+        const dx = h.x - c.x;
+        const dy = h.y - c.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < pickupRad) {
+          c.x += (dx / d) * 440 * dt;
+          c.y += (dy / d) * 440 * dt;
+        }
+        if (d < 26) {
+          st.waveGold += c.val;
+          SFX.coin();
+          st.coins.splice(i, 1);
+        }
+      }
+
+      // Visual FX decay
+      for (let i = st.beams.length - 1; i >= 0; i--) {
+        st.beams[i].life -= dt;
+        if (st.beams[i].life <= 0) st.beams.splice(i, 1);
+      }
+      for (let i = st.rings.length - 1; i >= 0; i--) {
+        const rg = st.rings[i];
+        rg.r += (rg.maxR - rg.r) * Math.min(1, dt * 11);
+        rg.alpha -= dt * 2.4;
+        if (rg.alpha <= 0) st.rings.splice(i, 1);
+      }
+      for (let i = st.particles.length - 1; i >= 0; i--) {
+        const p = st.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) st.particles.splice(i, 1);
+      }
+      for (let i = st.texts.length - 1; i >= 0; i--) {
+        const t = st.texts[i];
+        t.y -= 32 * dt;
+        t.life -= dt;
+        if (t.life <= 0) st.texts.splice(i, 1);
+      }
+
+      // Wave timer end!
+      if (st.timeLeft <= 0 && !st.finished) {
+        st.finished = true;
+        const bossStillAlive = st.enemies.some((e) => e.isBoss && e.hp > 0);
+        for (const c of st.coins) st.waveGold += c.val;
+        st.coins.length = 0;
+        if (bossStillAlive) {
+          SFX.defeat();
+          onWaveComplete({
+            won: false,
+            bossTimeout: true,
+            goldEarned: Math.round(st.waveGold),
+            kills: st.kills,
+            droppedItems: st.droppedItems,
+          });
+        } else {
+          SFX.waveWin();
+          onWaveComplete({
+            won: true,
+            bossKilled: false,
+            goldEarned: Math.round(st.waveGold + 14 + wave * 6),
+            kills: st.kills,
+            droppedItems: st.droppedItems,
+          });
+        }
+      }
+    }
+
+    function drawAltushka(ctx, x, y, facing, anim, scale = 1, isClone = false, bkb = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (isClone) ctx.globalAlpha = 0.62;
+      const s = scale * (bkb ? 1.28 : 1);
+      ctx.scale(s * facing, s);
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 19, 16, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bounce = Math.sin(anim) * 2.2;
+
+      // Twin-tails hair (iconic Altushka black + neon pink/magenta tips!)
+      const tailSwing = Math.sin(anim * 0.9) * 4;
+      [-1, 1].forEach((dir) => {
+        ctx.strokeStyle = bkb ? '#fde047' : '#181326';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(dir * 11, -10 + bounce);
+        ctx.quadraticCurveTo(dir * (21 + tailSwing * 0.4), 0 + bounce, dir * 18, 12 + bounce);
+        ctx.stroke();
+
+        ctx.strokeStyle = isClone ? '#5eead4' : bkb ? '#fef08a' : '#f43f5e';
+        ctx.lineWidth = 6.5;
+        ctx.beginPath();
+        ctx.moveTo(dir * 19, 4 + bounce);
+        ctx.lineTo(dir * (18 + tailSwing * 0.3), 15 + bounce);
+        ctx.stroke();
+      });
+
+      // Gothic pleated skirt / dress
+      ctx.fillStyle = bkb ? '#eab308' : '#1e1633';
+      ctx.strokeStyle = isClone ? '#2dd4bf' : '#ec4899';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-8, -2 + bounce);
+      ctx.lineTo(8, -2 + bounce);
+      ctx.lineTo(14, 14 + bounce);
+      ctx.lineTo(-14, 14 + bounce);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Platform boots
+      const step = Math.sin(anim) * 3.5;
+      ctx.fillStyle = '#0f0b1a';
+      ctx.fillRect(-9, 13 + step * 0.4, 6, 7);
+      ctx.fillRect(3, 13 - step * 0.4, 6, 7);
+
+      // Choker
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-5, -4 + bounce);
+      ctx.lineTo(5, -4 + bounce);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = bkb ? '#fef08a' : '#fde8e8';
+      ctx.beginPath();
+      ctx.arc(0, -11 + bounce, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bangs
+      ctx.fillStyle = bkb ? '#ca8a04' : '#171224';
+      ctx.beginPath();
+      ctx.arc(0, -13 + bounce, 11.5, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.fill();
+
+      // Pink hair clips (X)
+      ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(4, -17 + bounce);
+      ctx.lineTo(8, -13 + bounce);
+      ctx.moveTo(8, -17 + bounce);
+      ctx.lineTo(4, -13 + bounce);
+      ctx.stroke();
+
+      // Expressive neon eyes
+      ctx.fillStyle = isClone ? '#2dd4bf' : '#e11d48';
+      ctx.beginPath();
+      ctx.arc(-3.5, -10 + bounce, 2, 0, Math.PI * 2);
+      ctx.arc(4.2, -10 + bounce, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderScene() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = Math.max(1, Math.round(rect.width * dpr));
+      const ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const vw = rect.width;
+      const vh = rect.height;
+
+      // Background void
+      ctx.fillStyle = '#090714';
+      ctx.fillRect(0, 0, vw, vh);
+
+      // Camera follows Altushka smoothly inside WORLD_W x WORLD_H
+      const h = st.hero;
+      const zoom = vw < 560 ? 0.86 : 1.0;
+      const halfW = vw / (2 * zoom);
+      const halfH = vh / (2 * zoom);
+      let camX = Math.max(halfW - 40, Math.min(WORLD_W - halfW + 40, h.x));
+      let camY = Math.max(halfH - 40, Math.min(WORLD_H - halfH + 40, h.y));
+      if (WORLD_W * zoom <= vw) camX = WORLD_W / 2;
+      if (WORLD_H * zoom <= vh) camY = WORLD_H / 2;
+
+      const shakeX = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+      const shakeY = st.shake > 0 ? (Math.random() - 0.5) * st.shake : 0;
+
+      ctx.save();
+      ctx.translate(vw / 2 + shakeX, vh / 2 + shakeY);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-camX, -camY);
+
+      // Arena floor & cyber-arcane grid
+      ctx.fillStyle = '#120f24';
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.12)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= WORLD_W; gx += 65) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, WORLD_H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= WORLD_H; gy += 65) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(WORLD_W, gy);
+        ctx.stroke();
+      }
+
+      // Center arena rune circle
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.16)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(WORLD_W / 2, WORLD_H / 2, 150, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Arena border
+      ctx.strokeStyle = st.bossInfo ? '#f43f5e' : '#6366f1';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(2, 2, WORLD_W - 4, WORLD_H - 4);
+
+      // Radiance Solar Burn Aura
+      if (st.stats.radianceDps > 0) {
+        const pulseR = 210 + Math.sin(st.elapsed * 6) * 8;
+        const rg = ctx.createRadialGradient(h.x, h.y, 20, h.x, h.y, pulseR);
+        rg.addColorStop(0, 'rgba(251, 146, 60, 0.04)');
+        rg.addColorStop(0.75, 'rgba(251, 146, 60, 0.16)');
+        rg.addColorStop(1, 'rgba(250, 204, 21, 0.34)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, pulseR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Chrono domes
+      for (const cz of st.chronoZones) {
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.24)';
+        ctx.strokeStyle = '#a5b4fc';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cz.x, cz.y, cz.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Greed Vortexes
+      for (const v of st.vortexes) {
+        ctx.strokeStyle = '#facc15';
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, v.r * (0.7 + 0.3 * Math.sin(st.elapsed * 9)), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Boss ground hazard telegraphs
+      for (const hz of st.hazards) {
+        const prog = Math.min(1, hz.t / hz.delay);
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.9)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+        ctx.beginPath();
+        ctx.arc(hz.x, hz.y, hz.r * prog, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Gold coins
+      for (const c of st.coins) {
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = '#713f12';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Enemies
+      for (const e of st.enemies) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+
+        if (e.hexTimer > 0) {
+          // HEXED INTO A GREEN FROG! 🐸
+          const hop = Math.abs(Math.sin(st.elapsed * 10)) * 6;
+          ctx.fillStyle = '#22c55e';
+          ctx.strokeStyle = '#14532d';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(0, -hop, 13, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(-5, -8 - hop, 3.5, 0, Math.PI * 2);
+          ctx.arc(5, -8 - hop, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Shadow
+          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.beginPath();
+          ctx.ellipse(0, e.r * 0.85, e.r * 0.85, e.r * 0.38, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Body
+          ctx.fillStyle = e.slowTimer > 0 ? '#38bdf8' : e.color;
+          ctx.strokeStyle = e.isBoss ? '#fde047' : '#110c1d';
+          ctx.lineWidth = e.isBoss ? 4 : 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, e.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Horns for Boss or Shaman crown
+          if (e.isBoss || e.kind === 'charger') {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.moveTo(-e.r * 0.7, -e.r * 0.6);
+            ctx.lineTo(-e.r * 1.05, -e.r * 1.25);
+            ctx.lineTo(-e.r * 0.25, -e.r * 0.85);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(e.r * 0.7, -e.r * 0.6);
+            ctx.lineTo(e.r * 1.05, -e.r * 1.25);
+            ctx.lineTo(e.r * 0.25, -e.r * 0.85);
+            ctx.closePath();
+            ctx.fill();
+          } else if (e.kind === 'shaman') {
+            ctx.strokeStyle = '#f0abfc';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, e.r + 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Eyes
+          ctx.fillStyle = '#090714';
+          ctx.beginPath();
+          ctx.arc(-e.r * 0.32, -e.r * 0.15, Math.max(2.2, e.r * 0.14), 0, Math.PI * 2);
+          ctx.arc(e.r * 0.32, -e.r * 0.15, Math.max(2.2, e.r * 0.14), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Stun stars
+          if (e.stunTimer > 0) {
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, -e.r - 8, 12, 4, st.elapsed * 5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Enemy HP mini-bar if damaged
+        if (e.hp < e.maxHp && !e.isBoss) {
+          const bw = Math.max(26, e.r * 1.8);
+          ctx.fillStyle = 'rgba(0,0,0,0.65)';
+          ctx.fillRect(-bw / 2, -e.r - 12, bw, 4.5);
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(-bw / 2, -e.r - 12, bw * Math.max(0, e.hp / e.maxHp), 4.5);
+        }
+        ctx.restore();
+      }
+
+      // Altushka Clones (`Призма Армии Альтушек`)
+      for (let c = 0; c < st.stats.clones; c++) {
+        const ca = st.elapsed * 2.4 + (c * Math.PI * 2) / st.stats.clones;
+        const cx = h.x + Math.cos(ca) * 44;
+        const cy = h.y + Math.sin(ca) * 44;
+        drawAltushka(ctx, cx, cy, h.facing, h.anim + c, 0.88, true, false);
+      }
+
+      // Main Hero: ALTUSHKA!
+      drawAltushka(ctx, h.x, h.y, h.facing, h.anim, 1.05, false, h.bkbTimer > 0);
+
+      // Active Golden BKB Halo
+      if (h.bkbTimer > 0) {
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 32 + Math.sin(st.elapsed * 12) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Active Satanic Crimson Aura
+      if (h.satanicTimer > 0) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 28, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Active Linken Water Sphere Bubble
+      const hasReadyLinken = st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready);
+      if (hasReadyLinken) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y - 2, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Hero Overhead HP + Blood Shield Bar
+      const hbw = 52;
+      ctx.fillStyle = 'rgba(9, 7, 20, 0.85)';
+      ctx.fillRect(h.x - hbw / 2, h.y - 36, hbw, 6.5);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(h.x - hbw / 2, h.y - 36, hbw * Math.max(0, Math.min(1, h.hp / st.stats.maxHp)), 6.5);
+      if (h.shield > 0) {
+        ctx.fillStyle = '#e879f9';
+        ctx.fillRect(h.x - hbw / 2, h.y - 40, hbw * Math.min(1, h.shield / st.stats.maxHp), 3.5);
+      }
+
+      // Projectiles
+      for (const b of st.heroBullets) {
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const b of st.enemyBullets) {
+        ctx.fillStyle = b.color;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Expanding rings
+      for (const rg of st.rings) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, rg.alpha);
+        ctx.strokeStyle = rg.color;
+        ctx.lineWidth = rg.lw || 4;
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Laser & Lightning beams
+      for (const bm of st.beams) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, bm.life * 4);
+        ctx.strokeStyle = bm.color;
+        ctx.lineWidth = bm.w;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bm.x1, bm.y1);
+        ctx.lineTo(bm.x2, bm.y2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1.5, bm.w * 0.35);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Particles
+      for (const p of st.particles) {
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life * 1.6);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Floating combat texts
+      for (const t of st.texts) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, t.life * 1.8);
+        ctx.font = t.big ? 'bold 16px sans-serif' : 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#090714';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(t.txt, t.x, t.y);
+        ctx.fillStyle = t.color;
+        ctx.fillText(t.txt, t.x, t.y);
+        ctx.restore();
+      }
+
+      ctx.restore(); // end world camera
+
+      // Draw Floating Touch Joystick in Screen Space!
+      if (st.joy.active) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(167, 139, 250, 0.55)';
+        ctx.fillStyle = 'rgba(30, 22, 56, 0.35)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(st.joy.ox, st.joy.oy, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.85)';
+        ctx.beginPath();
+        ctx.arc(st.joy.cx, st.joy.cy, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerUp);
+    };
+  }, [wave, equipped, unlockedSlots, activeRunes]);
+
+  const hpPct = Math.max(0, Math.min(100, (hudState.hp / Math.max(1, hudState.maxHp)) * 100));
+
+  return (
+    <div className="arena-wrap">
+      <canvas ref={canvasRef} className="arena-canvas" />
+
+      {/* Top Arena Combat HUD */}
+      <div className="arena-hud-top">
+        <div className="arena-hp-card">
+          <div className="arena-hp-row">
+            <span className="arena-hero-tag">🖤 АЛЬТУХА</span>
+            <span className="arena-hp-nums">
+              {hudState.hp} / {hudState.maxHp} ХП
+              {hudState.shield > 0 ? ` (+${hudState.shield} Щит)` : ''}
+            </span>
+          </div>
+          <div className="arena-hp-track">
+            <div className="arena-hp-fill" style={{ width: `${hpPct}%` }} />
+          </div>
+          <div className="arena-buff-pills">
+            {hudState.bkbActive && <span className="buff-pill gold">👑 АВАТАР БКБ</span>}
+            {hudState.linkenReady && <span className="buff-pill cyan">💧 СФЕРА ГОТОВА</span>}
+            {(activeRunes.damage || 0) > 0 && <span className="buff-pill red">⚔️ РУНА ×2 УР</span>}
+            {(activeRunes.hp || 0) > 0 && <span className="buff-pill orange">🛡️ РУНА ХП</span>}
+            {(activeRunes.arcane || 0) > 0 && <span className="buff-pill violet">🔮 РУНА КД</span>}
+            {(activeRunes.gold || 0) > 0 && <span className="buff-pill gold">💰 РУНА ×2 ГОЛД</span>}
+          </div>
+        </div>
+
+        <div className="arena-wave-box">
+          <div className="arena-wave-lbl">ВОЛНА {wave}</div>
+          <div className="arena-timer">{hudState.timeLeft}с</div>
+          <div className="arena-loot-row">
+            <span>🪙 +{hudState.waveGold}</span>
+            <span>💀 {hudState.kills}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Boss HP Bar if Boss is alive */}
+      {hudState.bossMaxHp > 0 && (
+        <div className="arena-boss-bar">
+          <div className="arena-boss-title">
+            👹 БОСС: {hudState.bossName} — {hudState.bossHp} / {hudState.bossMaxHp}
+          </div>
+          <div className="arena-boss-track">
+            <div
+              className="arena-boss-fill"
+              style={{ width: `${Math.max(0, (hudState.bossHp / hudState.bossMaxHp) * 100)}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Bottom 6 Passive/Auto-Cooldown Slots (NO manual click needed — pure visual CD feedback!) */}
+      <div className="arena-slots-dock">
+        <div className="arena-control-hint">
+          Зажми и веди пальцем в любом месте экрана — скиллы бьют сами по КД!
+        </div>
+        <div className="arena-slots-row">
+          {[0, 1, 2, 3, 4, 5].map((idx) => {
+            const locked = idx >= unlockedSlots;
+            const inst = !locked ? equipped[idx] : null;
+            const item = inst ? ITEMS_BY_ID[inst.itemId] : null;
+            const cd = hudState.slotCds[idx] || 0;
+            const maxCd = hudState.slotMaxCds[idx] || 1;
+            const pct = item?.skill ? Math.max(0, Math.min(100, (cd / maxCd) * 100)) : 0;
+            const flashing = (hudState.slotFlash[idx] || 0) > 0.1;
+
+            return (
+              <div
+                key={idx}
+                className={`arena-cd-slot ${locked ? 'locked' : ''} ${flashing ? 'flash' : ''} ${
+                  item?.isGod ? 'god' : ''
+                }`}
+              >
+                {locked ? (
+                  <span className="slot-lock-txt">🔒</span>
+                ) : item ? (
+                  <>
+                    <img src={getItemIconUrl(item, inst.star)} alt={item.name} />
+                    {item.skill && pct > 2 && (
+                      <div className="slot-cd-veil" style={{ height: `${pct}%` }}>
+                        <span>{cd.toFixed(1)}</span>
+                      </div>
+                    )}
+                    <span className="slot-tier-mini">{item.tierLabel}</span>
+                  </>
+                ) : (
+                  <span className="slot-empty-dot">•</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
