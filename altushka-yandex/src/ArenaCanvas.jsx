@@ -42,10 +42,10 @@ export default function ArenaCanvas({
 }) {
   const canvasRef = useRef(null);
   const [hudState, setHudState] = useState({
-    hp: 220,
-    maxHp: 220,
+    hp: 90,
+    maxHp: 90,
     shield: 0,
-    timeLeft: 28,
+    timeLeft: 60,
     waveGold: 0,
     kills: 0,
     bossHp: 0,
@@ -117,7 +117,7 @@ export default function ArenaCanvas({
     stats.physDmg += bonusGoldDmg;
 
     const bossInfo = getBossInfo(wave);
-    const waveDuration = bossInfo ? 48 : Math.min(36, 22 + Math.floor(wave * 0.7));
+    const waveDuration = bossInfo ? 75 : Math.min(66, 58 + Math.floor(wave * 0.35));
 
     // Arena world dimensions
     const WORLD_W = 1040;
@@ -203,6 +203,9 @@ export default function ArenaCanvas({
       texts: [],
       spawnTimer: 0.4,
       bossSpawned: false,
+      afkX: WORLD_W / 2,
+      afkY: WORLD_H / 2,
+      afkTimer: 0,
     };
 
     stateRef.current = st;
@@ -211,8 +214,8 @@ export default function ArenaCanvas({
     if (bossInfo) {
       st.bossSpawned = true;
       SFX.bossWarn();
-      const bossHp = Math.round(420 * Math.pow(1.37, wave - 1) * (wave <= 3 ? 0.82 : 1));
-      const bossDmg = Math.round(18 * Math.pow(1.21, wave - 1));
+      const bossHp = Math.round(480 * Math.pow(1.36, wave - 1) * (wave <= 3 ? 0.85 : 1));
+      const bossDmg = Math.round(28 * Math.pow(1.22, wave - 1));
       st.enemies.push({
         id: Math.random(),
         kind: 'boss',
@@ -224,15 +227,15 @@ export default function ArenaCanvas({
         color: bossInfo.color,
         hp: bossHp,
         maxHp: bossHp,
-        speed: 74 + Math.min(45, wave * 1.6),
+        speed: 82 + Math.min(48, wave * 1.7),
         dmg: bossDmg,
         armor: Math.min(35, 3 + wave),
-        castCd: 3.2,
+        castCd: 2.8,
         hitCd: 0,
         stunTimer: 0,
         hexTimer: 0,
         slowTimer: 0,
-        goldVal: Math.round(45 + wave * 18),
+        goldVal: Math.round(18 + wave * 6),
       });
       st.texts.push({
         x: WORLD_W / 2,
@@ -909,21 +912,23 @@ export default function ArenaCanvas({
       }
 
       const hpScale = Math.pow(1.27, wave - 1);
-      const dmgScale = Math.pow(1.17, wave - 1);
+      const dmgScale = Math.pow(1.22, wave - 1);
       const roll = Math.random();
 
       let kind = 'runner';
-      if (wave >= 4 && roll > 0.82) kind = 'charger';
-      else if (wave >= 3 && roll > 0.62) kind = 'shaman';
-      else if (wave >= 2 && roll > 0.42) kind = 'archer';
+      if (wave >= 3 && roll > 0.82) kind = 'charger';
+      else if (wave >= 2 && roll > 0.64) kind = 'shaman';
+      else if ((wave >= 2 || st.elapsed > 9) && roll > 0.42) kind = 'archer';
 
       const templates = {
-        runner: { r: 14, color: '#f87171', hp: 28, speed: 108, dmg: 9, gold: 3 },
-        archer: { r: 15, color: '#a78bfa', hp: 24, speed: 78, dmg: 11, gold: 4 },
-        shaman: { r: 17, color: '#e879f9', hp: 38, speed: 72, dmg: 12, gold: 6 },
-        charger: { r: 21, color: '#fb923c', hp: 68, speed: 88, dmg: 16, gold: 7 },
+        runner: { r: 14, color: '#f87171', hp: 26, speed: 118, dmg: 18, gold: 0.85 },
+        archer: { r: 15, color: '#a78bfa', hp: 22, speed: 84, dmg: 20, gold: 1.0 },
+        shaman: { r: 17, color: '#e879f9', hp: 36, speed: 76, dmg: 22, gold: 1.5 },
+        charger: { r: 21, color: '#fb923c', hp: 64, speed: 94, dmg: 30, gold: 1.8 },
       };
       const tp = templates[kind];
+      const expectedGold = tp.gold * (1 + (wave - 1) * 0.11);
+      const goldRoll = Math.floor(expectedGold) + (Math.random() < expectedGold % 1 ? 1 : 0);
       st.enemies.push({
         id: Math.random(),
         kind,
@@ -934,10 +939,10 @@ export default function ArenaCanvas({
         color: tp.color,
         hp: Math.round(tp.hp * hpScale),
         maxHp: Math.round(tp.hp * hpScale),
-        speed: tp.speed + Math.min(45, wave * 1.4),
+        speed: tp.speed + Math.min(50, wave * 1.5),
         dmg: Math.round(tp.dmg * dmgScale),
         armor: Math.floor(wave * 0.6),
-        castCd: 1.5 + Math.random() * 1.8,
+        castCd: 1.3 + Math.random() * 1.5,
         hitCd: 0,
         stunTimer: 0,
         hexTimer: 0,
@@ -945,7 +950,7 @@ export default function ArenaCanvas({
         dashTimer: 0,
         dashVx: 0,
         dashVy: 0,
-        goldVal: Math.round(tp.gold * (1 + wave * 0.22)),
+        goldVal: Math.max(1, goldRoll),
       });
     };
 
@@ -1043,6 +1048,35 @@ export default function ArenaCanvas({
       h.y = Math.max(36, Math.min(WORLD_H - 36, h.y + h.vy * dt));
       if (Math.abs(mx) > 0.08) h.facing = mx > 0 ? 1 : -1;
       if (mLen > 0.08) h.anim += dt * 11;
+
+      // Anti-AFK Hazard: standing still in one spot triggers an incoming fire circle!
+      if (Math.hypot(h.x - st.afkX, h.y - st.afkY) > 28) {
+        st.afkX = h.x;
+        st.afkY = h.y;
+        st.afkTimer = 0;
+      } else if (st.enemies.length > 0) {
+        st.afkTimer += dt;
+        if (st.afkTimer >= 2.15) {
+          st.afkTimer = 0;
+          st.hazards.push({
+            x: h.x,
+            y: h.y,
+            r: 78,
+            t: 0,
+            delay: 0.95,
+            dmg: Math.max(30, Math.round(st.stats.maxHp * 0.34)),
+            owner: st.enemies[0] || null,
+          });
+          st.texts.push({
+            x: h.x,
+            y: h.y - 42,
+            txt: '⚠️ НЕ СТОЙ НА МЕСТЕ!',
+            color: '#fb7185',
+            life: 0.95,
+            big: true,
+          });
+        }
+      }
 
       // Hero Auto-Basic Attack ( + Altushka Clones!)
       h.atkCd -= dt;
@@ -1209,7 +1243,7 @@ export default function ArenaCanvas({
             onWaveComplete({
               won: true,
               bossKilled: true,
-              goldEarned: Math.round(st.waveGold + 35 + wave * 12),
+              goldEarned: Math.round(st.waveGold + 16 + wave * 5),
               kills: st.kills,
               droppedItems: st.droppedItems,
             });
@@ -1319,7 +1353,7 @@ export default function ArenaCanvas({
 
         // Melee collision with Altushka
         if (dist <= e.r + 18 && e.hitCd <= 0 && e.hexTimer <= 0) {
-          e.hitCd = 0.75;
+          e.hitCd = 0.55;
           damageHero(e.dmg, e, false);
         }
       }
@@ -1443,7 +1477,7 @@ export default function ArenaCanvas({
           onWaveComplete({
             won: true,
             bossKilled: false,
-            goldEarned: Math.round(st.waveGold + 14 + wave * 6),
+            goldEarned: Math.round(st.waveGold + 8 + wave * 3),
             kills: st.kills,
             droppedItems: st.droppedItems,
           });

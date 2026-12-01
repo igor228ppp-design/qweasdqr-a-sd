@@ -1653,14 +1653,307 @@ button:disabled {
   max-width: 92vw;
 }
 
+/* v2 Top-First Battle + Rewarded Runes Bar & Separate Upgrades Tab */
+.shop-status-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-main-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.main-tab-btn {
+  position: relative;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: rgba(24, 20, 48, 0.9);
+  border: 1.5px solid rgba(129, 140, 248, 0.4);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.14s;
+}
+
+.main-tab-btn.active {
+  background: linear-gradient(90deg, #4338ca, #7e22ce);
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.4);
+}
+
+.tab-notify-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.launch-and-runes-bar {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 10px;
+  background: linear-gradient(90deg, rgba(28, 22, 58, 0.96), rgba(22, 16, 44, 0.96));
+  border: 2px solid rgba(250, 204, 21, 0.55);
+  border-radius: 18px;
+  padding: 10px 12px;
+  align-items: center;
+}
+
+.btn-fight-top {
+  width: 100%;
+  height: 100%;
+  min-height: 62px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #4ade80, #fde047);
+  color: #100b20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: 0 6px 22px rgba(74, 222, 128, 0.35);
+  transition: transform 0.12s;
+}
+
+.btn-fight-top:hover {
+  transform: translateY(-1px);
+}
+
+.fight-top-main {
+  font-size: 16.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.fight-top-sub {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.top-runes-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.top-runes-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f9a8d4;
+}
+
+.top-runes-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.top-rune-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: #171230;
+  border: 1.5px solid var(--rune-col, #a78bfa);
+  color: #f8fafc;
+  text-align: left;
+  transition: transform 0.1s, box-shadow 0.14s;
+}
+
+.top-rune-chip:hover {
+  transform: translateY(-1px);
+}
+
+.top-rune-chip.active {
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+.tr-emoji {
+  font-size: 18px;
+}
+
+.tr-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tr-txt strong {
+  font-size: 11.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.tr-txt small {
+  font-size: 9.5px;
+  color: #fde047;
+  white-space: nowrap;
+}
+
+.reroll-note {
+  margin-top: auto;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px dashed rgba(250, 204, 21, 0.45);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #fde68a;
+  line-height: 1.35;
+}
+
+/* TAB 2: UPGRADES & BRANCHES */
+.upgrades-tab-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.forge-info-box {
+  background: #130f26;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.forge-info-box strong {
+  color: #fde047;
+}
+
+.forge-next-line {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.forge-next-line span {
+  color: #fdba74;
+  font-weight: 700;
+}
+
+.btn-upgrade-big {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ea580c, #facc15);
+  color: #110c22;
+  font-size: 13.5px;
+  font-weight: 900;
+}
+
+.btn-open-atlas-big {
+  margin-top: auto;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #4338ca, #7c3aed);
+  border: 1.5px solid #a5b4fc;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.branches-upgrade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+}
+
+.branch-upg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #141029;
+  border: 1.5px solid #2e2859;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.branch-upg-row.open {
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.branch-upg-row.next {
+  border-color: #facc15;
+  background: rgba(42, 32, 20, 0.55);
+}
+
+.branch-upg-row.locked {
+  opacity: 0.65;
+}
+
+.bu-emoji {
+  font-size: 24px;
+}
+
+.bu-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bu-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+.bu-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.bu-tag.open {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+.bu-tag.boss {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+}
+
+.bu-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
 /* Mobile & Portrait Responsiveness for Yandex Games */
 @media (max-width: 880px) {
   .shop-topbar {
     padding-right: 0;
     margin-top: 30px;
   }
-  .shop-columns {
+  .launch-and-runes-bar,
+  .shop-columns,
+  .upgrades-tab-grid {
     grid-template-columns: 1fr;
+  }
+  .top-runes-row {
+    grid-template-columns: repeat(2, 1fr);
   }
   .arena-hud-top {
     right: 12px;

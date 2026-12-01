@@ -24,8 +24,12 @@ import {
   showRewardedAd,
 } from './yandexSdk';
 
-const SAVE_KEY = 'altushka_merge_yandex_save_v1';
+const SAVE_KEY = 'altushka_merge_yandex_save_v2';
 const META_KEY = 'altushka_merge_yandex_meta_v1';
+
+export function calcPersistentRerollCost(rerollCount = 0) {
+  return Math.round(8 + rerollCount * 6 + Math.pow(rerollCount, 1.5) * 2.2);
+}
 
 function makeUid() {
   return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -54,25 +58,26 @@ function rollShopOffers(unlockedBranches, forgeLevel) {
     const bIdx = unlockedBranches[Math.floor(Math.random() * unlockedBranches.length)] ?? 0;
     const branch = BRANCHES[bIdx] || BRANCHES[0];
 
-    // Higher Forge Level rolls higher trunk tiers directly so deep T9 builds feel fast & rewarding!
+    // Tight, earned Forge probabilities — no effortless skipping straight to T5/T6!
     let tier = 1;
     const r = Math.random();
     if (forgeLevel >= 6) {
-      tier = r < 0.25 ? 4 : r < 0.65 ? 3 : 2;
+      tier = r < 0.08 ? 4 : r < 0.45 ? 3 : 2;
     } else if (forgeLevel === 5) {
-      tier = r < 0.18 ? 4 : r < 0.55 ? 3 : 2;
+      tier = r < 0.25 ? 3 : r < 0.8 ? 2 : 1;
     } else if (forgeLevel === 4) {
-      tier = r < 0.35 ? 3 : r < 0.8 ? 2 : 1;
+      tier = r < 0.12 ? 3 : r < 0.58 ? 2 : 1;
     } else if (forgeLevel === 3) {
-      tier = r < 0.18 ? 3 : r < 0.6 ? 2 : 1;
-    } else if (forgeLevel === 2) {
       tier = r < 0.38 ? 2 : 1;
+    } else if (forgeLevel === 2) {
+      tier = r < 0.2 ? 2 : 1;
     }
 
     const itemId = `b${bIdx}_t${tier}`;
+    // Higher-tier shop offers cost 2.25^(tier-1), rewarding manual merging!
     const cost = Math.max(
-      4,
-      Math.round(branch.starterCost * Math.pow(1.92, tier - 1))
+      12,
+      Math.round(branch.starterCost * Math.pow(2.25, tier - 1))
     );
     offers.push({ itemId, cost, sold: false });
   }
@@ -93,13 +98,14 @@ function createFreshRun() {
   const bag = Array(12).fill(null);
   return {
     wave: 1,
-    gold: 16,
+    gold: 18,
     equipped,
     unlockedSlots: 2,
     bag,
     unlockedBranches: [0],
     forgeLevel: 1,
-    rerollCost: 4,
+    rerollCount: 0,
+    rerollCost: calcPersistentRerollCost(0),
     shopLocked: false,
     shopOffers: rollShopOffers([0], 1),
     activeRunes: { damage: 0, hp: 0, arcane: 0, gold: 0 },
@@ -271,12 +277,17 @@ export default function App() {
   const handleRerollShop = () => {
     unlockAudioOnce();
     setRun((prev) => {
-      if (!prev || prev.gold < prev.rerollCost) return prev;
+      if (!prev) return prev;
+      const curCount = prev.rerollCount || 0;
+      const curCost = prev.rerollCost ?? calcPersistentRerollCost(curCount);
+      if (prev.gold < curCost) return prev;
+      const nextCount = curCount + 1;
       SFX.click();
       return {
         ...prev,
-        gold: prev.gold - prev.rerollCost,
-        rerollCost: Math.min(45, prev.rerollCost + 2),
+        gold: prev.gold - curCost,
+        rerollCount: nextCount,
+        rerollCost: calcPersistentRerollCost(nextCount),
         shopLocked: false,
         shopOffers: rollShopOffers(prev.unlockedBranches, prev.forgeLevel),
       };
@@ -599,9 +610,9 @@ export default function App() {
             newDiscoveries.push(giftId);
             bonusDropsNames.push(`${bObj.emoji} ${ITEMS_BY_ID[giftId].name}`);
           } else if (bossKilled) {
-            // Boss chest drop (Tier 2..4 from unlocked branches!)
+            // Boss chest drop (strictly Tier 1..2 so high tiers stay earned!)
             const randB = nextUnlocked[Math.floor(Math.random() * nextUnlocked.length)] ?? 0;
-            const dropTier = Math.min(4, Math.max(2, Math.floor(prev.wave / 5) + 1));
+            const dropTier = prev.wave >= 25 ? 2 : 1;
             const chestId = `b${randB}_t${dropTier}`;
             if (
               addInstanceToInventory(eq, bg, nextSlots, {
@@ -656,6 +667,7 @@ export default function App() {
           bonusDropsNames,
         });
 
+        const curRerollCount = prev.rerollCount || 0;
         return {
           ...prev,
           wave: nextWave,
@@ -665,7 +677,8 @@ export default function App() {
           unlockedBranches: nextUnlocked,
           unlockedSlots: nextSlots,
           activeRunes: nextRunes,
-          rerollCost: Math.max(4, Math.round(3 + nextWave * 0.8)),
+          rerollCount: curRerollCount,
+          rerollCost: prev.rerollCost ?? calcPersistentRerollCost(curRerollCount),
           shopOffers: prev.shopLocked
             ? prev.shopOffers
             : rollShopOffers(nextUnlocked, prev.forgeLevel),
@@ -785,8 +798,10 @@ export default function App() {
           shopOffers={run.shopOffers}
           shopLocked={run.shopLocked}
           forgeLevel={run.forgeLevel}
-          rerollCost={run.rerollCost}
+          rerollCost={run.rerollCost ?? calcPersistentRerollCost(run.rerollCount || 0)}
+          rerollCount={run.rerollCount || 0}
           activeRunes={run.activeRunes}
+          discoveredCount={(meta.discoveredIds || []).length}
           onBuyOffer={handleBuyOffer}
           onRerollShop={handleRerollShop}
           onToggleLock={handleToggleLock}

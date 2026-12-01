@@ -1,5 +1,4 @@
-// AUTO-GENERATED FULL 168-ITEM DATABASE (6 Branches x 28 Items, Tier 1 -> Tier 9 GOD + Awakening ★1-★5)
-// Strictly original copyright-safe items matching merge-tree-1..6 posters 1:1.
+// AUTO-GENERATED FULL 168-ITEM DATABASE (v2 Tight Progression & Non-AFK Balance)
 
 export const BRANCHES = [
   {
@@ -9,7 +8,7 @@ export const BRANCHES = [
     "emoji": "🔮",
     "unlockWave": 1,
     "unlockEarlyCost": 0,
-    "starterCost": 5,
+    "starterCost": 15,
     "posterFile": "merge-tree-1-mana.png",
     "desc": "Авто-сферы от хекса, красный лазер, метеоры, превращение в жабок и ускорение КД всех слотов",
     "title": "ВЕТКА №1: МАНА, КОНТРОЛЬ И ЗАЩИТНЫЕ СФЕРЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
@@ -78,8 +77,8 @@ export const BRANCHES = [
     "shortName": "Урон и Криты",
     "emoji": "⚔️",
     "unlockWave": 3,
-    "unlockEarlyCost": 90,
-    "starterCost": 8,
+    "unlockEarlyCost": 180,
+    "starterCost": 18,
     "posterFile": "merge-tree-2-damage.png",
     "desc": "Красные криты, Божественная Рапира, пробитие брони боссов, казнь и баш-кувалда",
     "title": "ВЕТКА №2: УРОН, КРИТЫ, ПРОБИТИЕ И СЕКИРЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
@@ -148,8 +147,8 @@ export const BRANCHES = [
     "shortName": "Скорость и Клоны",
     "emoji": "⚡",
     "unlockWave": 6,
-    "unlockEarlyCost": 240,
-    "starterCost": 10,
+    "unlockEarlyCost": 480,
+    "starterCost": 22,
     "posterFile": "merge-tree-3-speed.png",
     "desc": "Быстрый бег Альтухи, цепные молнии, увороты, авто-блинк и армия из 3 клонов",
     "title": "ВЕТКА №3: СКОРОСТЬ, УКЛОНЕНИЕ, МОЛНИИ И КЛОНЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
@@ -218,10 +217,10 @@ export const BRANCHES = [
     "shortName": "ХП, Шипы и БКБ",
     "emoji": "🛡️",
     "unlockWave": 10,
-    "unlockEarlyCost": 550,
-    "starterCost": 12,
+    "unlockEarlyCost": 1100,
+    "starterCost": 25,
     "posterFile": "merge-tree-4-hp.png",
-    "desc": "Толстый столб ХП, шипы-возвратка, ледяная нова, Золотой Аватар (БКБ) и защита от ваншота",
+    "desc": "Прибавка ХП, шипы-возвратка, ледяная нова, Золотой Аватар (БКБ) и защита от ваншота",
     "title": "ВЕТКА №4: ХП, БРОНЯ, ШИПЫ-ВОЗВРАТКА И АВАТАР (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 10-й волны • Чтоб Босс не шотал: блок урона, возвратка шипами и Золотое БКБ на КД!",
     "accent": [
@@ -288,10 +287,10 @@ export const BRANCHES = [
     "shortName": "Хил и Вампирик",
     "emoji": "💖",
     "unlockWave": 15,
-    "unlockEarlyCost": 1200,
-    "starterCost": 15,
+    "unlockEarlyCost": 2400,
+    "starterCost": 28,
     "posterFile": "merge-tree-5-heal.png",
-    "desc": "Отжор Сатаника, щит крови поверх ХП, урон святым хилом и авто-воскрешение Феникса",
+    "desc": "Отжор в бою, щит крови поверх ХП, урон святым хилом и авто-воскрешение Феникса",
     "title": "ВЕТКА №5: ХИЛ, ВАМПИРИЗМ, АУРЫ И ВОСКРЕШЕНИЕ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 15-й волны • Отжор с каждого удара, умный авто-сейв на лоу-ХП и Перерождение из пепла!",
     "accent": [
@@ -358,10 +357,10 @@ export const BRANCHES = [
     "shortName": "Фарм, Мидас и Радик",
     "emoji": "💰",
     "unlockWave": 20,
-    "unlockEarlyCost": 2500,
-    "starterCost": 18,
+    "unlockEarlyCost": 5000,
+    "starterCost": 32,
     "posterFile": "merge-tree-6-gold.png",
-    "desc": "Авто-Мидас в гору монет, солнечный Радик на весь экран, дроп шмоток и воронка алчности",
+    "desc": "Авто-Мидас в монеты, солнечный Радик, дроп шмоток и воронка алчности",
     "title": "ВЕТКА №6: ФАРМ ЗОЛОТА, МИДАС, СПЛЭШ И РАДИК (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 20-й волны • Взрыв экономики: мобы сгорают аурой и рассыпаются горами золота!",
     "accent": [
@@ -433,8 +432,8 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Сухая Веточка",
-    "st1": "+2 Маг • +15 ХП",
-    "st2": "База (5 золота)",
+    "st1": "+2 Маг • +4 ХП",
+    "st2": "База (15 золота)",
     "shape": "twig",
     "c1": [
       94,
@@ -453,9 +452,9 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 3,
+      "magDmg": 2,
       "cdrPct": 0,
-      "maxHp": 7
+      "maxHp": 4
     },
     "skill": null
   },
@@ -467,7 +466,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Живой Росток",
-    "st1": "+5 Маг • +3% КД",
+    "st1": "+5 Маг • +8 ХП • +3% КД",
     "st2": "Копит ману с тычек",
     "shape": "twig",
     "c1": [
@@ -487,9 +486,9 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 7,
-      "cdrPct": 4,
-      "maxHp": 16
+      "magDmg": 5,
+      "cdrPct": 3,
+      "maxHp": 8
     },
     "skill": null
   },
@@ -501,7 +500,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Рунный Тотем",
-    "st1": "+12 Маг • +6% КД",
+    "st1": "+11 Маг • +15 ХП • +6% КД",
     "st2": "КД 10с: +40 ХП",
     "shape": "twig",
     "c1": [
@@ -521,14 +520,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 16,
-      "cdrPct": 7,
-      "maxHp": 35
+      "magDmg": 11,
+      "cdrPct": 6,
+      "maxHp": 15
     },
     "skill": {
       "type": "manaPulse",
-      "cd": 9.5,
-      "power": 58,
+      "cd": 10.5,
+      "power": 46,
       "label": "Аркан-импульс"
     }
   },
@@ -540,7 +539,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Звёздный Ободок",
-    "st1": "+25 Маг • +10% КД",
+    "st1": "+24 Маг • +28 ХП • +10% КД",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "ring",
     "c1": [
@@ -562,14 +561,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "magDmg": 34,
+      "magDmg": 24,
       "cdrPct": 10,
-      "maxHp": 78
+      "maxHp": 28
     },
     "skill": {
       "type": "manaPulse",
-      "cd": 8.0,
-      "power": 129,
+      "cd": 8.8,
+      "power": 98,
       "label": "Аркан-импульс"
     }
   },
@@ -581,7 +580,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Капля Оберега",
-    "st1": "+40 Маг • Блок 60 урона",
+    "st1": "+50 Маг • +45 ХП • +13% КД",
     "st2": "КД 9с: гасит нюк",
     "shape": "orb",
     "c1": [
@@ -601,15 +600,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 75,
-      "cdrPct": 14,
-      "maxHp": 450
+      "magDmg": 50,
+      "cdrPct": 13,
+      "maxHp": 45
     },
     "skill": {
       "type": "spellblock",
-      "cd": 9.0,
+      "cd": 9.5,
       "reflect": 0,
-      "power": 400,
+      "power": 294,
       "label": "Авто-Сфера"
     }
   },
@@ -621,7 +620,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Сфера Прилива",
-    "st1": "+75 Маг • +14% КД",
+    "st1": "+106 Маг • +80 ХП • +16% КД",
     "st2": "КД 8с: блок скилла! (РАЗВИЛКА)",
     "shape": "orb",
     "c1": [
@@ -642,15 +641,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "magDmg": 162,
-      "cdrPct": 18,
-      "maxHp": 972
+      "magDmg": 106,
+      "cdrPct": 16,
+      "maxHp": 80
     },
     "skill": {
       "type": "spellblock",
-      "cd": 7.8,
+      "cd": 8.0,
       "reflect": 0,
-      "power": 864,
+      "power": 616,
       "label": "Авто-Сфера"
     }
   },
@@ -662,7 +661,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Искрящий Жезл",
-    "st1": "+55 Маг • +8% КД",
+    "st1": "+71 Маг • +13% КД",
     "st2": "КД 5с: разряд 120 ур.",
     "shape": "scepter",
     "c1": [
@@ -682,13 +681,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 105,
-      "cdrPct": 14
+      "magDmg": 71,
+      "cdrPct": 13
     },
     "skill": {
       "type": "laser",
-      "cd": 5.0,
-      "power": 550,
+      "cd": 5.2,
+      "power": 399,
       "healPct": 0,
       "label": "Красный луч"
     }
@@ -701,7 +700,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Жезл Импульса",
-    "st1": "+110 Маг • +12% КД",
+    "st1": "+150 Маг • +16% КД",
     "st2": "КД 4с: красный луч! (РАЗВИЛКА)",
     "shape": "scepter",
     "c1": [
@@ -722,13 +721,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "magDmg": 227,
-      "cdrPct": 18
+      "magDmg": 150,
+      "cdrPct": 16
     },
     "skill": {
       "type": "laser",
-      "cd": 4.0,
-      "power": 1188,
+      "cd": 4.2,
+      "power": 836,
       "healPct": 0,
       "label": "Красный луч"
     }
@@ -741,7 +740,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Печать Тишины",
-    "st1": "+45 Маг • +12% КД",
+    "st1": "+50 Маг • +12% КД",
     "st2": "КД 7с: сало на мага",
     "shape": "scythe",
     "c1": [
@@ -761,15 +760,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 75,
+      "magDmg": 50,
       "cdrPct": 12
     },
     "skill": {
       "type": "hex",
-      "cd": 6.8,
+      "cd": 7.0,
       "targets": 1,
       "dur": 1.6,
-      "power": 350,
+      "power": 273,
       "label": "Ветра контроля"
     }
   },
@@ -781,7 +780,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Посох Вихрей",
-    "st1": "+90 Маг • +18% КД",
+    "st1": "+106 Маг • +18% КД",
     "st2": "КД 6с: ветра! (РАЗВИЛКА)",
     "shape": "scythe",
     "c1": [
@@ -802,15 +801,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "magDmg": 162,
+      "magDmg": 106,
       "cdrPct": 18
     },
     "skill": {
       "type": "hex",
-      "cd": 5.8,
+      "cd": 6.0,
       "targets": 1,
       "dur": 1.6,
-      "power": 756,
+      "power": 572,
       "label": "Ветра контроля"
     }
   },
@@ -822,7 +821,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Водная Линка",
-    "st1": "+140 Маг • +18% КД",
+    "st1": "+226 Маг • +18% КД",
     "st2": "КД 6.5с: авто-блок стана",
     "shape": "orb",
     "c1": [
@@ -842,14 +841,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 354,
+      "magDmg": 226,
       "cdrPct": 18
     },
     "skill": {
       "type": "spellblock",
-      "cd": 6.5,
+      "cd": 6.8,
       "reflect": 0,
-      "power": 2124,
+      "power": 1504,
       "label": "Зеркальная Сфера"
     }
   },
@@ -861,7 +860,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Зеркальный Лотос",
-    "st1": "+260 Маг • +24% КД",
+    "st1": "+480 Маг • +24% КД",
     "st2": "КД 5.5с: отражает хекс!",
     "shape": "orb",
     "c1": [
@@ -881,14 +880,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 765,
+      "magDmg": 480,
       "cdrPct": 24
     },
     "skill": {
       "type": "spellblock",
-      "cd": 5.3,
+      "cd": 5.5,
       "reflect": 1,
-      "power": 4590,
+      "power": 3200,
       "label": "Зеркальная Сфера"
     }
   },
@@ -900,7 +899,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Эгида Отражения",
-    "st1": "+520 Маг • +32% КД",
+    "st1": "+1032 Маг • +32% КД",
     "st2": "КД 4с: блок + возврат х2!",
     "shape": "orb",
     "c1": [
@@ -918,14 +917,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 1680,
+      "magDmg": 1032,
       "cdrPct": 32
     },
     "skill": {
       "type": "spellblock",
-      "cd": 4.0,
+      "cd": 4.2,
       "reflect": 2,
-      "power": 10080,
+      "power": 6880,
       "label": "Зеркальная Сфера"
     }
   },
@@ -937,7 +936,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Песочные Часы",
-    "st1": "+130 Маг • +350 ХП",
+    "st1": "+226 Маг • +140 ХП • +19% КД",
     "st2": "КД 9с: стоп-время 1с",
     "shape": "orb",
     "c1": [
@@ -957,15 +956,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 354,
-      "cdrPct": 21,
-      "maxHp": 350
+      "magDmg": 226,
+      "cdrPct": 19,
+      "maxHp": 140
     },
     "skill": {
       "type": "chrono",
-      "cd": 9.0,
+      "cd": 9.2,
       "dur": 1.2,
-      "power": 1770,
+      "power": 1316,
       "label": "Купол Хроноса"
     }
   },
@@ -977,7 +976,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Грань Пустоты",
-    "st1": "+250 Маг • +700 ХП",
+    "st1": "+480 Маг • +260 ХП • +22% КД",
     "st2": "КД 8с: купол заморозки",
     "shape": "orb",
     "c1": [
@@ -997,15 +996,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 765,
-      "cdrPct": 24,
-      "maxHp": 700
+      "magDmg": 480,
+      "cdrPct": 22,
+      "maxHp": 260
     },
     "skill": {
       "type": "chrono",
-      "cd": 8.0,
+      "cd": 8.2,
       "dur": 1.6,
-      "power": 3825,
+      "power": 2800,
       "label": "Купол Хроноса"
     }
   },
@@ -1017,7 +1016,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сфера Хроноса",
-    "st1": "+500 Маг • +1400 ХП",
+    "st1": "+1032 Маг • +480 ХП • +26% КД",
     "st2": "КД 7с: фриз всей арены 2с!",
     "shape": "orb",
     "c1": [
@@ -1035,15 +1034,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 1680,
-      "cdrPct": 28,
-      "maxHp": 1400
+      "magDmg": 1032,
+      "cdrPct": 26,
+      "maxHp": 480
     },
     "skill": {
       "type": "chrono",
       "cd": 7.0,
-      "dur": 2.2,
-      "power": 8400,
+      "dur": 2.1,
+      "power": 6020,
       "label": "Купол Хроноса"
     }
   },
@@ -1055,7 +1054,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Алый Разрядник",
-    "st1": "+210 Маг • +15% КД",
+    "st1": "+195 Маг • +15% КД",
     "st2": "КД 3.5с: лазер 650 ур.",
     "shape": "scepter",
     "c1": [
@@ -1075,13 +1074,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 210,
+      "magDmg": 195,
       "cdrPct": 15
     },
     "skill": {
       "type": "laser",
-      "cd": 3.5,
-      "power": 3304,
+      "cd": 3.6,
+      "power": 2350,
       "healPct": 0,
       "label": "Луч Казни"
     }
@@ -1094,7 +1093,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Посох Казни",
-    "st1": "+400 Маг • +20% КД",
+    "st1": "+390 Маг • +20% КД",
     "st2": "КД 3с: лазер + отхил",
     "shape": "scepter",
     "c1": [
@@ -1114,14 +1113,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 400,
+      "magDmg": 390,
       "cdrPct": 20
     },
     "skill": {
       "type": "laser",
-      "cd": 2.9,
-      "power": 7140,
-      "healPct": 0.35,
+      "cd": 3.0,
+      "power": 5000,
+      "healPct": 0.18,
       "label": "Луч Казни"
     }
   },
@@ -1133,7 +1132,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Око Апокалипсиса",
-    "st1": "+850 Маг • +25% КД",
+    "st1": "+820 Маг • +25% КД",
     "st2": "КД 2.2с: мега-луч по боссу!",
     "shape": "scepter",
     "c1": [
@@ -1151,14 +1150,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 850,
+      "magDmg": 820,
       "cdrPct": 25
     },
     "skill": {
       "type": "laser",
-      "cd": 2.2,
-      "power": 15680,
-      "healPct": 0.35,
+      "cd": 2.3,
+      "power": 10750,
+      "healPct": 0.18,
       "label": "Луч Казни"
     }
   },
@@ -1170,7 +1169,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Звёздный Фокус",
-    "st1": "+180 Маг • Сплэш",
+    "st1": "+170 Маг • +19% КД",
     "st2": "КД 5с: падает метеор",
     "shape": "scepter",
     "c1": [
@@ -1190,14 +1189,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 180,
-      "cdrPct": 21
+      "magDmg": 170,
+      "cdrPct": 19
     },
     "skill": {
       "type": "meteor",
       "cd": 5.0,
       "count": 1,
-      "power": 2242,
+      "power": 1692,
       "label": "Метеоритный шторм"
     }
   },
@@ -1209,7 +1208,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Корона Комет",
-    "st1": "+350 Маг • Ожог",
+    "st1": "+340 Маг • +22% КД",
     "st2": "КД 4с: 3 метеора подряд",
     "shape": "scepter",
     "c1": [
@@ -1229,14 +1228,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 350,
-      "cdrPct": 24
+      "magDmg": 340,
+      "cdrPct": 22
     },
     "skill": {
       "type": "meteor",
       "cd": 4.2,
       "count": 3,
-      "power": 4845,
+      "power": 3600,
       "label": "Метеоритный шторм"
     }
   },
@@ -1248,7 +1247,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Звезда Хаоса",
-    "st1": "+740 Маг • Армагеддон",
+    "st1": "+710 Маг • +26% КД",
     "st2": "КД 3.5с: шторм на весь экран!",
     "shape": "scepter",
     "c1": [
@@ -1266,14 +1265,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 740,
-      "cdrPct": 28
+      "magDmg": 710,
+      "cdrPct": 26
     },
     "skill": {
       "type": "meteor",
       "cd": 3.4,
       "count": 5,
-      "power": 10640,
+      "power": 7740,
       "label": "Метеоритный шторм"
     }
   },
@@ -1285,7 +1284,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Лунный Серп",
-    "st1": "+160 Маг • +22% КД",
+    "st1": "+150 Маг • +22% КД",
     "st2": "КД 6.5с: врага в жабку!",
     "shape": "scythe",
     "c1": [
@@ -1305,15 +1304,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 160,
+      "magDmg": 150,
       "cdrPct": 22
     },
     "skill": {
       "type": "hex",
-      "cd": 6.2,
+      "cd": 6.4,
       "targets": 1,
-      "dur": 2.0,
-      "power": 1888,
+      "dur": 1.9,
+      "power": 1410,
       "label": "Хекс в жабку"
     }
   },
@@ -1325,7 +1324,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Коса Затмения",
-    "st1": "+310 Маг • +28% КД",
+    "st1": "+295 Маг • +28% КД",
     "st2": "КД 5с: 2 врагов в жабок!",
     "shape": "scythe",
     "c1": [
@@ -1345,15 +1344,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 310,
+      "magDmg": 295,
       "cdrPct": 28
     },
     "skill": {
       "type": "hex",
-      "cd": 5.0,
+      "cd": 5.2,
       "targets": 2,
-      "dur": 2.4,
-      "power": 4080,
+      "dur": 2.3,
+      "power": 3000,
       "label": "Хекс в жабку"
     }
   },
@@ -1365,7 +1364,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Жнец Полиморфа",
-    "st1": "+620 Маг • +35% КД",
+    "st1": "+600 Маг • +35% КД",
     "st2": "КД 4с: 3 врагов в жабок + х2 ур.!",
     "shape": "scythe",
     "c1": [
@@ -1383,15 +1382,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 620,
+      "magDmg": 600,
       "cdrPct": 35
     },
     "skill": {
       "type": "hex",
-      "cd": 4.0,
+      "cd": 4.1,
       "targets": 3,
-      "dur": 3.0,
-      "power": 8960,
+      "dur": 2.8,
+      "power": 6450,
       "label": "Хекс в жабку"
     }
   },
@@ -1403,7 +1402,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Цепи Корней",
-    "st1": "+150 Маг • +26% КД",
+    "st1": "+140 Маг • +26% КД",
     "st2": "КД 5.5с: корни по пачке",
     "shape": "scythe",
     "c1": [
@@ -1423,14 +1422,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 150,
+      "magDmg": 140,
       "cdrPct": 26
     },
     "skill": {
       "type": "rootChains",
-      "cd": 5.5,
-      "dur": 1.6,
-      "power": 1770,
+      "cd": 5.6,
+      "dur": 1.5,
+      "power": 1316,
       "label": "Цепи Арканы"
     }
   },
@@ -1442,7 +1441,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Ядро Октарина",
-    "st1": "+290 Маг • +38% КД",
+    "st1": "+280 Маг • +38% КД",
     "st2": "Ускоряет ВСЕ слоты!",
     "shape": "orb",
     "c1": [
@@ -1462,14 +1461,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "magDmg": 290,
+      "magDmg": 280,
       "cdrPct": 38
     },
     "skill": {
       "type": "rootChains",
       "cd": 4.8,
-      "dur": 1.6,
-      "power": 3825,
+      "dur": 1.5,
+      "power": 2800,
       "label": "Цепи Арканы"
     }
   },
@@ -1481,7 +1480,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сердце Арканы",
-    "st1": "+580 Маг • +50% КД!",
+    "st1": "+560 Маг • +50% КД",
     "st2": "КД всех предметов в 2 раза быстрее!",
     "shape": "orb",
     "c1": [
@@ -1499,14 +1498,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "magDmg": 580,
+      "magDmg": 560,
       "cdrPct": 50
     },
     "skill": {
       "type": "rootChains",
       "cd": 4.0,
-      "dur": 1.6,
-      "power": 8400,
+      "dur": 1.5,
+      "power": 6020,
       "label": "Цепи Арканы"
     }
   },
@@ -1518,7 +1517,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Ржавый Топорик",
-    "st1": "+4 Урона",
+    "st1": "+4 Ур",
     "st2": "Рубит мелких мобов",
     "shape": "axe",
     "c1": [
@@ -1552,7 +1551,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Стальные Когти",
-    "st1": "+10 Урона • +3% Крит",
+    "st1": "+8 Ур • +3% Крит",
     "st2": "Острые взмахи",
     "shape": "sword",
     "c1": [
@@ -1572,7 +1571,7 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 10,
+      "physDmg": 8,
       "critChance": 3,
       "critMult": 1.75
     },
@@ -1586,7 +1585,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Широкий Меч",
-    "st1": "+24 Урона • +6% Крит",
+    "st1": "+17 Ур • +6% Крит",
     "st2": "Широкая дуга удара",
     "shape": "sword",
     "c1": [
@@ -1606,14 +1605,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 22,
+      "physDmg": 17,
       "critChance": 6,
       "critMult": 1.75
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 6.5,
-      "power": 83,
+      "power": 64,
       "label": "Мощный рассекатель"
     }
   },
@@ -1625,7 +1624,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Клеймор Вождя",
-    "st1": "+50 Урона • +10% Крит",
+    "st1": "+35 Ур • +10% Крит",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "sword",
     "c1": [
@@ -1647,14 +1646,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "physDmg": 48,
+      "physDmg": 35,
       "critChance": 10,
       "critMult": 1.75
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 5.5,
-      "power": 184,
+      "power": 137,
       "label": "Мощный рассекатель"
     }
   },
@@ -1666,7 +1665,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Алый Кристалл",
-    "st1": "+85 Ур • 20% Крит х2",
+    "st1": "+75 Ур • +20% Крит",
     "st2": "Красные криты!",
     "shape": "sword",
     "c1": [
@@ -1686,14 +1685,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 85,
+      "physDmg": 75,
       "critChance": 20,
       "critMult": 2.0
     },
     "skill": {
       "type": "critSlash",
       "cd": 5.2,
-      "power": 550,
+      "power": 420,
       "label": "Крит-разрез"
     }
   },
@@ -1705,7 +1704,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Арбалет Ярости",
-    "st1": "+155 Ур • 28% Крит х2.3",
+    "st1": "+145 Ур • +28% Крит",
     "st2": "Мощные криты! (РАЗВИЛКА)",
     "shape": "sword",
     "c1": [
@@ -1726,14 +1725,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "physDmg": 155,
+      "physDmg": 145,
       "critChance": 28,
       "critMult": 2.3
     },
     "skill": {
       "type": "critSlash",
       "cd": 4.5,
-      "power": 1188,
+      "power": 880,
       "label": "Крит-разрез"
     }
   },
@@ -1745,7 +1744,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Ядовитый Стилет",
-    "st1": "+75 Ур • -4 Брони",
+    "st1": "+68 Ур",
     "st2": "Режет защиту боссов",
     "shape": "dagger",
     "c1": [
@@ -1765,13 +1764,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 75,
+      "physDmg": 68,
       "armorPierce": 4
     },
     "skill": {
       "type": "shadowStrike",
       "cd": 5.8,
-      "power": 500,
+      "power": 399,
       "execPct": 0,
       "label": "Пробивной укол"
     }
@@ -1784,7 +1783,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Серп Тьмы",
-    "st1": "+145 Ур • -8 Брони",
+    "st1": "+135 Ур",
     "st2": "Ломает щиты! (РАЗВИЛКА)",
     "shape": "dagger",
     "c1": [
@@ -1805,13 +1804,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "physDmg": 145,
+      "physDmg": 135,
       "armorPierce": 8
     },
     "skill": {
       "type": "shadowStrike",
       "cd": 4.8,
-      "power": 1080,
+      "power": 836,
       "execPct": 0,
       "label": "Пробивной укол"
     }
@@ -1824,7 +1823,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Двуручный Колун",
-    "st1": "+90 Ур • Сплэш 35%",
+    "st1": "+80 Ур",
     "st2": "Рубит пачку перед собой",
     "shape": "axe",
     "c1": [
@@ -1844,14 +1843,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 90,
+      "physDmg": 80,
       "cleavePct": 35
     },
     "skill": {
       "type": "bashSlam",
       "cd": 5.5,
       "dur": 0.9,
-      "power": 475,
+      "power": 378,
       "label": "Удар молота"
     }
   },
@@ -1863,7 +1862,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Молот Оглушения",
-    "st1": "+165 Ур • КД 5с Баш",
+    "st1": "+155 Ур",
     "st2": "Микро-стан! (РАЗВИЛКА)",
     "shape": "axe",
     "c1": [
@@ -1884,14 +1883,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "physDmg": 165,
+      "physDmg": 155,
       "cleavePct": 45
     },
     "skill": {
       "type": "bashSlam",
       "cd": 4.8,
       "dur": 0.9,
-      "power": 1026,
+      "power": 792,
       "label": "Удар молота"
     }
   },
@@ -1903,7 +1902,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Грань Палача",
-    "st1": "+280 Ур • 35% Крит х2.6",
+    "st1": "+270 Ур • +35% Крит",
     "st2": "Сносит куски ХП",
     "shape": "sword",
     "c1": [
@@ -1923,14 +1922,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 280,
+      "physDmg": 270,
       "critChance": 35,
       "critMult": 2.6
     },
     "skill": {
       "type": "critSlash",
       "cd": 4.0,
-      "power": 3540,
+      "power": 2632,
       "label": "Алый крит-взмах"
     }
   },
@@ -1942,7 +1941,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Кровавый Тиран",
-    "st1": "+540 Ур • 42% Крит х3.0",
+    "st1": "+530 Ур • +42% Крит",
     "st2": "Каждый 2-й удар крит!",
     "shape": "sword",
     "c1": [
@@ -1962,14 +1961,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 540,
+      "physDmg": 530,
       "critChance": 42,
       "critMult": 3.0
     },
     "skill": {
       "type": "critSlash",
       "cd": 3.4,
-      "power": 7650,
+      "power": 5600,
       "label": "Алый крит-взмах"
     }
   },
@@ -1981,7 +1980,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Клинок Катастрофы",
-    "st1": "+1150 Ур • 50% Крит х3.8",
+    "st1": "+1120 Ур • +50% Крит",
     "st2": "Криты на пол-лица боссу!",
     "shape": "sword",
     "c1": [
@@ -1999,14 +1998,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 1150,
+      "physDmg": 1120,
       "critChance": 50,
       "critMult": 3.8
     },
     "skill": {
       "type": "critSlash",
       "cd": 2.8,
-      "power": 16800,
+      "power": 12040,
       "label": "Алый крит-взмах"
     }
   },
@@ -2018,7 +2017,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Священный Меч",
-    "st1": "+360 Ур • Чистая мощь",
+    "st1": "+360 Ур • +15% Крит",
     "st2": "Огромный белый урон",
     "shape": "sword",
     "c1": [
@@ -2038,14 +2037,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 380,
+      "physDmg": 360,
       "critChance": 15,
       "critMult": 2.4
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 4.2,
-      "power": 4012,
+      "power": 3008,
       "label": "Луч Рапиры"
     }
   },
@@ -2057,7 +2056,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Клинок Полубога",
-    "st1": "+720 Ур • Не мажет",
+    "st1": "+730 Ур • +20% Крит",
     "st2": "100% точность ударов",
     "shape": "sword",
     "c1": [
@@ -2077,14 +2076,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 760,
+      "physDmg": 730,
       "critChance": 20,
       "critMult": 2.4
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 3.6,
-      "power": 8670,
+      "power": 6400,
       "label": "Луч Рапиры"
     }
   },
@@ -2096,7 +2095,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Божественная Рапира",
-    "st1": "+1800 УРОНА!",
+    "st1": "+1750 Ур • +25% Крит",
     "st2": "Абсолютный рекорд тычки!",
     "shape": "sword",
     "c1": [
@@ -2114,14 +2113,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 1800,
+      "physDmg": 1750,
       "critChance": 25,
       "critMult": 2.4
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 3.0,
-      "power": 19040,
+      "power": 13760,
       "label": "Луч Рапиры"
     }
   },
@@ -2133,7 +2132,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Коса Опустошения",
-    "st1": "+260 Ур • -14 Брони",
+    "st1": "+250 Ур",
     "st2": "Пробивает танка в ноль",
     "shape": "dagger",
     "c1": [
@@ -2153,13 +2152,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 260,
+      "physDmg": 250,
       "armorPierce": 14
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 4.4,
-      "power": 3068,
+      "power": 2256,
       "label": "Разрез Бездны"
     }
   },
@@ -2171,7 +2170,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Пожиратель Душ",
-    "st1": "+500 Ур • -22 Брони",
+    "st1": "+490 Ур",
     "st2": "КД 4с: теневой разрез",
     "shape": "dagger",
     "c1": [
@@ -2191,13 +2190,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 500,
+      "physDmg": 490,
       "armorPierce": 24
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 3.8,
-      "power": 6630,
+      "power": 4800,
       "label": "Разрез Бездны"
     }
   },
@@ -2209,7 +2208,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Жнец Бездны",
-    "st1": "+1050 Ур • Игнор брони",
+    "st1": "+1020 Ур",
     "st2": "Урон идёт сквозь любую защиту!",
     "shape": "dagger",
     "c1": [
@@ -2227,13 +2226,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 1050,
+      "physDmg": 1020,
       "armorPierce": 99
     },
     "skill": {
       "type": "cleaveWave",
       "cd": 3.1,
-      "power": 14560,
+      "power": 10320,
       "label": "Разрез Бездны"
     }
   },
@@ -2245,7 +2244,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Теневой Клинок",
-    "st1": "+240 Ур • КД 6с Инвиз-удар",
+    "st1": "+230 Ур",
     "st2": "Удар из тени х3 урон!",
     "shape": "dagger",
     "c1": [
@@ -2265,12 +2264,12 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 240
+      "physDmg": 230
     },
     "skill": {
       "type": "shadowStrike",
       "cd": 5.5,
-      "power": 3776,
+      "power": 2820,
       "execPct": 0.1,
       "label": "Казнь из тени"
     }
@@ -2283,7 +2282,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Серебряная Грань",
-    "st1": "+470 Ур • Ломает пассивки",
+    "st1": "+460 Ур",
     "st2": "КД 4.5с: отключает босса!",
     "shape": "dagger",
     "c1": [
@@ -2303,12 +2302,12 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 470
+      "physDmg": 460
     },
     "skill": {
       "type": "shadowStrike",
       "cd": 4.4,
-      "power": 8160,
+      "power": 6000,
       "execPct": 0.1,
       "label": "Казнь из тени"
     }
@@ -2321,7 +2320,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Клинок Забвения",
-    "st1": "+960 Ур • Казнь <20% ХП",
+    "st1": "+940 Ур",
     "st2": "Мгновенно добивает раненых!",
     "shape": "dagger",
     "c1": [
@@ -2339,12 +2338,12 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 960
+      "physDmg": 940
     },
     "skill": {
       "type": "shadowStrike",
       "cd": 3.4,
-      "power": 17920,
+      "power": 12900,
       "execPct": 0.2,
       "label": "Казнь из тени"
     }
@@ -2357,7 +2356,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Секира Вихря",
-    "st1": "+290 Ур • Круговой взмах",
+    "st1": "+280 Ур",
     "st2": "КД 3с: крутилка вокруг себя!",
     "shape": "axe",
     "c1": [
@@ -2377,13 +2376,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 290,
+      "physDmg": 280,
       "cleavePct": 55
     },
     "skill": {
       "type": "whirlwind",
       "cd": 3.2,
-      "power": 2950,
+      "power": 2256,
       "label": "Вихрь Рагнарёка"
     }
   },
@@ -2395,7 +2394,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Топор Берсерка",
-    "st1": "+560 Ур • Сплэш 80%",
+    "st1": "+550 Ур",
     "st2": "Сносит всю толпу разом",
     "shape": "axe",
     "c1": [
@@ -2415,13 +2414,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 560,
+      "physDmg": 550,
       "cleavePct": 80
     },
     "skill": {
       "type": "whirlwind",
       "cd": 2.7,
-      "power": 6375,
+      "power": 4800,
       "label": "Вихрь Рагнарёка"
     }
   },
@@ -2433,7 +2432,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Секира Рагнарёка",
-    "st1": "+1200 Ур • Огненная волна",
+    "st1": "+1180 Ур",
     "st2": "Каждый взмах пускает волну!",
     "shape": "axe",
     "c1": [
@@ -2451,13 +2450,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 1200,
+      "physDmg": 1180,
       "cleavePct": 100
     },
     "skill": {
       "type": "whirlwind",
       "cd": 2.2,
-      "power": 14000,
+      "power": 10320,
       "label": "Вихрь Рагнарёка"
     }
   },
@@ -2469,7 +2468,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Крушитель Черепов",
-    "st1": "+250 Ур • КД 3.5с Баш",
+    "st1": "+240 Ур",
     "st2": "Сбивает каст боссам!",
     "shape": "axe",
     "c1": [
@@ -2489,13 +2488,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 250
+      "physDmg": 240
     },
     "skill": {
       "type": "bashSlam",
-      "cd": 3.5,
-      "dur": 1.1,
-      "power": 2832,
+      "cd": 3.6,
+      "dur": 1.0,
+      "power": 2068,
       "label": "Мега-Баш"
     }
   },
@@ -2507,7 +2506,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Молот Бездны",
-    "st1": "+490 Ур • КД 2.8с Стан",
+    "st1": "+480 Ур",
     "st2": "Прыжок с оглушением!",
     "shape": "axe",
     "c1": [
@@ -2527,13 +2526,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "physDmg": 490
+      "physDmg": 480
     },
     "skill": {
       "type": "bashSlam",
-      "cd": 2.8,
-      "dur": 1.4,
-      "power": 6120,
+      "cd": 2.9,
+      "dur": 1.3,
+      "power": 4400,
       "label": "Мега-Баш"
     }
   },
@@ -2545,7 +2544,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Кувалда Титанов",
-    "st1": "+1020 Ур • КД 2с Мега-Стан",
+    "st1": "+1000 Ур",
     "st2": "Босс не выходит из стана!",
     "shape": "axe",
     "c1": [
@@ -2563,13 +2562,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "physDmg": 1020
+      "physDmg": 1000
     },
     "skill": {
       "type": "bashSlam",
-      "cd": 2.0,
-      "dur": 1.8,
-      "power": 13440,
+      "cd": 2.1,
+      "dur": 1.7,
+      "power": 9460,
       "label": "Мега-Баш"
     }
   },
@@ -2581,7 +2580,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Потёртый Сапог",
-    "st1": "+8% Бег • +6% Атака",
+    "st1": "+6% Атк • +6% Бег",
     "st2": "Легче мансить на арене",
     "shape": "boot",
     "c1": [
@@ -2601,7 +2600,7 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 7,
+      "atkSpeedPct": 6,
       "moveSpeedPct": 6
     },
     "skill": null
@@ -2614,7 +2613,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Лёгкие Сандалии",
-    "st1": "+14% Бег • +12% Атака",
+    "st1": "+12% Атк • +11% Бег",
     "st2": "Быстрый шаг",
     "shape": "boot",
     "c1": [
@@ -2634,8 +2633,8 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 14,
-      "moveSpeedPct": 12
+      "atkSpeedPct": 12,
+      "moveSpeedPct": 11
     },
     "skill": null
   },
@@ -2647,7 +2646,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Боевые Ботфорты",
-    "st1": "+20% Бег • +22% Атака",
+    "st1": "+18% Атк • +16% Бег • +4% Уворот",
     "st2": "+5% Уклонение",
     "shape": "boot",
     "c1": [
@@ -2667,15 +2666,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 21,
-      "moveSpeedPct": 18,
-      "evasionPct": 5
+      "atkSpeedPct": 18,
+      "moveSpeedPct": 16,
+      "evasionPct": 4
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 4.2,
+      "cd": 4.4,
       "bounces": 3,
-      "power": 62,
+      "power": 51,
       "label": "Искра скорости"
     }
   },
@@ -2687,7 +2686,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Крылатые Сапоги",
-    "st1": "+28% Бег • +35% Атака",
+    "st1": "+24% Атк • +22% Бег • +8% Уворот",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "boot",
     "c1": [
@@ -2709,15 +2708,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 28,
-      "moveSpeedPct": 24,
-      "evasionPct": 9
+      "atkSpeedPct": 24,
+      "moveSpeedPct": 22,
+      "evasionPct": 8
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 4.2,
+      "cd": 4.4,
       "bounces": 3,
-      "power": 138,
+      "power": 108,
       "label": "Искра скорости"
     }
   },
@@ -2729,7 +2728,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Изумрудный Меч",
-    "st1": "+48% Атака • +12% Уворот",
+    "st1": "+44% Атк • +28% Бег • +10% Уворот",
     "st2": "Быстрые разрезы",
     "shape": "twinblade",
     "c1": [
@@ -2749,15 +2748,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 48,
-      "moveSpeedPct": 30,
-      "evasionPct": 12
+      "atkSpeedPct": 44,
+      "moveSpeedPct": 28,
+      "evasionPct": 10
     },
     "skill": {
       "type": "multishot",
       "cd": 4.0,
       "arrows": 3,
-      "power": 375,
+      "power": 294,
       "label": "Веер клинков"
     }
   },
@@ -2769,7 +2768,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Парные Клинки",
-    "st1": "+70% Атака • +18% Уворот",
+    "st1": "+65% Атк • +33% Бег • +15% Уворот",
     "st2": "Вихрь стали! (РАЗВИЛКА)",
     "shape": "twinblade",
     "c1": [
@@ -2790,15 +2789,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 70,
-      "moveSpeedPct": 36,
-      "evasionPct": 18
+      "atkSpeedPct": 65,
+      "moveSpeedPct": 33,
+      "evasionPct": 15
     },
     "skill": {
       "type": "multishot",
       "cd": 3.3,
       "arrows": 3,
-      "power": 810,
+      "power": 616,
       "label": "Веер клинков"
     }
   },
@@ -2810,7 +2809,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Искрящая Перчатка",
-    "st1": "+50% Атака • Шанс молнии",
+    "st1": "+46% Атк • +28% Бег",
     "st2": "КД 2.5с: цепной разряд",
     "shape": "lightning",
     "c1": [
@@ -2830,14 +2829,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 50,
-      "moveSpeedPct": 30
+      "atkSpeedPct": 46,
+      "moveSpeedPct": 28
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 2.6,
+      "cd": 2.7,
       "bounces": 4,
-      "power": 400,
+      "power": 315,
       "label": "Цепная молния"
     }
   },
@@ -2849,7 +2848,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Грозовой Молот",
-    "st1": "+75% Атака • Молния 4 цели",
+    "st1": "+70% Атк • +33% Бег",
     "st2": "Бьёт током! (РАЗВИЛКА)",
     "shape": "lightning",
     "c1": [
@@ -2870,14 +2869,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 75,
-      "moveSpeedPct": 36
+      "atkSpeedPct": 70,
+      "moveSpeedPct": 33
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 2.1,
+      "cd": 2.2,
       "bounces": 4,
-      "power": 864,
+      "power": 660,
       "label": "Цепная молния"
     }
   },
@@ -2889,7 +2888,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Сапоги Призрака",
-    "st1": "+38% Бег • КД 6с Рывок",
+    "st1": "+28% Атк • +34% Бег",
     "st2": "Пробегает сквозь мобов!",
     "shape": "boot",
     "c1": [
@@ -2909,13 +2908,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 30,
-      "moveSpeedPct": 38
+      "atkSpeedPct": 28,
+      "moveSpeedPct": 34
     },
     "skill": {
       "type": "autoBlink",
-      "cd": 6.0,
-      "power": 400,
+      "cd": 6.2,
+      "power": 315,
       "label": "Турбо-рывок"
     }
   },
@@ -2927,7 +2926,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Реактивные Тревела",
-    "st1": "+50% Бег • +60% Атака",
+    "st1": "+55% Атк • +46% Бег",
     "st2": "Турбо-скорость! (РАЗВИЛКА)",
     "shape": "boot",
     "c1": [
@@ -2948,13 +2947,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 60,
-      "moveSpeedPct": 50
+      "atkSpeedPct": 55,
+      "moveSpeedPct": 46
     },
     "skill": {
       "type": "autoBlink",
-      "cd": 5.0,
-      "power": 864,
+      "cd": 5.2,
+      "power": 660,
       "label": "Турбо-рывок"
     }
   },
@@ -2966,7 +2965,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Зеркальные Сабли",
-    "st1": "+95% Атк • 1 Клон Альтухи!",
+    "st1": "+90% Атк • +38% Бег • 1 Клон(а)",
     "st2": "КД 8с: призывает клона",
     "shape": "twinblade",
     "c1": [
@@ -2986,14 +2985,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 95,
-      "moveSpeedPct": 42,
+      "atkSpeedPct": 90,
+      "moveSpeedPct": 38,
       "clones": 1
     },
     "skill": {
       "type": "clonePulse",
       "cd": 6.5,
-      "power": 2360,
+      "power": 1692,
       "label": "Залп Клонов Альтухи"
     }
   },
@@ -3005,7 +3004,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Алебарды Иллюзий",
-    "st1": "+130% Атк • 2 Клона!",
+    "st1": "+125% Атк • +44% Бег • 2 Клон(а)",
     "st2": "Клоны бьют твоим уроном!",
     "shape": "twinblade",
     "c1": [
@@ -3025,14 +3024,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 130,
-      "moveSpeedPct": 48,
+      "atkSpeedPct": 125,
+      "moveSpeedPct": 44,
       "clones": 2
     },
     "skill": {
       "type": "clonePulse",
       "cd": 5.5,
-      "power": 5100,
+      "power": 3600,
       "label": "Залп Клонов Альтухи"
     }
   },
@@ -3044,7 +3043,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Призма Армии Альтушек",
-    "st1": "+180% Атк • 3 Вечных Клона!",
+    "st1": "+175% Атк • +50% Бег • 3 Клон(а)",
     "st2": "Вчетвером шинкуют босса!",
     "shape": "twinblade",
     "c1": [
@@ -3062,14 +3061,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 180,
-      "moveSpeedPct": 54,
+      "atkSpeedPct": 175,
+      "moveSpeedPct": 50,
       "clones": 3
     },
     "skill": {
       "type": "clonePulse",
       "cd": 4.5,
-      "power": 11200,
+      "power": 7740,
       "label": "Залп Клонов Альтухи"
     }
   },
@@ -3081,7 +3080,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Крыло Мотылька",
-    "st1": "+110% Атк • +28% Уклонение",
+    "st1": "+105% Атк • +38% Бег • +22% Уворот",
     "st2": "Враги мажут по тебе!",
     "shape": "twinblade",
     "c1": [
@@ -3101,15 +3100,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 110,
-      "moveSpeedPct": 42,
-      "evasionPct": 28
+      "atkSpeedPct": 105,
+      "moveSpeedPct": 38,
+      "evasionPct": 22
     },
     "skill": {
       "type": "multishot",
       "cd": 3.2,
       "arrows": 5,
-      "power": 2242,
+      "power": 1692,
       "label": "Танец клинков"
     }
   },
@@ -3121,7 +3120,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Перо Валькирии",
-    "st1": "+160% Атк • +40% Уклонение",
+    "st1": "+155% Атк • +44% Бег • +32% Уворот",
     "st2": "При увороте летит контр-нож",
     "shape": "twinblade",
     "c1": [
@@ -3141,15 +3140,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 160,
-      "moveSpeedPct": 48,
-      "evasionPct": 40
+      "atkSpeedPct": 155,
+      "moveSpeedPct": 44,
+      "evasionPct": 32
     },
     "skill": {
       "type": "multishot",
       "cd": 2.6,
       "arrows": 5,
-      "power": 4845,
+      "power": 3600,
       "label": "Танец клинков"
     }
   },
@@ -3161,7 +3160,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Танец Неуловимой",
-    "st1": "+240% Атк • +55% Уворот!",
+    "st1": "+230% Атк • +50% Бег • +45% Уворот",
     "st2": "Пулемёт ударов + неуловимость!",
     "shape": "twinblade",
     "c1": [
@@ -3179,15 +3178,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 240,
-      "moveSpeedPct": 54,
-      "evasionPct": 55
+      "atkSpeedPct": 230,
+      "moveSpeedPct": 50,
+      "evasionPct": 45
     },
     "skill": {
       "type": "multishot",
       "cd": 2.0,
       "arrows": 5,
-      "power": 10640,
+      "power": 7740,
       "label": "Танец клинков"
     }
   },
@@ -3199,7 +3198,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Дуга Шторма",
-    "st1": "+100% Атк • Молния 6 целей",
+    "st1": "+95% Атк • +38% Бег",
     "st2": "КД 1.5с: цепной разряд",
     "shape": "lightning",
     "c1": [
@@ -3219,14 +3218,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 100,
-      "moveSpeedPct": 42
+      "atkSpeedPct": 95,
+      "moveSpeedPct": 38
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 1.7,
+      "cd": 1.8,
       "bounces": 6,
-      "power": 2242,
+      "power": 1692,
       "label": "Гнев Небес"
     }
   },
@@ -3238,7 +3237,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Кувалда Тора",
-    "st1": "+145% Атк • Электро-щит",
+    "st1": "+140% Атк • +44% Бег",
     "st2": "Бьёт молнией всех, кто тронул",
     "shape": "lightning",
     "c1": [
@@ -3258,14 +3257,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 145,
-      "moveSpeedPct": 48
+      "atkSpeedPct": 140,
+      "moveSpeedPct": 44
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 1.4,
+      "cd": 1.45,
       "bounces": 8,
-      "power": 4845,
+      "power": 3600,
       "label": "Гнев Небес"
     }
   },
@@ -3277,7 +3276,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Гнев Небес",
-    "st1": "+210% Атк • Гроза на весь экран",
+    "st1": "+205% Атк • +50% Бег",
     "st2": "Каждая 2-я тычка бьёт 10 мобов!",
     "shape": "lightning",
     "c1": [
@@ -3295,14 +3294,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 210,
-      "moveSpeedPct": 54
+      "atkSpeedPct": 205,
+      "moveSpeedPct": 50
     },
     "skill": {
       "type": "chainLightning",
-      "cd": 1.1,
+      "cd": 1.15,
       "bounces": 10,
-      "power": 10640,
+      "power": 7740,
       "label": "Гнев Небес"
     }
   },
@@ -3314,7 +3313,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Копьё Ветра",
-    "st1": "+90% Атк • Отталкивание",
+    "st1": "+85% Атк • +38% Бег",
     "st2": "КД 4с: отбрасывает толпу",
     "shape": "lightning",
     "c1": [
@@ -3334,14 +3333,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 90,
-      "moveSpeedPct": 42
+      "atkSpeedPct": 85,
+      "moveSpeedPct": 38
     },
     "skill": {
       "type": "multishot",
       "cd": 2.8,
       "arrows": 4,
-      "power": 2124,
+      "power": 1598,
       "label": "Шквал стрел"
     }
   },
@@ -3353,7 +3352,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Ураганный Лук",
-    "st1": "+140% Атк • Мульти-залп 4",
+    "st1": "+135% Атк • +44% Бег",
     "st2": "Стреляет веером по 4 целям!",
     "shape": "lightning",
     "c1": [
@@ -3373,14 +3372,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 140,
-      "moveSpeedPct": 48
+      "atkSpeedPct": 135,
+      "moveSpeedPct": 44
     },
     "skill": {
       "type": "multishot",
       "cd": 2.2,
       "arrows": 6,
-      "power": 4590,
+      "power": 3400,
       "label": "Шквал стрел"
     }
   },
@@ -3392,7 +3391,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Шквал Бесконечности",
-    "st1": "+200% Атк • Мульти-залп 7",
+    "st1": "+195% Атк • +50% Бег",
     "st2": "Накрывает весь экран стрелами!",
     "shape": "lightning",
     "c1": [
@@ -3410,14 +3409,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 200,
-      "moveSpeedPct": 54
+      "atkSpeedPct": 195,
+      "moveSpeedPct": 50
     },
     "skill": {
       "type": "multishot",
       "cd": 1.6,
       "arrows": 8,
-      "power": 10080,
+      "power": 7310,
       "label": "Шквал стрел"
     }
   },
@@ -3429,7 +3428,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Кинжал Мерцания",
-    "st1": "+55% Бег • КД 5с Авто-Блинк",
+    "st1": "+50% Атк • +52% Бег • +12% Уворот",
     "st2": "Сам блинкает из круга босса!",
     "shape": "boot",
     "c1": [
@@ -3449,14 +3448,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 61,
-      "moveSpeedPct": 55,
-      "evasionPct": 15
+      "atkSpeedPct": 50,
+      "moveSpeedPct": 52,
+      "evasionPct": 12
     },
     "skill": {
       "type": "autoBlink",
-      "cd": 5.0,
-      "power": 2596,
+      "cd": 5.2,
+      "power": 1880,
       "label": "Авто-Блинк"
     }
   },
@@ -3468,7 +3467,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Клинок Ветров",
-    "st1": "+68% Бег • КД 3.5с Блинк+Вихрь",
+    "st1": "+58% Атк • +65% Бег • +18% Уворот",
     "st2": "Оставляет урон на месте прыжка",
     "shape": "boot",
     "c1": [
@@ -3488,14 +3487,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 70,
-      "moveSpeedPct": 68,
-      "evasionPct": 22
+      "atkSpeedPct": 58,
+      "moveSpeedPct": 65,
+      "evasionPct": 18
     },
     "skill": {
       "type": "autoBlink",
-      "cd": 3.6,
-      "power": 5610,
+      "cd": 3.8,
+      "power": 4000,
       "label": "Авто-Блинк"
     }
   },
@@ -3507,7 +3506,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сапоги Телепортации",
-    "st1": "+85% Бег • Авто-уворот от ульты!",
+    "st1": "+65% Атк • +80% Бег • +26% Уворот",
     "st2": "Невозможно поймать в ловушку!",
     "shape": "boot",
     "c1": [
@@ -3525,14 +3524,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 79,
-      "moveSpeedPct": 85,
-      "evasionPct": 32
+      "atkSpeedPct": 65,
+      "moveSpeedPct": 80,
+      "evasionPct": 26
     },
     "skill": {
       "type": "autoBlink",
-      "cd": 2.8,
-      "power": 12320,
+      "cd": 3.0,
+      "power": 8600,
       "label": "Авто-Блинк"
     }
   },
@@ -3544,7 +3543,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Боевые Барабаны",
-    "st1": "+45% Бег • Аура ускорения",
+    "st1": "+60% Атк • +42% Бег",
     "st2": "КД 7с: рывок +35% ДПС",
     "shape": "boot",
     "c1": [
@@ -3564,14 +3563,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 65,
-      "moveSpeedPct": 45,
+      "atkSpeedPct": 60,
+      "moveSpeedPct": 42,
       "magnetBonus": 160
     },
     "skill": {
       "type": "warCry",
       "cd": 7.0,
-      "power": 1888,
+      "power": 1410,
       "label": "Марш Гермеса"
     }
   },
@@ -3583,7 +3582,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Знамя Легиона",
-    "st1": "+60% Бег • Магнит монет",
+    "st1": "+90% Атк • +56% Бег",
     "st2": "Притягивает голду с полкарты!",
     "shape": "boot",
     "c1": [
@@ -3603,14 +3602,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "atkSpeedPct": 95,
-      "moveSpeedPct": 60,
+      "atkSpeedPct": 90,
+      "moveSpeedPct": 56,
       "magnetBonus": 320
     },
     "skill": {
       "type": "warCry",
       "cd": 6.0,
-      "power": 4080,
+      "power": 3000,
       "label": "Марш Гермеса"
     }
   },
@@ -3622,7 +3621,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Золотые Крылья Гермеса",
-    "st1": "+90% Бег • Магнит всей арены!",
+    "st1": "+135% Атк • +85% Бег",
     "st2": "Летаешь и пылесосишь весь лут!",
     "shape": "boot",
     "c1": [
@@ -3640,14 +3639,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "atkSpeedPct": 140,
-      "moveSpeedPct": 90,
+      "atkSpeedPct": 135,
+      "moveSpeedPct": 85,
       "magnetBonus": 900
     },
     "skill": {
       "type": "warCry",
       "cd": 5.0,
-      "power": 8960,
+      "power": 6450,
       "label": "Марш Гермеса"
     }
   },
@@ -3659,7 +3658,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Деревянный Щиток",
-    "st1": "+60 ХП • +2 Брони",
+    "st1": "+18 ХП • +1 Брони",
     "st2": "Держит первые тычки",
     "shape": "shield",
     "c1": [
@@ -3679,9 +3678,9 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 62,
-      "armor": 2,
-      "flatBlock": 3
+      "maxHp": 18,
+      "armor": 1,
+      "flatBlock": 1
     },
     "skill": null
   },
@@ -3693,7 +3692,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Железный Наруч",
-    "st1": "+150 ХП • +5 Брони",
+    "st1": "+38 ХП • +2 Брони",
     "st2": "Блок 8 урона с тычки",
     "shape": "shield",
     "c1": [
@@ -3713,9 +3712,9 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 143,
-      "armor": 4,
-      "flatBlock": 8
+      "maxHp": 38,
+      "armor": 2,
+      "flatBlock": 2
     },
     "skill": null
   },
@@ -3727,7 +3726,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Рыцарский Баклер",
-    "st1": "+340 ХП • +10 Брони",
+    "st1": "+75 ХП • +4 Брони",
     "st2": "Блок 20 урона",
     "shape": "shield",
     "c1": [
@@ -3747,14 +3746,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 322,
-      "armor": 7,
-      "flatBlock": 20
+      "maxHp": 75,
+      "armor": 4,
+      "flatBlock": 4
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 7.5,
-      "power": 73,
+      "cd": 8.0,
+      "power": 55,
       "label": "Удар щитом"
     }
   },
@@ -3766,7 +3765,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Багровый Авангард",
-    "st1": "+750 ХП • +16 Брони",
+    "st1": "+145 ХП • +7 Брони",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "shield",
     "c1": [
@@ -3788,14 +3787,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "maxHp": 713,
-      "armor": 9,
-      "flatBlock": 40
+      "maxHp": 145,
+      "armor": 7,
+      "flatBlock": 7
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 7.5,
-      "power": 161,
+      "cd": 8.0,
+      "power": 118,
       "label": "Удар щитом"
     }
   },
@@ -3807,7 +3806,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Шипастая Кольчуга",
-    "st1": "+1200 ХП • Возврат 30%",
+    "st1": "+240 ХП • Шипы 30%",
     "st2": "КД 6с: выпускает шипы!",
     "shape": "spikes",
     "c1": [
@@ -3827,14 +3826,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 1200,
-      "armor": 15,
-      "thornsPct": 35
+      "maxHp": 240,
+      "thornsPct": 30
     },
     "skill": {
       "type": "spikeNova",
-      "cd": 6.0,
-      "power": 450,
+      "cd": 6.2,
+      "power": 336,
       "label": "Взрыв шипов"
     }
   },
@@ -3846,7 +3844,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Доспех Возмездия",
-    "st1": "+2100 ХП • Возврат 60%",
+    "st1": "+420 ХП • Шипы 55%",
     "st2": "КД 5с: шипы! (РАЗВИЛКА)",
     "shape": "spikes",
     "c1": [
@@ -3867,14 +3865,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "maxHp": 2100,
-      "armor": 18,
-      "thornsPct": 65
+      "maxHp": 420,
+      "thornsPct": 55
     },
     "skill": {
       "type": "spikeNova",
-      "cd": 5.0,
-      "power": 972,
+      "cd": 5.2,
+      "power": 704,
       "label": "Взрыв шипов"
     }
   },
@@ -3886,7 +3883,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Пояс Гиганта",
-    "st1": "+1600 ХП • +24 Брони",
+    "st1": "+310 ХП • +10 Брони",
     "st2": "Толстенный столб ХП",
     "shape": "shield",
     "c1": [
@@ -3906,13 +3903,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 1600,
-      "armor": 24
+      "maxHp": 310,
+      "armor": 10
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 6.2,
-      "power": 475,
+      "cd": 6.5,
+      "power": 357,
       "label": "Панцирь Кракена"
     }
   },
@@ -3924,7 +3921,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Панцирь Кракена",
-    "st1": "+3000 ХП • Сброс дебаффов",
+    "st1": "+560 ХП • +15 Брони",
     "st2": "Снимает станы! (РАЗВИЛКА)",
     "shape": "shield",
     "c1": [
@@ -3945,13 +3942,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "maxHp": 3000,
-      "armor": 34
+      "maxHp": 560,
+      "armor": 15
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 5.2,
-      "power": 1026,
+      "cd": 5.4,
+      "power": 748,
       "label": "Панцирь Кракена"
     }
   },
@@ -3963,7 +3960,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Оберег Стойкости",
-    "st1": "+1100 ХП • Щит от магии",
+    "st1": "+210 ХП",
     "st2": "КД 9с: барьер на 400",
     "shape": "crown",
     "c1": [
@@ -3983,14 +3980,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 1100,
-      "armor": 15
+      "maxHp": 210
     },
     "skill": {
       "type": "goldenBkb",
-      "cd": 10.5,
+      "cd": 11.5,
       "dur": 1.2,
-      "power": 375,
+      "power": 294,
       "label": "Аватар БКБ"
     }
   },
@@ -4002,7 +3998,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Жезл Аватара",
-    "st1": "+1900 ХП • КД 10с БКБ 1.5с!",
+    "st1": "+360 ХП",
     "st2": "Неуязвимость! (РАЗВИЛКА)",
     "shape": "crown",
     "c1": [
@@ -4023,14 +4019,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "maxHp": 1900,
-      "armor": 18
+      "maxHp": 360
     },
     "skill": {
       "type": "goldenBkb",
-      "cd": 9.5,
-      "dur": 1.6,
-      "power": 810,
+      "cd": 10.0,
+      "dur": 1.5,
+      "power": 616,
       "label": "Аватар БКБ"
     }
   },
@@ -4042,7 +4037,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Броня Дикобраза",
-    "st1": "+3600 ХП • КД 4.5с Шипы 100%",
+    "st1": "+680 ХП • Шипы 85%",
     "st2": "Босс бьёт сам себя!",
     "shape": "spikes",
     "c1": [
@@ -4062,14 +4057,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 3600,
-      "armor": 22,
-      "thornsPct": 100
+      "maxHp": 680,
+      "thornsPct": 85
     },
     "skill": {
       "type": "spikeNova",
-      "cd": 4.5,
-      "power": 2832,
+      "cd": 4.8,
+      "power": 2068,
       "label": "Шипы Мученика"
     }
   },
@@ -4081,7 +4075,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Железная Дева",
-    "st1": "+6500 ХП • Возврат + от ХП",
+    "st1": "+1150 ХП • Шипы 115%",
     "st2": "Шипы бьют от твоего макс ХП!",
     "shape": "spikes",
     "c1": [
@@ -4101,14 +4095,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 6500,
-      "armor": 25,
-      "thornsPct": 125
+      "maxHp": 1150,
+      "thornsPct": 115
     },
     "skill": {
       "type": "spikeNova",
-      "cd": 3.8,
-      "power": 6120,
+      "cd": 4.0,
+      "power": 4400,
       "label": "Шипы Мученика"
     }
   },
@@ -4120,7 +4113,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Трон Мученика",
-    "st1": "+12000 ХП • Вечные Шипы 150%!",
+    "st1": "+1950 ХП • Шипы 150%",
     "st2": "Боссы взрываются об тебя!",
     "shape": "spikes",
     "c1": [
@@ -4138,14 +4131,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 12000,
-      "armor": 28,
-      "thornsPct": 160
+      "maxHp": 1950,
+      "thornsPct": 150
     },
     "skill": {
       "type": "spikeNova",
-      "cd": 3.0,
-      "power": 13440,
+      "cd": 3.2,
+      "power": 9460,
       "label": "Шипы Мученика"
     }
   },
@@ -4157,7 +4149,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Ледяная Кираса",
-    "st1": "+3400 ХП • +35 Брони",
+    "st1": "+640 ХП • +18 Брони",
     "st2": "КД 5с: кольцо холода вокруг",
     "shape": "spikes",
     "c1": [
@@ -4177,14 +4169,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 3400,
-      "armor": 35
+      "maxHp": 640,
+      "armor": 18
     },
     "skill": {
       "type": "frostNova",
-      "cd": 5.0,
-      "dur": 2.2,
-      "power": 2596,
+      "cd": 5.2,
+      "dur": 2.0,
+      "power": 1880,
       "label": "Ледяная Нова"
     }
   },
@@ -4196,7 +4188,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Страж Арктики",
-    "st1": "+6200 ХП • Замедление врагов",
+    "st1": "+1080 ХП • +25 Брони",
     "st2": "Враги бьют на 40% медленнее!",
     "shape": "spikes",
     "c1": [
@@ -4216,14 +4208,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 6200,
-      "armor": 50
+      "maxHp": 1080,
+      "armor": 25
     },
     "skill": {
       "type": "frostNova",
-      "cd": 4.0,
-      "dur": 2.2,
-      "power": 5610,
+      "cd": 4.2,
+      "dur": 2.0,
+      "power": 4000,
       "label": "Ледяная Нова"
     }
   },
@@ -4235,7 +4227,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Доспех Вечной Зимы",
-    "st1": "+11500 ХП • Ледяная Нова КД 3с",
+    "st1": "+1850 ХП • +35 Брони",
     "st2": "Морозит и крошит всю арену!",
     "shape": "spikes",
     "c1": [
@@ -4253,14 +4245,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 11500,
-      "armor": 75
+      "maxHp": 1850,
+      "armor": 35
     },
     "skill": {
       "type": "frostNova",
-      "cd": 3.0,
-      "dur": 2.2,
-      "power": 12320,
+      "cd": 3.2,
+      "dur": 2.0,
+      "power": 8600,
       "label": "Ледяная Нова"
     }
   },
@@ -4272,7 +4264,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Латы Колосса",
-    "st1": "+5500 ХП • Блок 120 ур.",
+    "st1": "+950 ХП",
     "st2": "Мобы вообще не пробивают",
     "shape": "shield",
     "c1": [
@@ -4292,15 +4284,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 5500,
-      "armor": 22,
-      "flatBlock": 120,
-      "hpToDmgPct": 1.2
+      "maxHp": 950,
+      "flatBlock": 14,
+      "hpToDmgPct": 4
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 5.0,
-      "power": 3068,
+      "cd": 5.2,
+      "power": 2256,
       "label": "Поступь Титана"
     }
   },
@@ -4312,7 +4303,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Сердце Бегемота",
-    "st1": "+10500 ХП • +2% ХП в урон",
+    "st1": "+1650 ХП",
     "st2": "Чем больше ХП — тем сильнее удар!",
     "shape": "shield",
     "c1": [
@@ -4332,15 +4323,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 10500,
-      "armor": 25,
-      "flatBlock": 260,
-      "hpToDmgPct": 2.2
+      "maxHp": 1650,
+      "flatBlock": 24,
+      "hpToDmgPct": 7
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 4.2,
-      "power": 6630,
+      "cd": 4.4,
+      "power": 4800,
       "label": "Поступь Титана"
     }
   },
@@ -4352,7 +4342,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Монолит Титана",
-    "st1": "+22000 ХП! • Удар от макс ХП!",
+    "st1": "+2900 ХП",
     "st2": "Непробиваемый рейд-босс!",
     "shape": "shield",
     "c1": [
@@ -4370,15 +4360,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 22000,
-      "armor": 28,
-      "flatBlock": 600,
-      "hpToDmgPct": 4.0
+      "maxHp": 2900,
+      "flatBlock": 42,
+      "hpToDmgPct": 12
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 3.5,
-      "power": 14560,
+      "cd": 3.6,
+      "power": 10320,
       "label": "Поступь Титана"
     }
   },
@@ -4390,7 +4379,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Алая Завеса",
-    "st1": "+4800 ХП • КД 6с Щит-купол",
+    "st1": "+820 ХП • -18% Урона",
     "st2": "Поглощает 25% любого урона",
     "shape": "shield",
     "c1": [
@@ -4410,14 +4399,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 4800,
-      "armor": 22,
-      "dmgReductionPct": 25
+      "maxHp": 820,
+      "dmgReductionPct": 18
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 5.5,
-      "power": 2714,
+      "cd": 5.6,
+      "power": 1974,
       "label": "Взрыв Бастиона"
     }
   },
@@ -4429,7 +4417,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Бастион Крепости",
-    "st1": "+9000 ХП • Взрыв щита",
+    "st1": "+1400 ХП • -28% Урона",
     "st2": "Когда щит бьют — пускает волну!",
     "shape": "shield",
     "c1": [
@@ -4449,14 +4437,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 9000,
-      "armor": 25,
-      "dmgReductionPct": 36
+      "maxHp": 1400,
+      "dmgReductionPct": 28
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 4.5,
-      "power": 5865,
+      "cd": 4.6,
+      "power": 4200,
       "label": "Взрыв Бастиона"
     }
   },
@@ -4468,7 +4455,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Эгида Несокрушимой",
-    "st1": "+18000 ХП • -50% всего урона!",
+    "st1": "+2400 ХП • -40% Урона",
     "st2": "Режет урон любых боссов вдвое!",
     "shape": "shield",
     "c1": [
@@ -4486,14 +4473,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 18000,
-      "armor": 28,
-      "dmgReductionPct": 50
+      "maxHp": 2400,
+      "dmgReductionPct": 40
     },
     "skill": {
       "type": "shieldPulse",
-      "cd": 3.6,
-      "power": 12880,
+      "cd": 3.8,
+      "power": 9030,
       "label": "Взрыв Бастиона"
     }
   },
@@ -4505,7 +4491,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Золотой Бастион",
-    "st1": "+3200 ХП • КД 8.5с БКБ 2с!",
+    "st1": "+600 ХП",
     "st2": "Полный иммунитет к контролю!",
     "shape": "crown",
     "c1": [
@@ -4525,14 +4511,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 3200,
-      "armor": 22
+      "maxHp": 600
     },
     "skill": {
       "type": "goldenBkb",
-      "cd": 8.5,
-      "dur": 2.0,
-      "power": 2360,
+      "cd": 9.0,
+      "dur": 1.8,
+      "power": 1692,
       "label": "Золотой Аватар"
     }
   },
@@ -4544,7 +4529,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Корона Божества",
-    "st1": "+5800 ХП • КД 7с БКБ 2.5с!",
+    "st1": "+1020 ХП",
     "st2": "Во время БКБ +50% урона!",
     "shape": "crown",
     "c1": [
@@ -4564,14 +4549,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 5800,
-      "armor": 25
+      "maxHp": 1020
     },
     "skill": {
       "type": "goldenBkb",
-      "cd": 7.0,
-      "dur": 2.5,
-      "power": 5100,
+      "cd": 7.5,
+      "dur": 2.2,
+      "power": 3600,
       "label": "Золотой Аватар"
     }
   },
@@ -4583,7 +4567,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Нимб Неуязвимого Аватара",
-    "st1": "+11000 ХП • КД 5.5с БКБ 3с!",
+    "st1": "+1750 ХП",
     "st2": "Почти половину боя бессмертна!",
     "shape": "crown",
     "c1": [
@@ -4601,14 +4585,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 11000,
-      "armor": 28
+      "maxHp": 1750
     },
     "skill": {
       "type": "goldenBkb",
-      "cd": 5.5,
-      "dur": 3.0,
-      "power": 11200,
+      "cd": 6.0,
+      "dur": 2.7,
+      "power": 7740,
       "label": "Золотой Аватар"
     }
   },
@@ -4620,7 +4603,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Труба Света",
-    "st1": "+3000 ХП • Барьер от магии",
+    "st1": "+580 ХП",
     "st2": "КД 6с: гасит лучи шаманов",
     "shape": "crown",
     "c1": [
@@ -4640,14 +4623,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 3000,
-      "armor": 22,
+      "maxHp": 580,
       "oneshotCapPct": 0
     },
     "skill": {
       "type": "holyBarrier",
-      "cd": 6.0,
-      "power": 2596,
+      "cd": 6.5,
+      "power": 1504,
       "label": "Купол Серафима"
     }
   },
@@ -4659,7 +4641,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Купол Серафима",
-    "st1": "+5600 ХП • Очищение + Хил",
+    "st1": "+980 ХП",
     "st2": "КД 5с: снимает яд и станы",
     "shape": "crown",
     "c1": [
@@ -4679,14 +4661,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "maxHp": 5600,
-      "armor": 25,
-      "oneshotCapPct": 32
+      "maxHp": 980,
+      "oneshotCapPct": 38
     },
     "skill": {
       "type": "holyBarrier",
-      "cd": 5.0,
-      "power": 5610,
+      "cd": 5.4,
+      "power": 3200,
       "label": "Купол Серафима"
     }
   },
@@ -4698,7 +4679,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Корона Архангела",
-    "st1": "+10500 ХП • Иммун к ваншоту!",
+    "st1": "+1680 ХП",
     "st2": "Ни один удар не снесёт >20% ХП!",
     "shape": "crown",
     "c1": [
@@ -4716,14 +4697,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "maxHp": 10500,
-      "armor": 28,
-      "oneshotCapPct": 20
+      "maxHp": 1680,
+      "oneshotCapPct": 25
     },
     "skill": {
       "type": "holyBarrier",
-      "cd": 4.2,
-      "power": 12320,
+      "cd": 4.4,
+      "power": 6880,
       "label": "Купол Серафима"
     }
   },
@@ -4735,7 +4715,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Розовый Огонёк",
-    "st1": "+3 ХП/с • Сейв +35 ХП",
+    "st1": "+1 ХП/с",
     "st2": "Авто-хил при <35% ХП",
     "shape": "heart",
     "c1": [
@@ -4755,12 +4735,12 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 4
+      "hpRegen": 1
     },
     "skill": {
       "type": "healBurst",
-      "cd": 8.9,
-      "power": 18,
+      "cd": 10.0,
+      "power": 12,
       "label": "Свет жизни"
     }
   },
@@ -4772,7 +4752,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Целебная Роса",
-    "st1": "+8 ХП/с • Сейв +90 ХП",
+    "st1": "+2 ХП/с",
     "st2": "КД 10с: глоток жизни",
     "shape": "heart",
     "c1": [
@@ -4792,12 +4772,12 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 8
+      "hpRegen": 2
     },
     "skill": {
       "type": "healBurst",
-      "cd": 8.3,
-      "power": 40,
+      "cd": 9.5,
+      "power": 24,
       "label": "Свет жизни"
     }
   },
@@ -4809,7 +4789,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Кольцо Жизни",
-    "st1": "+20 ХП/с • +4% Вампирик",
+    "st1": "+4 ХП/с • +3% Вамп",
     "st2": "Лечит и в бою, и на бегу",
     "shape": "heart",
     "c1": [
@@ -4829,13 +4809,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 18,
-      "lifestealPct": 4
+      "hpRegen": 4,
+      "lifestealPct": 3
     },
     "skill": {
       "type": "healBurst",
-      "cd": 7.7,
-      "power": 92,
+      "cd": 9.0,
+      "power": 45,
       "label": "Свет жизни"
     }
   },
@@ -4847,7 +4827,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Чаша Исцеления",
-    "st1": "+45 ХП/с • +8% Вампирик",
+    "st1": "+7 ХП/с • +5% Вамп",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "heart",
     "c1": [
@@ -4869,13 +4849,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "hpRegen": 40,
-      "lifestealPct": 8
+      "hpRegen": 7,
+      "lifestealPct": 5
     },
     "skill": {
       "type": "healBurst",
-      "cd": 7.1,
-      "power": 202,
+      "cd": 8.5,
+      "power": 85,
       "label": "Свет жизни"
     }
   },
@@ -4887,7 +4867,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Клык Вампира",
-    "st1": "+14% Вампиризм с ударов",
+    "st1": "+14% Атк • +9% Вамп",
     "st2": "Каждая тычка лечит!",
     "shape": "fang",
     "c1": [
@@ -4907,15 +4887,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 88,
-      "lifestealPct": 14,
-      "atkSpeedPct": 15
+      "lifestealPct": 9,
+      "atkSpeedPct": 14
     },
     "skill": {
       "type": "satanicSurge",
-      "cd": 7.5,
-      "dur": 2.2,
-      "power": 450,
+      "cd": 8.0,
+      "dur": 2.0,
+      "power": 336,
       "label": "Жажда крови"
     }
   },
@@ -4927,7 +4906,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Маска Безумия",
-    "st1": "+22% Вампирик • +35% Атк",
+    "st1": "+28% Атк • +14% Вамп",
     "st2": "Бешеный отжор! (РАЗВИЛКА)",
     "shape": "fang",
     "c1": [
@@ -4948,15 +4927,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "hpRegen": 189,
-      "lifestealPct": 22,
-      "atkSpeedPct": 35
+      "lifestealPct": 14,
+      "atkSpeedPct": 28
     },
     "skill": {
       "type": "satanicSurge",
-      "cd": 6.5,
-      "dur": 2.2,
-      "power": 972,
+      "cd": 7.0,
+      "dur": 2.0,
+      "power": 704,
       "label": "Жажда крови"
     }
   },
@@ -4968,7 +4946,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Семя Древа",
-    "st1": "+110 ХП/с • +400 ХП",
+    "st1": "+95 ХП • +14 ХП/с",
     "st2": "Быстро тянет полоску ХП",
     "shape": "heart",
     "c1": [
@@ -4988,13 +4966,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 110,
-      "maxHp": 400
+      "hpRegen": 14,
+      "maxHp": 95
     },
     "skill": {
       "type": "healBurst",
-      "cd": 7.0,
-      "power": 360,
+      "cd": 7.5,
+      "power": 110,
       "label": "Медальон Света"
     }
   },
@@ -5006,7 +4984,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Медальон Света",
-    "st1": "+240 ХП/с • КД 7с Хил 600!",
+    "st1": "+180 ХП • +26 ХП/с",
     "st2": "Авто-аптечка! (РАЗВИЛКА)",
     "shape": "heart",
     "c1": [
@@ -5027,13 +5005,13 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "hpRegen": 240,
-      "maxHp": 850
+      "hpRegen": 26,
+      "maxHp": 180
     },
     "skill": {
       "type": "healBurst",
-      "cd": 6.0,
-      "power": 650,
+      "cd": 6.5,
+      "power": 210,
       "label": "Медальон Света"
     }
   },
@@ -5045,7 +5023,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Урна Духов",
-    "st1": "+80 ХП/с • Лечит за киллы",
+    "st1": "+10 ХП/с",
     "st2": "+50 ХП за каждого моба!",
     "shape": "ankh",
     "c1": [
@@ -5065,14 +5043,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 80,
-      "killHeal": 50
+      "hpRegen": 10,
+      "killHeal": 8
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 5.5,
+      "cd": 5.8,
       "drainPct": 4,
-      "power": 400,
+      "power": 315,
       "label": "Нить Духов"
     }
   },
@@ -5084,7 +5062,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Перо Феникса",
-    "st1": "+160 ХП/с • Сейв от смерти!",
+    "st1": "+20 ХП/с",
     "st2": "Шанс выжить! (РАЗВИЛКА)",
     "shape": "ankh",
     "c1": [
@@ -5105,14 +5083,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "hpRegen": 160,
-      "killHeal": 110
+      "hpRegen": 20,
+      "killHeal": 16
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 4.8,
+      "cd": 5.0,
       "drainPct": 4,
-      "power": 864,
+      "power": 660,
       "label": "Нить Духов"
     }
   },
@@ -5124,7 +5102,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Кровавый Кубок",
-    "st1": "+30% Вампиризм • +150 Ур",
+    "st1": "+140 Ур • +18% Вамп",
     "st2": "Отжирается об толпу мобов",
     "shape": "fang",
     "c1": [
@@ -5144,15 +5122,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 413,
-      "lifestealPct": 30,
-      "physDmg": 150
+      "lifestealPct": 18,
+      "physDmg": 140
     },
     "skill": {
       "type": "satanicSurge",
-      "cd": 6.5,
-      "dur": 2.6,
-      "power": 2832,
+      "cd": 7.0,
+      "dur": 2.4,
+      "power": 2068,
       "label": "Отжор Сатаника"
     }
   },
@@ -5164,7 +5141,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Пасть Демона",
-    "st1": "+40% Вампир • КД 6с Всплеск",
+    "st1": "+290 Ур • +25% Вамп",
     "st2": "На лоу-ХП вампирик 120%!",
     "shape": "fang",
     "c1": [
@@ -5184,15 +5161,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 892,
-      "lifestealPct": 40,
-      "physDmg": 310
+      "lifestealPct": 25,
+      "physDmg": 290
     },
     "skill": {
       "type": "satanicSurge",
-      "cd": 5.8,
-      "dur": 2.6,
-      "power": 6120,
+      "cd": 6.0,
+      "dur": 2.4,
+      "power": 4400,
       "label": "Отжор Сатаника"
     }
   },
@@ -5204,7 +5180,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Клык Сатаника",
-    "st1": "+55% Вампир • КД 5с Отжор 200%!",
+    "st1": "+620 Ур • +35% Вамп",
     "st2": "С 1 удара заливает фулл столб ХП!",
     "shape": "fang",
     "c1": [
@@ -5222,15 +5198,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 1960,
-      "lifestealPct": 55,
-      "physDmg": 650
+      "lifestealPct": 35,
+      "physDmg": 620
     },
     "skill": {
       "type": "satanicSurge",
-      "cd": 5.0,
-      "dur": 2.6,
-      "power": 13440,
+      "cd": 5.2,
+      "dur": 2.4,
+      "power": 9460,
       "label": "Отжор Сатаника"
     }
   },
@@ -5242,7 +5217,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Камень Крови",
-    "st1": "+22% Маг-Вампир • +500 ХП",
+    "st1": "+180 ХП • +8% Вамп • +14% Маг-Вамп",
     "st2": "Лечится от лазеров и молний!",
     "shape": "fang",
     "c1": [
@@ -5262,17 +5237,16 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 413,
-      "spellvampPct": 22,
-      "lifestealPct": 15,
-      "maxHp": 500,
+      "spellvampPct": 14,
+      "lifestealPct": 8,
+      "maxHp": 180,
       "overhealShield": 1
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 5.0,
+      "cd": 5.2,
       "drainPct": 6,
-      "power": 2596,
+      "power": 1880,
       "label": "Грааль Крови"
     }
   },
@@ -5284,7 +5258,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Сердце Носферату",
-    "st1": "+35% Все-Вампир • Щит крови",
+    "st1": "+340 ХП • +14% Вамп • +22% Маг-Вамп",
     "st2": "Излишек хила идёт в щит!",
     "shape": "fang",
     "c1": [
@@ -5304,17 +5278,16 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 892,
-      "spellvampPct": 35,
-      "lifestealPct": 25,
-      "maxHp": 1100,
+      "spellvampPct": 22,
+      "lifestealPct": 14,
+      "maxHp": 340,
       "overhealShield": 1
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 4.3,
+      "cd": 4.4,
       "drainPct": 6,
-      "power": 5610,
+      "power": 4000,
       "label": "Грааль Крови"
     }
   },
@@ -5326,7 +5299,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Грааль Бессмертной Крови",
-    "st1": "+50% Все-Вампир • Оверхил х2 ХП!",
+    "st1": "+620 ХП • +20% Вамп • +32% Маг-Вамп",
     "st2": "Хил надувает щит поверх макс ХП!",
     "shape": "fang",
     "c1": [
@@ -5344,17 +5317,16 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 1960,
-      "spellvampPct": 50,
-      "lifestealPct": 35,
-      "maxHp": 2400,
+      "spellvampPct": 32,
+      "lifestealPct": 20,
+      "maxHp": 620,
       "overhealShield": 1
     },
     "skill": {
       "type": "soulDrain",
       "cd": 3.6,
       "drainPct": 6,
-      "power": 12320,
+      "power": 8600,
       "label": "Грааль Крови"
     }
   },
@@ -5366,7 +5338,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Живой Источник",
-    "st1": "+520 ХП/с • +2% ХП/сек",
+    "st1": "+48 ХП/с",
     "st2": "Полоска ХП летит вверх",
     "shape": "heart",
     "c1": [
@@ -5386,13 +5358,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 520,
-      "hpRegenPct": 2
+      "hpRegen": 48,
+      "hpRegenPct": 1.0
     },
     "skill": {
       "type": "healBurst",
-      "cd": 5.5,
-      "power": 1400,
+      "cd": 6.0,
+      "power": 340,
       "label": "Всплеск Весны"
     }
   },
@@ -5404,7 +5376,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Сапоги Хранителя",
-    "st1": "+950 ХП/с • КД 5с Всплеск хила",
+    "st1": "+90 ХП/с",
     "st2": "На <40% ХП мгновенно +2500!",
     "shape": "heart",
     "c1": [
@@ -5424,13 +5396,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 950,
-      "hpRegenPct": 3.5
+      "hpRegen": 90,
+      "hpRegenPct": 1.8
     },
     "skill": {
       "type": "healBurst",
-      "cd": 4.8,
-      "power": 2600,
+      "cd": 5.2,
+      "power": 620,
       "label": "Всплеск Весны"
     }
   },
@@ -5442,7 +5414,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Древо Вечной Весны",
-    "st1": "+2000 ХП/с + 5% макс ХП/сек!",
+    "st1": "+175 ХП/с",
     "st2": "Восстанавливает всё ХП за секунды!",
     "shape": "heart",
     "c1": [
@@ -5460,13 +5432,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 2000,
-      "hpRegenPct": 5
+      "hpRegen": 175,
+      "hpRegenPct": 3.0
     },
     "skill": {
       "type": "healBurst",
-      "cd": 4.0,
-      "power": 5500,
+      "cd": 4.2,
+      "power": 1200,
       "label": "Всплеск Весны"
     }
   },
@@ -5478,7 +5450,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Священный Медальон",
-    "st1": "+420 ХП/с • Урон от хила!",
+    "st1": "+38 ХП/с",
     "st2": "Весь твой хил бьёт врагов рядом!",
     "shape": "heart",
     "c1": [
@@ -5498,13 +5470,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 420,
-      "healToDmg": 1.0
+      "hpRegen": 38,
+      "healToDmg": 2.5
     },
     "skill": {
       "type": "holyNova",
-      "cd": 4.0,
-      "power": 2950,
+      "cd": 4.2,
+      "power": 2162,
       "label": "Сияние Богини"
     }
   },
@@ -5516,7 +5488,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Сияние Серафима",
-    "st1": "+800 ХП/с • Кольцо света",
+    "st1": "+72 ХП/с",
     "st2": "Каждую сек хил-волна жжёт мобов!",
     "shape": "heart",
     "c1": [
@@ -5536,13 +5508,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 800,
-      "healToDmg": 1.4
+      "hpRegen": 72,
+      "healToDmg": 4.0
     },
     "skill": {
       "type": "holyNova",
-      "cd": 3.3,
-      "power": 6375,
+      "cd": 3.4,
+      "power": 4600,
       "label": "Сияние Богини"
     }
   },
@@ -5554,7 +5526,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сердце Богини Жизни",
-    "st1": "+1600 ХП/с • Хил = Чистый урон!",
+    "st1": "+140 ХП/с",
     "st2": "Стоишь, хилишься и всё вокруг тает!",
     "shape": "heart",
     "c1": [
@@ -5572,13 +5544,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 1600,
-      "healToDmg": 2.2
+      "hpRegen": 140,
+      "healToDmg": 6.5
     },
     "skill": {
       "type": "holyNova",
-      "cd": 2.6,
-      "power": 14000,
+      "cd": 2.7,
+      "power": 9890,
       "label": "Сияние Богини"
     }
   },
@@ -5590,7 +5562,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Крест Перерождения",
-    "st1": "+300 ХП/с • 1 Воскрешение/бой!",
+    "st1": "+28 ХП/с",
     "st2": "Умерла -> встала с 50% ХП!",
     "shape": "ankh",
     "c1": [
@@ -5610,13 +5582,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 300,
+      "hpRegen": 28,
       "rebirthTier": 7
     },
     "skill": {
       "type": "holyNova",
-      "cd": 5.5,
-      "power": 2596,
+      "cd": 5.6,
+      "power": 1880,
       "label": "Пламя Феникса"
     }
   },
@@ -5628,7 +5600,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Эгида Бессмертия",
-    "st1": "+600 ХП/с • Воскрешение 100% ХП!",
+    "st1": "+55 ХП/с",
     "st2": "При вставании оглушает всех!",
     "shape": "ankh",
     "c1": [
@@ -5648,13 +5620,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 600,
+      "hpRegen": 55,
       "rebirthTier": 8
     },
     "skill": {
       "type": "holyNova",
       "cd": 4.8,
-      "power": 5610,
+      "power": 4000,
       "label": "Пламя Феникса"
     }
   },
@@ -5666,7 +5638,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Душа Вечного Феникса",
-    "st1": "Перерождение с КД 20 сек!",
+    "st1": "+105 ХП/с",
     "st2": "Бесконечные жизни + взрыв сверхновой!",
     "shape": "ankh",
     "c1": [
@@ -5684,13 +5656,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 1100,
+      "hpRegen": 105,
       "rebirthTier": 9
     },
     "skill": {
       "type": "holyNova",
       "cd": 3.8,
-      "power": 12320,
+      "power": 8600,
       "label": "Пламя Феникса"
     }
   },
@@ -5702,7 +5674,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Сосуд Теней",
-    "st1": "+350 ХП/с • КД 4с Вытяжка",
+    "st1": "+32 ХП/с",
     "st2": "Высасывает 8% ХП у босса!",
     "shape": "ankh",
     "c1": [
@@ -5722,13 +5694,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 350
+      "hpRegen": 32
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 4.2,
-      "drainPct": 8,
-      "power": 3068,
+      "cd": 4.4,
+      "drainPct": 7,
+      "power": 2256,
       "label": "Похищение Души"
     }
   },
@@ -5740,7 +5712,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Фонарь Душ",
-    "st1": "+700 ХП/с • Призраки-лекари",
+    "st1": "+62 ХП/с",
     "st2": "Души убитых мобов летят лечить тебя!",
     "shape": "ankh",
     "c1": [
@@ -5760,13 +5732,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "hpRegen": 700
+      "hpRegen": 62
     },
     "skill": {
       "type": "soulDrain",
-      "cd": 3.6,
-      "drainPct": 11,
-      "power": 6630,
+      "cd": 3.7,
+      "drainPct": 10,
+      "power": 4800,
       "label": "Похищение Души"
     }
   },
@@ -5778,7 +5750,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Корона Повелительницы Душ",
-    "st1": "+1400 ХП/с • Крадёт 15% ХП босса!",
+    "st1": "+120 ХП/с",
     "st2": "Чем жирнее босс — тем сильнее хил!",
     "shape": "ankh",
     "c1": [
@@ -5796,13 +5768,13 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "hpRegen": 1400
+      "hpRegen": 120
     },
     "skill": {
       "type": "soulDrain",
       "cd": 3.0,
-      "drainPct": 15,
-      "power": 14560,
+      "drainPct": 14,
+      "power": 10320,
       "label": "Похищение Души"
     }
   },
@@ -5814,7 +5786,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Медная Монетка",
-    "st1": "+8% Золота • +1 голд/с",
+    "st1": "+6% Голды",
     "st2": "Копеечка к копеечке",
     "shape": "coin",
     "c1": [
@@ -5834,8 +5806,8 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 9,
-      "goldPerSec": 1
+      "goldBonusPct": 6,
+      "goldPerSec": 0.4
     },
     "skill": null
   },
@@ -5847,7 +5819,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Кошель Старателя",
-    "st1": "+18% Золота • +4 голд/с",
+    "st1": "+13% Голды",
     "st2": "Больше дропа с мобов",
     "shape": "coin",
     "c1": [
@@ -5867,8 +5839,8 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 18,
-      "goldPerSec": 3
+      "goldBonusPct": 13,
+      "goldPerSec": 0.9
     },
     "skill": null
   },
@@ -5880,7 +5852,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Кубок Жадности",
-    "st1": "+32% Золота • +12 голд/с",
+    "st1": "+24% Голды",
     "st2": "Шанс х2 монетки с килла",
     "shape": "coin",
     "c1": [
@@ -5900,15 +5872,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 26,
-      "goldPerSec": 7
+      "goldBonusPct": 24,
+      "goldPerSec": 2.0
     },
     "skill": {
       "type": "midas",
-      "cd": 8.5,
+      "cd": 10.0,
       "mult": 2,
       "targets": 1,
-      "power": 62,
+      "power": 46,
       "label": "Золотая искра"
     }
   },
@@ -5920,7 +5892,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Слиток Алхимика",
-    "st1": "+50% Золота • +30 голд/с",
+    "st1": "+38% Голды",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "coin",
     "c1": [
@@ -5942,15 +5914,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 35,
-      "goldPerSec": 16
+      "goldBonusPct": 38,
+      "goldPerSec": 4.2
     },
     "skill": {
       "type": "midas",
-      "cd": 8.5,
+      "cd": 10.0,
       "mult": 2,
       "targets": 1,
-      "power": 138,
+      "power": 98,
       "label": "Золотая искра"
     }
   },
@@ -5962,7 +5934,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-А",
     "name": "Перчатка Алчности",
-    "st1": "+75% Голды • КД 7с Мидас!",
+    "st1": "+65% Голды",
     "st2": "Превращает моба в х4 золото!",
     "shape": "coin",
     "c1": [
@@ -5982,15 +5954,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 75,
-      "goldPerSec": 32
+      "goldBonusPct": 65,
+      "goldPerSec": 8.5
     },
     "skill": {
       "type": "midas",
-      "cd": 7.0,
-      "mult": 4,
+      "cd": 8.0,
+      "mult": 3,
       "targets": 1,
-      "power": 500,
+      "power": 378,
       "label": "Рука Мидаса"
     }
   },
@@ -6002,7 +5974,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-А ★",
     "name": "Длань Короля",
-    "st1": "+110% Голды • КД 5.5с Мидас х6!",
+    "st1": "+95% Голды",
     "st2": "Гора монет! (РАЗВИЛКА)",
     "shape": "coin",
     "c1": [
@@ -6023,15 +5995,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 110,
-      "goldPerSec": 65
+      "goldBonusPct": 95,
+      "goldPerSec": 17
     },
     "skill": {
       "type": "midas",
-      "cd": 5.5,
-      "mult": 6,
+      "cd": 6.5,
+      "mult": 4.5,
       "targets": 1,
-      "power": 1080,
+      "power": 792,
       "label": "Рука Мидаса"
     }
   },
@@ -6043,7 +6015,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Уголь Пламени",
-    "st1": "+60% Голды • Ожог 45 ур/с",
+    "st1": "+58% Голды • Радик 45/с",
     "st2": "Жжёт всех врагов вокруг!",
     "shape": "sun",
     "c1": [
@@ -6063,14 +6035,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 60,
-      "goldPerSec": 32,
-      "radianceDps": 55
+      "goldBonusPct": 58,
+      "goldPerSec": 8.5,
+      "radianceDps": 45
     },
     "skill": {
       "type": "sunPulse",
       "cd": 4.8,
-      "power": 425,
+      "power": 336,
       "label": "Ожог Пекла"
     }
   },
@@ -6082,7 +6054,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Плащ Пекла",
-    "st1": "+90% Голды • Аура огня 110/с",
+    "st1": "+85% Голды • Радик 105/с",
     "st2": "Мобы тают сами! (РАЗВИЛКА)",
     "shape": "sun",
     "c1": [
@@ -6103,14 +6075,14 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 90,
-      "goldPerSec": 65,
-      "radianceDps": 125
+      "goldBonusPct": 85,
+      "goldPerSec": 17,
+      "radianceDps": 105
     },
     "skill": {
       "type": "sunPulse",
       "cd": 4.0,
-      "power": 918,
+      "power": 704,
       "label": "Ожог Пекла"
     }
   },
@@ -6122,7 +6094,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-В",
     "name": "Серп Жнеца",
-    "st1": "+65% Голды • Сплэш +60 Ур",
+    "st1": "+55 Ур • +58% Голды",
     "st2": "За пачку сыпет бонус-монеты",
     "shape": "axe",
     "c1": [
@@ -6142,15 +6114,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 65,
-      "goldPerSec": 32,
-      "physDmg": 60,
+      "goldBonusPct": 58,
+      "goldPerSec": 8.5,
+      "physDmg": 55,
       "cleavePct": 45
     },
     "skill": {
       "type": "goldSlash",
       "cd": 4.6,
-      "power": 475,
+      "power": 378,
       "label": "Жатва монет"
     }
   },
@@ -6162,7 +6134,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-В ★",
     "name": "Ярость Фармилы",
-    "st1": "+100% Голды • Сплэш БФ +130 Ур",
+    "st1": "+120 Ур • +85% Голды",
     "st2": "Чистит стаи! (РАЗВИЛКА)",
     "shape": "axe",
     "c1": [
@@ -6183,15 +6155,15 @@ export const ITEMS_LIST = [
     "isFork": true,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 100,
-      "goldPerSec": 65,
-      "physDmg": 130,
+      "goldBonusPct": 85,
+      "goldPerSec": 17,
+      "physDmg": 120,
       "cleavePct": 65
     },
     "skill": {
       "type": "goldSlash",
       "cd": 3.8,
-      "power": 1026,
+      "power": 792,
       "label": "Жатва монет"
     }
   },
@@ -6203,7 +6175,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Золотое Касание",
-    "st1": "+160% Голды • КД 4.5с Мидас х8",
+    "st1": "+140% Голды",
     "st2": "Взрывает моба золотым дождём",
     "shape": "coin",
     "c1": [
@@ -6223,15 +6195,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 160,
-      "goldPerSec": 130
+      "goldBonusPct": 140,
+      "goldPerSec": 35
     },
     "skill": {
       "type": "midas",
-      "cd": 4.5,
-      "mult": 7,
+      "cd": 5.2,
+      "mult": 6,
       "targets": 1,
-      "power": 3304,
+      "power": 2444,
       "label": "Длань Мидаса"
     }
   },
@@ -6243,7 +6215,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Скипетр Мидаса",
-    "st1": "+240% Голды • КД 3.5с 2 моба!",
+    "st1": "+210% Голды",
     "st2": "Превращает сразу двоих в голд!",
     "shape": "coin",
     "c1": [
@@ -6263,15 +6235,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 240,
-      "goldPerSec": 260
+      "goldBonusPct": 210,
+      "goldPerSec": 72
     },
     "skill": {
       "type": "midas",
-      "cd": 3.5,
-      "mult": 9,
+      "cd": 4.0,
+      "mult": 8,
       "targets": 2,
-      "power": 7140,
+      "power": 5200,
       "label": "Длань Мидаса"
     }
   },
@@ -6283,7 +6255,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Божественная Длань Мидаса",
-    "st1": "+400% Голды • КД 2.5с х12 Куш!",
+    "st1": "+330% Голды",
     "st2": "Миллионы золота каждую волну!",
     "shape": "coin",
     "c1": [
@@ -6301,15 +6273,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 400,
-      "goldPerSec": 550
+      "goldBonusPct": 330,
+      "goldPerSec": 150
     },
     "skill": {
       "type": "midas",
-      "cd": 2.5,
-      "mult": 12,
+      "cd": 3.0,
+      "mult": 11,
       "targets": 2,
-      "power": 15680,
+      "power": 11180,
       "label": "Длань Мидаса"
     }
   },
@@ -6321,7 +6293,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Сундук Контрабанды",
-    "st1": "+140% Голды • Шанс дропа шмота!",
+    "st1": "+125% Голды",
     "st2": "В бою падают бесплатные тир 2-3!",
     "shape": "coin",
     "c1": [
@@ -6341,17 +6313,17 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 140,
-      "goldPerSec": 130,
+      "goldBonusPct": 125,
+      "goldPerSec": 35,
       "bankInterestPct": 0,
-      "lootDropTier": 2
+      "lootDropTier": 1
     },
     "skill": {
       "type": "midas",
-      "cd": 5.5,
-      "mult": 5,
+      "cd": 6.0,
+      "mult": 4,
       "targets": 1,
-      "power": 2596,
+      "power": 1880,
       "label": "Джекпот Магната"
     }
   },
@@ -6363,7 +6335,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Корона Магната",
-    "st1": "+220% Голды • Проценты с банка!",
+    "st1": "+190% Голды",
     "st2": "+15% к твоему золоту в конце волны!",
     "shape": "coin",
     "c1": [
@@ -6383,17 +6355,17 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 220,
-      "goldPerSec": 260,
-      "bankInterestPct": 12,
-      "lootDropTier": 3
+      "goldBonusPct": 190,
+      "goldPerSec": 72,
+      "bankInterestPct": 8,
+      "lootDropTier": 2
     },
     "skill": {
       "type": "midas",
-      "cd": 4.6,
-      "mult": 5,
+      "cd": 5.0,
+      "mult": 4,
       "targets": 1,
-      "power": 5610,
+      "power": 4000,
       "label": "Джекпот Магната"
     }
   },
@@ -6405,7 +6377,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Философский Камень",
-    "st1": "+350% Голды • Падают Тир 4-5!",
+    "st1": "+290% Голды",
     "st2": "С боссов сыпется готовый хай-тир!",
     "shape": "coin",
     "c1": [
@@ -6423,17 +6395,17 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 350,
-      "goldPerSec": 550,
-      "bankInterestPct": 20,
-      "lootDropTier": 4
+      "goldBonusPct": 290,
+      "goldPerSec": 150,
+      "bankInterestPct": 14,
+      "lootDropTier": 3
     },
     "skill": {
       "type": "midas",
-      "cd": 3.8,
-      "mult": 5,
+      "cd": 4.0,
+      "mult": 4,
       "targets": 1,
-      "power": 12320,
+      "power": 8600,
       "label": "Джекпот Магната"
     }
   },
@@ -6445,7 +6417,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Клинок Сияния",
-    "st1": "+130% Голды • Радик 260 ур/с!",
+    "st1": "+125% Голды • Радик 250/с",
     "st2": "Огненное кольцо + промахи мобов",
     "shape": "sun",
     "c1": [
@@ -6465,14 +6437,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 130,
-      "goldPerSec": 130,
-      "radianceDps": 280
+      "goldBonusPct": 125,
+      "goldPerSec": 35,
+      "radianceDps": 250
     },
     "skill": {
       "type": "sunPulse",
       "cd": 3.8,
-      "power": 2950,
+      "power": 2256,
       "label": "Вспышка Сверхновой"
     }
   },
@@ -6484,7 +6456,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Око Солнца",
-    "st1": "+200% Голды • Радик 580 ур/с!",
+    "st1": "+185% Голды • Радик 560/с",
     "st2": "Мелкие мобы сгорают на подходе!",
     "shape": "sun",
     "c1": [
@@ -6504,14 +6476,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 200,
-      "goldPerSec": 260,
-      "radianceDps": 620
+      "goldBonusPct": 185,
+      "goldPerSec": 72,
+      "radianceDps": 560
     },
     "skill": {
       "type": "sunPulse",
       "cd": 3.2,
-      "power": 6375,
+      "power": 4800,
       "label": "Вспышка Сверхновой"
     }
   },
@@ -6523,7 +6495,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сверхновая Солнечного Бога",
-    "st1": "+320% Голды • Аура 1400 ур/с!",
+    "st1": "+280% Голды • Радик 1300/с",
     "st2": "Жжёт весь экран в чистое золото!",
     "shape": "sun",
     "c1": [
@@ -6541,14 +6513,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 320,
-      "goldPerSec": 550,
-      "radianceDps": 1450
+      "goldBonusPct": 280,
+      "goldPerSec": 150,
+      "radianceDps": 1300
     },
     "skill": {
       "type": "sunPulse",
       "cd": 2.5,
-      "power": 14000,
+      "power": 10320,
       "label": "Вспышка Сверхновой"
     }
   },
@@ -6560,7 +6532,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Золотая Наковальня",
-    "st1": "+120% Голды • Урон от твоего золота!",
+    "st1": "+125% Голды",
     "st2": "Чем богаче ты — тем больнее бьёшь!",
     "shape": "sun",
     "c1": [
@@ -6580,15 +6552,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 120,
-      "goldPerSec": 130,
-      "goldToDmgPct": 8
+      "goldBonusPct": 125,
+      "goldPerSec": 35,
+      "goldToDmgPct": 6
     },
     "skill": {
       "type": "meteor",
       "cd": 4.5,
       "count": 2,
-      "power": 3068,
+      "power": 2350,
       "label": "Золотой метеор"
     }
   },
@@ -6600,7 +6572,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Молот Казначея",
-    "st1": "+190% Голды • Золотые метеоры",
+    "st1": "+185% Голды",
     "st2": "КД 4с: кидает слитки по врагам!",
     "shape": "sun",
     "c1": [
@@ -6620,15 +6592,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 190,
-      "goldPerSec": 260,
-      "goldToDmgPct": 16
+      "goldBonusPct": 185,
+      "goldPerSec": 72,
+      "goldToDmgPct": 12
     },
     "skill": {
       "type": "meteor",
       "cd": 3.8,
       "count": 3,
-      "power": 6630,
+      "power": 5000,
       "label": "Золотой метеор"
     }
   },
@@ -6640,7 +6612,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Трон Золотого Императора",
-    "st1": "+300% Голды • Голд = Урон Альтухи!",
+    "st1": "+280% Голды",
     "st2": "Миллиардерша ваншотает боссов!",
     "shape": "sun",
     "c1": [
@@ -6658,15 +6630,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 300,
-      "goldPerSec": 550,
-      "goldToDmgPct": 30
+      "goldBonusPct": 280,
+      "goldPerSec": 150,
+      "goldToDmgPct": 24
     },
     "skill": {
       "type": "meteor",
       "cd": 3.0,
       "count": 5,
-      "power": 14560,
+      "power": 10750,
       "label": "Золотой метеор"
     }
   },
@@ -6678,7 +6650,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Секира Жатвы",
-    "st1": "+145% Голды • БФ Сплэш +280 Ур",
+    "st1": "+260 Ур • +125% Голды",
     "st2": "За мульти-килл х3 монеток!",
     "shape": "axe",
     "c1": [
@@ -6698,15 +6670,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 145,
-      "goldPerSec": 130,
-      "physDmg": 280,
+      "goldBonusPct": 125,
+      "goldPerSec": 35,
+      "physDmg": 260,
       "cleavePct": 70
     },
     "skill": {
       "type": "goldSlash",
       "cd": 3.5,
-      "power": 3304,
+      "power": 2444,
       "label": "Коса Золотой Бури"
     }
   },
@@ -6718,7 +6690,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Гнев Золотого Жнеца",
-    "st1": "+210% Голды • БФ Сплэш +600 Ур",
+    "st1": "+560 Ур • +185% Голды",
     "st2": "Рубит пол-экрана одним махом!",
     "shape": "axe",
     "c1": [
@@ -6738,15 +6710,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 210,
-      "goldPerSec": 260,
-      "physDmg": 600,
+      "goldBonusPct": 185,
+      "goldPerSec": 72,
+      "physDmg": 560,
       "cleavePct": 85
     },
     "skill": {
       "type": "goldSlash",
       "cd": 2.9,
-      "power": 7140,
+      "power": 5200,
       "label": "Коса Золотой Бури"
     }
   },
@@ -6758,7 +6730,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Коса Золотой Бури",
-    "st1": "+340% Голды • Сплэш 100% + Вихрь!",
+    "st1": "+1180 Ур • +280% Голды",
     "st2": "Превращает целые орды в монеты!",
     "shape": "axe",
     "c1": [
@@ -6776,15 +6748,15 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 340,
-      "goldPerSec": 550,
-      "physDmg": 1250,
+      "goldBonusPct": 280,
+      "goldPerSec": 150,
+      "physDmg": 1180,
       "cleavePct": 100
     },
     "skill": {
       "type": "goldSlash",
       "cd": 2.3,
-      "power": 15680,
+      "power": 11180,
       "label": "Коса Золотой Бури"
     }
   },
@@ -6796,7 +6768,7 @@ export const ITEMS_LIST = [
     "tier": 7,
     "tierLabel": "Т7",
     "name": "Крюк Охотника",
-    "st1": "+135% Голды • Стягивает мобов!",
+    "st1": "+125% Голды",
     "st2": "КД 5с: стяжка пачки под удар!",
     "shape": "axe",
     "c1": [
@@ -6816,14 +6788,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 135,
-      "goldPerSec": 130
+      "goldBonusPct": 125,
+      "goldPerSec": 35
     },
     "skill": {
       "type": "greedVortex",
       "cd": 5.2,
       "dur": 1.7,
-      "power": 2832,
+      "power": 2068,
       "label": "Воронка Алчности"
     }
   },
@@ -6835,7 +6807,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Якорь Сокровищ",
-    "st1": "+205% Голды • Стяжка + Сундук",
+    "st1": "+185% Голды",
     "st2": "Каждые 15 мобов падает сундук!",
     "shape": "axe",
     "c1": [
@@ -6855,14 +6827,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": false,
     "stats": {
-      "goldBonusPct": 205,
-      "goldPerSec": 260
+      "goldBonusPct": 185,
+      "goldPerSec": 72
     },
     "skill": {
       "type": "greedVortex",
       "cd": 4.5,
       "dur": 1.7,
-      "power": 6120,
+      "power": 4400,
       "label": "Воронка Алчности"
     }
   },
@@ -6874,7 +6846,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Воронка Алчности",
-    "st1": "+330% Голды • Чёрная дыра фармилы!",
+    "st1": "+280% Голды",
     "st2": "КД 5с: стягивает всех и перемалывает!",
     "shape": "axe",
     "c1": [
@@ -6892,14 +6864,14 @@ export const ITEMS_LIST = [
     "isFork": false,
     "isGod": true,
     "stats": {
-      "goldBonusPct": 330,
-      "goldPerSec": 550
+      "goldBonusPct": 280,
+      "goldPerSec": 150
     },
     "skill": {
       "type": "greedVortex",
       "cd": 3.8,
       "dur": 1.7,
-      "power": 13440,
+      "power": 9460,
       "label": "Воронка Алчности"
     }
   }
@@ -6910,35 +6882,39 @@ export const ITEMS_BY_ID = Object.fromEntries(ITEMS_LIST.map((it) => [it.id, it]
 export const REWARDED_RUNES = [
   {
     id: 'damage',
-    name: 'Руна Двойного Урона',
+    name: 'Руна Урона ×2',
+    shortLabel: '×2 Урон',
     emoji: '⚔️',
     color: '#f87171',
     waves: 2,
-    desc: '×2 ко всему физическому, магическому и крит урону Альтухи на 2 волны!',
+    desc: '×2 ко всему урону Альтухи на 2 волны!',
   },
   {
     id: 'hp',
-    name: 'Руна Титана (ХП + Щит)',
+    name: 'Руна ХП и Щита',
+    shortLabel: '+50% ХП',
     emoji: '🛡️',
     color: '#fb923c',
     waves: 2,
-    desc: '+65% к Макс. ХП, +25 Брони и мощный реген на 2 волны!',
+    desc: '+50% к Макс. ХП и +12 Брони на 2 волны!',
   },
   {
     id: 'arcane',
-    name: 'Руна Арканы (КД Скиллов)',
+    name: 'Руна Магии и КД',
+    shortLabel: '-35% КД',
     emoji: '🔮',
     color: '#a78bfa',
     waves: 2,
-    desc: 'Все авто-скиллы в 6 слотах перезаряжаются на 40% быстрее + урон скиллов ×1.5 на 2 волны!',
+    desc: 'Ускоряет КД всех авто-скиллов на 35% + маг. урон ×1.5 на 2 волны!',
   },
   {
     id: 'gold',
-    name: 'Руна Алхимика (×2 Голда)',
+    name: 'Руна Золота ×2',
+    shortLabel: '×2 Голд',
     emoji: '💰',
     color: '#facc15',
     waves: 2,
-    desc: '×2 ЗОЛОТА со всех мобов, боссов, Мидаса и награды волны на 2 волны!',
+    desc: '×2 ЗОЛОТА со всех мобов, Мидаса и волны на 2 волны!',
   },
 ];
 
@@ -6949,23 +6925,24 @@ export function getStarMultiplier(star = 0) {
 export function getItemSellValue(instance) {
   if (!instance) return 0;
   const item = ITEMS_BY_ID[instance.itemId];
-  if (!item) return 3;
+  if (!item) return 4;
   const b = BRANCHES[item.branch] || BRANCHES[0];
-  const base = b.starterCost * Math.pow(1.9, item.tier - 1) * Math.pow(1.85, instance.star || 0);
-  return Math.max(2, Math.round(base * 0.6));
+  const base = b.starterCost * Math.pow(1.95, item.tier - 1) * Math.pow(1.85, instance.star || 0);
+  return Math.max(5, Math.round(base * 0.55));
 }
 
 export function computeHeroStats(equippedSlots, activeRunes = {}) {
+  // Crisp, dangerous base stats — standing AFK gets punished fast!
   const totals = {
-    maxHp: 220,
-    hpRegen: 2,
+    maxHp: 90,
+    hpRegen: 0,
     hpRegenPct: 0,
-    armor: 2,
+    armor: 0,
     flatBlock: 0,
     dmgReductionPct: 0,
     thornsPct: 0,
-    physDmg: 14,
-    magDmg: 8,
+    physDmg: 12,
+    magDmg: 7,
     atkSpeedPct: 0,
     moveSpeedPct: 0,
     critChance: 5,
@@ -7021,29 +6998,28 @@ export function computeHeroStats(equippedSlots, activeRunes = {}) {
     totals.magDmg *= 1.6;
   }
   if ((activeRunes.hp || 0) > 0) {
-    totals.maxHp = Math.round(totals.maxHp * 1.65);
-    totals.armor += 25;
-    totals.hpRegen += Math.round(totals.maxHp * 0.025);
+    totals.maxHp = Math.round(totals.maxHp * 1.5);
+    totals.armor += 12;
+    totals.hpRegen += Math.max(2, Math.round(totals.maxHp * 0.015));
   }
   if ((activeRunes.arcane || 0) > 0) {
     totals.magDmg = Math.round(totals.magDmg * 1.5);
     totals.cdrPct += 35;
   }
   if ((activeRunes.gold || 0) > 0) {
-    totals.goldBonusPct = (totals.goldBonusPct + 100) * 1.5;
+    totals.goldBonusPct = totals.goldBonusPct * 2 + 100;
     totals.goldPerSec *= 2;
   }
 
-  // Clamp caps for fair, smooth gameplay
-  totals.cdrPct = Math.min(72, Math.round(totals.cdrPct));
-  totals.evasionPct = Math.min(68, Math.round(totals.evasionPct));
+  totals.cdrPct = Math.min(70, Math.round(totals.cdrPct));
+  totals.evasionPct = Math.min(58, Math.round(totals.evasionPct));
   totals.critChance = Math.min(85, Math.round(totals.critChance));
-  totals.dmgReductionPct = Math.min(65, Math.round(totals.dmgReductionPct));
-  totals.moveSpeedPct = Math.min(115, Math.round(totals.moveSpeedPct));
+  totals.dmgReductionPct = Math.min(55, Math.round(totals.dmgReductionPct));
+  totals.moveSpeedPct = Math.min(110, Math.round(totals.moveSpeedPct));
   totals.maxHp = Math.round(totals.maxHp);
   totals.physDmg = Math.round(totals.physDmg + (totals.maxHp * totals.hpToDmgPct) / 100);
   totals.magDmg = Math.round(totals.magDmg);
-  totals.hpRegen = Math.round(totals.hpRegen);
+  totals.hpRegen = Math.round(totals.hpRegen * 10) / 10;
 
   return totals;
 }
