@@ -2496,7 +2496,273 @@ button:disabled {
   color: #67e8f9;
 }
 
+/* v4 Top Altushka Characteristics Dashboard & Bestiary Folder ("📂 Крипы и Боссы") */
+.hero-stats-top-panel {
+  background: linear-gradient(135deg, rgba(24, 19, 48, 0.94), rgba(16, 13, 34, 0.95));
+  border: 1.5px solid rgba(168, 85, 247, 0.48);
+  border-radius: 16px;
+  padding: 10px 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hst-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hst-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fde047;
+  letter-spacing: 0.3px;
+}
+
+.hst-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.hst-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.hst-card {
+  background: rgba(11, 9, 24, 0.85);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  border-radius: 11px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hst-card.gold-stat {
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.hst-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.hst-val {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.hst-card.gold-stat .hst-val {
+  color: #fde047;
+}
+
+.hst-desc {
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.25;
+}
+
+.forge-live-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 14px;
+  background: rgba(22, 18, 44, 0.92);
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.forge-live-stats-bar strong {
+  color: #fde047;
+}
+
+.fls-badge {
+  font-weight: 900;
+  color: #f472b6;
+}
+
+/* Bestiary Folder ("📂 Крипы и Боссы") */
+.bestiary-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bestiary-panel {
+  flex: 1;
+  gap: 12px;
+}
+
+.bestiary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bestiary-subtabs {
+  display: flex;
+  gap: 8px;
+}
+
+.bsub-btn {
+  background: #181332;
+  border: 1.5px solid #3c3470;
+  color: #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+.bsub-btn.active {
+  background: linear-gradient(90deg, #6d28d9, #db2777);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
+.boss-revive-rule-note {
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  color: #fef08a;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 9px 12px;
+  border-radius: 11px;
+}
+
+.bestiary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.bestiary-card {
+  background: #14102a;
+  border: 1.5px solid #3c3470;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bestiary-card.boss-card {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: radial-gradient(circle at top left, rgba(48, 30, 24, 0.65), #14102a 75%);
+}
+
+.bestiary-card.upcoming {
+  opacity: 0.86;
+}
+
+.bc-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.bestiary-svg-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.bc-head-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.bc-wave-tag {
+  background: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.bc-wave-tag.boss {
+  background: #fde047;
+  color: #110c22;
+}
+
+.bc-role-tag {
+  border: 1px solid currentColor;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 6px;
+}
+
+.bc-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bc-stats-line {
+  font-size: 11px;
+  color: #67e8f9;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.bc-reward-line {
+  font-size: 11.5px;
+  color: #fde047;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.bc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bc-block {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  background: rgba(9, 7, 20, 0.65);
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+
+.bc-block.tip {
+  color: #bae6fd;
+  border-left: 3px solid #38bdf8;
+}
+
 /* Mobile & Portrait Responsiveness for Yandex Games */
+@media (max-width: 1020px) {
+  .hst-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 880px) {
   .shop-topbar {
     padding-right: 0;
@@ -2504,8 +2770,12 @@ button:disabled {
   }
   .launch-and-runes-bar,
   .shop-columns,
-  .upgrades-tab-grid {
+  .upgrades-tab-grid,
+  .bestiary-grid {
     grid-template-columns: 1fr;
+  }
+  .hst-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .main-equip-cards-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2525,6 +2795,9 @@ button:disabled {
 @media (max-width: 480px) {
   .main-equip-cards-grid {
     grid-template-columns: 1fr;
+  }
+  .hst-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .equip-grid,
   .bag-grid {

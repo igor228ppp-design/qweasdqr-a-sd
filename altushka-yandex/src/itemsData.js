@@ -6944,17 +6944,17 @@ export function getItemSellValue(instance) {
 }
 
 export function computeHeroStats(equippedSlots, activeRunes = {}) {
-  // Crisp, dangerous base stats — standing AFK gets punished fast!
+  // Balanced starter stats — Wave 1 is fair, standing AFK still gets punished!
   const totals = {
-    maxHp: 90,
-    hpRegen: 0,
+    maxHp: 112,
+    hpRegen: 0.8,
     hpRegenPct: 0,
     armor: 0,
     flatBlock: 0,
     dmgReductionPct: 0,
     thornsPct: 0,
-    physDmg: 12,
-    magDmg: 7,
+    physDmg: 14,
+    magDmg: 8,
     atkSpeedPct: 0,
     moveSpeedPct: 0,
     critChance: 5,

@@ -919,7 +919,8 @@ export default function App() {
           <div className="summary-modal comeback">
             <div className="summary-head retry">⚡ АЛЬТУХА УПАЛА В БОЮ!</div>
             <p className="summary-tip">
-              Хочешь мгновенно встать прямо посреди арены со <strong>100% ХП, щитом и 3.5 сек Золотого Бессмертия БКБ</strong>, оглушив всех врагов вокруг?
+              Мгновенно встать посреди боя со <strong>100% ХП, щитом и 3.5 сек Золотого Бессмертия БКБ</strong>!
+              Взрыв уничтожит обычных крипов <strong>только в ближнем круге</strong> вокруг Альтухи (боссов оттолкнёт и оглушит без урона).
             </p>
             <div className="comeback-actions">
               <button

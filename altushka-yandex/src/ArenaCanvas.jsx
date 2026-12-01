@@ -73,12 +73,14 @@ export default function ArenaCanvas({
       st.hero.bkbTimer = 3.5;
       st.shake = 14;
       SFX.bkb();
-      // Knockback & heavy blast around Altushka
+      // Tight protective blast ONLY in close radius (145px) — NEVER whole map & NEVER damages/one-shots Bosses!
+      const REVIVE_KILL_RADIUS = 145;
+      const BOSS_PUSH_RADIUS = 180;
       st.rings.push({
         x: st.hero.x,
         y: st.hero.y,
-        r: 16,
-        maxR: 260,
+        r: 18,
+        maxR: REVIVE_KILL_RADIUS,
         color: '#fde047',
         alpha: 1,
         lw: 7,
@@ -86,7 +88,7 @@ export default function ArenaCanvas({
       st.texts.push({
         x: st.hero.x,
         y: st.hero.y - 42,
-        txt: 'КАМБЭК АЛЬТУХИ! БЕССМЕРТИЕ 3.5С!',
+        txt: 'КАМБЭК АЛЬТУХИ! ЩИТ 3.5С!',
         color: '#fde047',
         life: 1.5,
         big: true,
@@ -95,13 +97,23 @@ export default function ArenaCanvas({
         const dx = e.x - st.hero.x;
         const dy = e.y - st.hero.y;
         const dist = Math.hypot(dx, dy) || 1;
-        if (dist < 280) {
-          e.hp -= st.stats.maxHp * 0.8 + st.stats.physDmg * 4;
-          e.stunTimer = Math.max(e.stunTimer, 1.8);
-          if (!e.isBoss) {
-            e.x += (dx / dist) * 110;
-            e.y += (dy / dist) * 110;
+        if (e.isBoss) {
+          // Bosses NEVER take lethal/heavy damage from revive — only brief stun + slight knockback!
+          if (dist < BOSS_PUSH_RADIUS) {
+            e.stunTimer = Math.max(e.stunTimer, 1.2);
+            e.x = Math.max(e.r, Math.min(st.worldW - e.r, e.x + (dx / dist) * 85));
+            e.y = Math.max(e.r, Math.min(st.worldH - e.r, e.y + (dy / dist) * 85));
+            st.texts.push({
+              x: e.x,
+              y: e.y - e.r - 12,
+              txt: 'ОТТОЛКНУТ ЩИТОМ!',
+              color: '#fde047',
+              life: 1.1,
+            });
           }
+        } else if (dist <= REVIVE_KILL_RADIUS + e.r) {
+          // Only regular creeps inside the 145px ring are slain!
+          e.hp = 0;
         }
       }
     }
@@ -117,7 +129,13 @@ export default function ArenaCanvas({
     stats.physDmg += bonusGoldDmg;
 
     const bossInfo = getBossInfo(wave);
-    const waveDuration = bossInfo ? 75 : Math.min(66, 58 + Math.floor(wave * 0.35));
+    const waveDuration = bossInfo
+      ? 75
+      : wave === 1
+      ? 48
+      : wave === 2
+      ? 54
+      : Math.min(66, 58 + Math.floor(wave * 0.35));
 
     // Arena world dimensions
     const WORLD_W = 1040;
@@ -510,7 +528,7 @@ export default function ArenaCanvas({
           h.hp = Math.round(st.stats.maxHp * (st.stats.rebirthTier >= 8 ? 1.0 : 0.55));
           h.invulnTimer = 1.6;
           SFX.bkb();
-          st.rings.push({ x: h.x, y: h.y, r: 15, maxR: 230, color: '#fb923c', alpha: 1, lw: 7 });
+          st.rings.push({ x: h.x, y: h.y, r: 15, maxR: 155, color: '#fb923c', alpha: 1, lw: 7 });
           st.texts.push({
             x: h.x,
             y: h.y - 40,
@@ -520,9 +538,15 @@ export default function ArenaCanvas({
             big: true,
           });
           for (const e of st.enemies) {
-            if (Math.hypot(e.x - h.x, e.y - h.y) < 230) {
-              e.stunTimer = Math.max(e.stunTimer, 1.8);
-              dealDamageToEnemy(e, st.stats.magDmg * 4 + 180, true, false);
+            if (Math.hypot(e.x - h.x, e.y - h.y) <= 155 + e.r) {
+              e.stunTimer = Math.max(e.stunTimer, 1.5);
+              if (e.isBoss) {
+                // Never one-shot or nuke a Boss on Phoenix Rebirth!
+                const capped = Math.min(Math.round(e.maxHp * 0.05), Math.round(st.stats.magDmg * 1.4 + 40));
+                if (e.hp > capped + 1) dealDamageToEnemy(e, capped, true, false);
+              } else {
+                dealDamageToEnemy(e, st.stats.magDmg * 3 + 130, true, false);
+              }
             }
           }
           return;
@@ -911,20 +935,36 @@ export default function ArenaCanvas({
         y = Math.random() * WORLD_H;
       }
 
-      const hpScale = Math.pow(1.27, wave - 1);
-      const dmgScale = Math.pow(1.22, wave - 1);
+      const earlyGentle = wave === 1 ? 0.76 : wave === 2 ? 0.9 : 1.0;
+      const hpScale = Math.pow(1.27, wave - 1) * earlyGentle;
+      const dmgScale = Math.pow(1.22, wave - 1) * (wave === 1 ? 0.72 : wave === 2 ? 0.88 : 1.0);
       const roll = Math.random();
 
+      // Strict cap on simultaneous ranged shooters (archer + shaman) so arena isn't bullet-hell!
+      const activeShooters = st.enemies.filter(
+        (e) => e.hp > 0 && (e.kind === 'archer' || e.kind === 'shaman')
+      ).length;
+      const maxShooters =
+        wave <= 1 ? 0 : wave <= 3 ? 2 : wave <= 7 ? 3 : 4;
+      const canSpawnShooter = activeShooters < maxShooters;
+
       let kind = 'runner';
-      if (wave >= 3 && roll > 0.82) kind = 'charger';
-      else if (wave >= 2 && roll > 0.64) kind = 'shaman';
-      else if ((wave >= 2 || st.elapsed > 9) && roll > 0.42) kind = 'archer';
+      if (wave >= 3 && roll > 0.84) {
+        kind = 'charger';
+      } else if (wave >= 4 && canSpawnShooter && roll > 0.75) {
+        kind = 'shaman';
+      } else if (wave >= 2 && canSpawnShooter && roll > 0.61) {
+        kind = 'archer';
+      } else if (wave >= 2 && roll > 0.36) {
+        kind = 'brute';
+      }
 
       const templates = {
-        runner: { r: 14, color: '#f87171', hp: 26, speed: 118, dmg: 18, gold: 0.85 },
-        archer: { r: 15, color: '#a78bfa', hp: 22, speed: 84, dmg: 20, gold: 1.0 },
-        shaman: { r: 17, color: '#e879f9', hp: 36, speed: 76, dmg: 22, gold: 1.5 },
-        charger: { r: 21, color: '#fb923c', hp: 64, speed: 94, dmg: 30, gold: 1.8 },
+        runner: { r: 14, color: '#f87171', hp: 25, speed: 114, dmg: 17, gold: 0.9 },
+        brute: { r: 19, color: '#64748b', hp: 48, speed: 84, dmg: 23, gold: 1.35 },
+        archer: { r: 15, color: '#a78bfa', hp: 22, speed: 82, dmg: 18, gold: 1.1 },
+        shaman: { r: 17, color: '#e879f9', hp: 36, speed: 74, dmg: 21, gold: 1.55 },
+        charger: { r: 21, color: '#fb923c', hp: 64, speed: 94, dmg: 29, gold: 1.8 },
       };
       const tp = templates[kind];
       const expectedGold = tp.gold * (1 + (wave - 1) * 0.11);
@@ -1201,13 +1241,25 @@ export default function ArenaCanvas({
         }
       }
 
-      // Spawn regular mobs
+      // Spawn regular mobs (gentler count & cadence on Wave 1 so new runs don't wipe immediately!)
       st.spawnTimer -= dt;
-      const maxAlive = st.bossInfo ? 16 : Math.min(34, 12 + wave * 2);
+      const maxAlive = st.bossInfo
+        ? 14
+        : wave === 1
+        ? 8
+        : wave === 2
+        ? 12
+        : Math.min(32, 11 + wave * 2);
       if (st.spawnTimer <= 0 && st.timeLeft > 1.5 && st.enemies.length < maxAlive) {
-        const batch = st.bossInfo ? 1 : wave >= 8 ? 2 : 1;
+        const batch = st.bossInfo ? 1 : wave >= 9 ? 2 : 1;
         for (let b = 0; b < batch; b++) spawnMob();
-        st.spawnTimer = st.bossInfo ? 1.55 : Math.max(0.36, 1.15 - wave * 0.035);
+        st.spawnTimer = st.bossInfo
+          ? 1.65
+          : wave === 1
+          ? 1.65
+          : wave === 2
+          ? 1.32
+          : Math.max(0.38, 1.15 - wave * 0.033);
       }
 
       // Update enemies
@@ -1286,13 +1338,13 @@ export default function ArenaCanvas({
         // Enemy special attacks (disabled while Hexed into a Frog!)
         if (e.hexTimer <= 0) {
           e.castCd -= dt;
-          if (e.kind === 'archer' && e.castCd <= 0 && dist < 380) {
-            e.castCd = 2.4;
+          if (e.kind === 'archer' && e.castCd <= 0 && dist < 370) {
+            e.castCd = 2.85;
             st.enemyBullets.push({
               x: e.x,
               y: e.y,
-              vx: (dx / dist) * 255,
-              vy: (dy / dist) * 255,
+              vx: (dx / dist) * 245,
+              vy: (dy / dist) * 245,
               dmg: e.dmg,
               isControl: false,
               color: '#f87171',
@@ -1300,9 +1352,9 @@ export default function ArenaCanvas({
               owner: e,
               life: 2.2,
             });
-          } else if (e.kind === 'shaman' && e.castCd <= 0 && dist < 420) {
+          } else if (e.kind === 'shaman' && e.castCd <= 0 && dist < 410) {
             // Swamp Shaman fires a purple HEX/CONTROL bolt -> Linken Sphere & Golden BKB counter it!
-            e.castCd = 3.6;
+            e.castCd = 3.9;
             st.enemyBullets.push({
               x: e.x,
               y: e.y,
@@ -1764,6 +1816,12 @@ export default function ArenaCanvas({
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.arc(0, 0, e.r + 4, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (e.kind === 'brute') {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, e.r - 3, 0, Math.PI * 2);
             ctx.stroke();
           }
 

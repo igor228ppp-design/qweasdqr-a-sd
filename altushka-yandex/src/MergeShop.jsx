@@ -10,6 +10,7 @@ import {
 import { getItemIconUrl } from './iconGenerator';
 import { isBossWave, getBossInfo } from './ArenaCanvas';
 import ItemInfoModal from './ItemInfoModal';
+import BestiaryPanel from './BestiaryPanel';
 import { SFX } from './soundEngine';
 
 export const FORGE_UPGRADE_COSTS = [0, 160, 420, 980, 2200, 4800];
@@ -161,8 +162,20 @@ export default function MergeShop({
   );
   const nextLockedBranch = orderedBranches.find((b) => !unlockedBranches.includes(b.index));
   const upcomingBoss = isBossWave(wave) ? getBossInfo(wave) : null;
-  const waveSec = upcomingBoss ? 75 : Math.min(66, 58 + Math.floor(wave * 0.35));
+  const waveSec = upcomingBoss
+    ? 75
+    : wave === 1
+    ? 48
+    : wave === 2
+    ? 54
+    : Math.min(66, 58 + Math.floor(wave * 0.35));
   const unlockWaveBySlot = [1, 1, 3, 6, 10, 15];
+
+  // Clear derived combat metrics so Altushka's stats are 100% transparent!
+  const totalRegen = Math.round((heroStats.hpRegen + (heroStats.maxHp * heroStats.hpRegenPct) / 100) * 10) / 10;
+  const handShotDmg = Math.round(heroStats.physDmg + heroStats.magDmg * 0.55);
+  const shotsPerSec = Math.round(1.45 * (1 + heroStats.atkSpeedPct / 100) * 100) / 100;
+  const armorMitPct = Math.round((1 - 100 / (100 + Math.max(0, heroStats.armor) * 4.2)) * 100);
 
   const renderMergeGridSlot = (area, idx, inst, locked = false, unlockHint = '') => {
     const isSel = selectedLoc && selectedLoc.area === area && selectedLoc.index === idx;
@@ -297,6 +310,17 @@ export default function MergeShop({
               <span className="tab-merge-count">{mergeAnalysis.readyPairs.length}</span>
             )}
           </button>
+
+          <button
+            type="button"
+            className={`main-tab-btn ${activeTab === 'bestiary' ? 'active' : ''}`}
+            onClick={() => {
+              SFX.click();
+              setActiveTab('bestiary');
+            }}
+          >
+            📂 Крипы и Боссы
+          </button>
         </div>
       </div>
 
@@ -344,7 +368,70 @@ export default function MergeShop({
             </div>
           </div>
 
-          {/* 2. CURRENT EQUIPPED INVENTORY OF ALTUSHKA (WITH ⓘ INFO BUTTONS!) */}
+          {/* 2. CLEAR ALTUSHKA CHARACTERISTICS RIGHT UP TOP SO YOU IMMEDIATELY UNDERSTAND HER POWER! */}
+          <div className="hero-stats-top-panel">
+            <div className="hst-title-row">
+              <span className="hst-title">📊 ХАРАКТЕРИСТИКИ АЛЬТУХИ СЕЙЧАС</span>
+              <span className="hst-sub">Пересчитываются сразу от надетых слотов и активных рун</span>
+            </div>
+            <div className="hst-cards-grid">
+              <div className="hst-card">
+                <span className="hst-lbl">❤️ Здоровье и Реген</span>
+                <strong className="hst-val">{heroStats.maxHp} ХП</strong>
+                <small className="hst-desc">
+                  Реген: +{totalRegen} ХП/сек
+                  {heroStats.lifestealPct > 0 ? ` • Вампир: ${Math.round(heroStats.lifestealPct)}%` : ''}
+                </small>
+              </div>
+
+              <div className="hst-card">
+                <span className="hst-lbl">🗡️ Тычка с руки</span>
+                <strong className="hst-val">{handShotDmg} урона</strong>
+                <small className="hst-desc">
+                  Физ: {heroStats.physDmg} • Крит: {heroStats.critChance}% (×{heroStats.critMult.toFixed(2)})
+                </small>
+              </div>
+
+              <div className="hst-card">
+                <span className="hst-lbl">🔮 Магия и КД скиллов</span>
+                <strong className="hst-val">
+                  {heroStats.magDmg} Маг • -{heroStats.cdrPct}% КД
+                </strong>
+                <small className="hst-desc">Усиливает авто-скиллы всех слотов и режет перезарядку</small>
+              </div>
+
+              <div className="hst-card">
+                <span className="hst-lbl">🛡️ Броня и Уворот</span>
+                <strong className="hst-val">
+                  {heroStats.armor} Брони (-{armorMitPct}% физ)
+                </strong>
+                <small className="hst-desc">
+                  Уворот: {heroStats.evasionPct}%
+                  {heroStats.flatBlock > 0 ? ` • Блок: -${Math.round(heroStats.flatBlock)} ур.` : ''}
+                </small>
+              </div>
+
+              <div className="hst-card">
+                <span className="hst-lbl">⚡ Скорость боя и бега</span>
+                <strong className="hst-val">
+                  {shotsPerSec} выстр/с • +{heroStats.moveSpeedPct}% бег
+                </strong>
+                <small className="hst-desc">Атака: +{Math.round(heroStats.atkSpeedPct)}% к базовой частоте</small>
+              </div>
+
+              <div className="hst-card gold-stat">
+                <span className="hst-lbl">🪙 Доход золота</span>
+                <strong className="hst-val">+{Math.round(heroStats.goldBonusPct)}% с мобов</strong>
+                <small className="hst-desc">
+                  {heroStats.goldPerSec > 0
+                    ? `Пассивно капает: +${Math.round(heroStats.goldPerSec * 10) / 10} 🪙/сек`
+                    : 'Качается веткой «🪙 Медная Монетка» (с 3-й волны)'}
+                </small>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. CURRENT EQUIPPED INVENTORY OF ALTUSHKA (WITH ⓘ INFO BUTTONS!) */}
           <div className="shop-panel main-equip-showcase">
             <div className="panel-head-row">
               <div>
@@ -446,18 +533,6 @@ export default function MergeShop({
                 );
               })}
             </div>
-
-            {/* Clean Hero Summary Strip */}
-            <div className="hero-stats-strip">
-              <span>❤️ ХП: {heroStats.maxHp}</span>
-              <span>⚔️ Урон: {heroStats.physDmg}</span>
-              <span>🔮 Маг: {heroStats.magDmg}</span>
-              <span>🛡️ Броня: {heroStats.armor}</span>
-              <span>⚡ Атака: +{heroStats.atkSpeedPct}%</span>
-              <span>👟 Бег: +{heroStats.moveSpeedPct}%</span>
-              <span>⏱️ КД скиллов: -{heroStats.cdrPct}%</span>
-              <span>💰 Бонус золота: +{Math.round(heroStats.goldBonusPct)}%</span>
-            </div>
           </div>
         </div>
       )}
@@ -467,6 +542,16 @@ export default function MergeShop({
       {/* ========================================================================= */}
       {activeTab === 'forge' && (
         <div className="forge-tab-scroll">
+          {/* Live Top Hero Stats Bar inside Forge/Shop so player sees every upgrade immediately! */}
+          <div className="forge-live-stats-bar">
+            <span className="fls-badge">📊 Альтуха:</span>
+            <span>❤️ <strong>{heroStats.maxHp} ХП</strong> (+{totalRegen}/с)</span>
+            <span>🗡️ Тычка: <strong>{handShotDmg}</strong> (физ {heroStats.physDmg})</span>
+            <span>🔮 Маг: <strong>{heroStats.magDmg}</strong> (КД -{heroStats.cdrPct}%)</span>
+            <span>🛡️ Броня: <strong>{heroStats.armor}</strong> (-{armorMitPct}%)</span>
+            <span>⚡ Скорость: <strong>{shotsPerSec}/с</strong> • Бег <strong>+{heroStats.moveSpeedPct}%</strong></span>
+            <span>🪙 Золото: <strong>+{Math.round(heroStats.goldBonusPct)}%</strong></span>
+          </div>
           {/* 1. SUPER VISIBLE READY-TO-MERGE STRIP SO YOU NEVER GET CONFUSED! */}
           {mergeAnalysis.readyPairs.length > 0 && (
             <div className="ready-merges-banner">
@@ -772,6 +857,11 @@ export default function MergeShop({
           </div>
         </div>
       )}
+
+      {/* ========================================================================= */}
+      {/* ВКЛАДКА 3: 📂 ПАПКА КРИПОВ И БОССОВ (БЕСТИАРИЙ)                           */}
+      {/* ========================================================================= */}
+      {activeTab === 'bestiary' && <BestiaryPanel currentWave={wave} />}
 
       {/* Detailed ⓘ Item Info Popup */}
       {inspectedItem && (
