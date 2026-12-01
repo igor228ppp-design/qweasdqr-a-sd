@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Star,
   Check,
@@ -20,6 +20,8 @@ import {
   UI_THEMES,
 } from '../data/shopItems';
 import ShadowFiend3DStage from './ShadowFiend3DStage';
+import { getIconUrl } from '../utils/iconUrl';
+import { isGloballyAudioSuspended, subscribeAudioSuspension } from '../utils/sound';
 
 export default function ShadowFiendShop({
   points,
@@ -39,6 +41,7 @@ export default function ShadowFiendShop({
   onApplyTheme,
   onPreviewTheme,
   sfSounds = {},
+  soundEnabled = true,
 }) {
   const [shopTab, setShopTab] = useState('clothes'); // 'clothes' | 'themes'
   const [selectedSlotFilter, setSelectedSlotFilter] = useState('all');
@@ -56,14 +59,21 @@ export default function ShadowFiendShop({
   const isAltUnlocked = unlockedCharacters.includes('altushka');
   const altCharMeta = CHARACTERS.find((c) => c.id === 'altushka');
 
+  useEffect(() => {
+    return subscribeAudioSuspension((muted) => {
+      if (muted && sfxRef.current) {
+        sfxRef.current.pause();
+      }
+    });
+  }, []);
+
   const playAbilitySfx = (url) => {
-    if (!url) return;
+    if (!url || !soundEnabled || isGloballyAudioSuspended()) return;
     try {
       if (sfxRef.current) sfxRef.current.pause();
       const audio = new window.Audio();
-      audio.referrerPolicy = 'no-referrer';
-      audio.volume = 0.8;
-      audio.src = url;
+      audio.volume = 0.82;
+      audio.src = getIconUrl(url);
       sfxRef.current = audio;
       audio.play().catch(() => {});
     } catch {

@@ -873,6 +873,7 @@ export default function App() {
             onApplyTheme={handleApplyTheme}
             onPreviewTheme={handlePreviewTheme}
             sfSounds={sfSounds}
+            soundEnabled={soundEnabled}
           />
         ) : (
           <>
@@ -1070,7 +1071,7 @@ export default function App() {
                 {showAudioPlayer && (
                   <SkillAudioPlayer
                     ability={target}
-                    soundEnabled={soundOn}
+                    soundEnabled={soundEnabled}
                     isPrimaryMode={mode === 'sound'}
                     isAnswered={isAnswered}
                     onPlayingChange={setIsPlayingSkillAudio}
