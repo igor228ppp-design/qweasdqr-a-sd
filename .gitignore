@@ -3,3 +3,7 @@ __pycache__/
 tools/fig/
 tools/pages.json
 tools/fonts/lib.tar.gz
+node_modules/
+dist/
+.vite/
+

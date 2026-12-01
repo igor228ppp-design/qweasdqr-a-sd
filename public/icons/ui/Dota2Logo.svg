@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="55%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,4 57,16 51,49 32,60 13,49 7,16" fill="url(#bg)" stroke="#FDE047" stroke-width="2.5"/>
+  <polygon points="32,13 45,27 32,50 19,27" fill="url(#gem)"/>
+  <circle cx="32" cy="28" r="5" fill="#7C2D12"/>
+</svg>
