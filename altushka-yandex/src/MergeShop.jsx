@@ -283,10 +283,9 @@ export default function MergeShop({
       <div className="shop-topbar">
         <div className="shop-status-group">
           <div className="shop-wave-pill">
-            <span className="wave-num">ВОЛНА {wave}</span>
-            <span className="wave-sub">⏱ {waveSec}с</span>
-            <span className="autosave-pill">💾 Прогресс сохранён</span>
-            {upcomingBoss && <span className="boss-alert-chip">👹 БОСС: {upcomingBoss.name}</span>}
+            <span className="wave-num">РАУНД {wave}</span>
+            <span className="wave-sub">{waveSec}с</span>
+            {upcomingBoss && <span className="boss-alert-chip">БОСС: {upcomingBoss.name}</span>}
           </div>
           <div className="gold-pill">🪙 {gold}</div>
           <button
@@ -294,11 +293,11 @@ export default function MergeShop({
             disabled={shopAdGoldClaimed}
             onClick={onWatchShopGoldAd}
             className={`btn-top-ad-gold ${shopAdGoldClaimed ? 'claimed' : ''}`}
-            title="Посмотреть короткий ролик и сразу получить мешок монет!"
+            title="Посмотреть ролик и получить мешок монет"
           >
             {shopAdGoldClaimed
-              ? '✓ Бонус монет взят'
-              : `🎬 +${24 + wave * 10}🪙 за рекламу`}
+              ? '✓ Сундук открыт'
+              : `▶ +${24 + wave * 10} 🪙`}
           </button>
         </div>
 
@@ -311,7 +310,7 @@ export default function MergeShop({
               setActiveTab('main');
             }}
           >
-            ⚔️ Главная (В бой)
+            ⚔ ЛАГЕРЬ
           </button>
 
           <button
@@ -322,7 +321,7 @@ export default function MergeShop({
               setActiveTab('forge');
             }}
           >
-            ⚒️ Слияние и Магазин
+            ⚒ КУЗНЯ И ЛАВКА
             {mergeAnalysis.readyPairs.length > 0 && (
               <span className="tab-merge-count">{mergeAnalysis.readyPairs.length}</span>
             )}
@@ -336,7 +335,7 @@ export default function MergeShop({
               setActiveTab('bestiary');
             }}
           >
-            📂 Крипы и Боссы
+            ☠ БЕСТИАРИЙ
           </button>
         </div>
       </div>
@@ -352,11 +351,11 @@ export default function MergeShop({
               <button type="button" className="btn-fight-top" onClick={onStartWave}>
                 <span className="fight-top-main">
                   {upcomingBoss
-                    ? `⚔️ В БОЙ С БОССОМ ВОЛНЫ ${wave}!`
-                    : `⚔️ В БОЙ — ВОЛНА ${wave}!`}
+                    ? `⚔ В БОЙ С БОССОМ`
+                    : `⚔ В БОЙ — РАУНД ${wave}`}
                 </span>
                 <span className="fight-top-sub">
-                  Волна {waveSec} сек • {(DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.normal).badge}
+                  {waveSec} сек • {(DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.normal).badge}
                 </span>
               </button>
 
@@ -385,7 +384,7 @@ export default function MergeShop({
             </div>
 
             <div className="top-runes-strip">
-              <div className="top-runes-label">🎬 Руны за рекламу (бафф на 2 волны):</div>
+              <div className="top-runes-label">АЛТАРЬ РУН (БАФФ НА 2 РАУНДА ЗА РОЛИК)</div>
               <div className="top-runes-row">
                 {REWARDED_RUNES.map((r) => {
                   const rem = activeRunes[r.id] || 0;
@@ -401,7 +400,7 @@ export default function MergeShop({
                       <span className="tr-emoji">{r.emoji}</span>
                       <span className="tr-txt">
                         <strong>{r.shortLabel}</strong>
-                        <small>{rem > 0 ? `Активна (${rem} в.)` : 'За рекламу 🎬'}</small>
+                        <small>{rem > 0 ? `Активна (${rem})` : '▶ Ролик'}</small>
                       </span>
                     </button>
                   );
@@ -413,59 +412,59 @@ export default function MergeShop({
           {/* 2. CLEAR ALTUSHKA CHARACTERISTICS RIGHT UP TOP SO YOU IMMEDIATELY UNDERSTAND HER POWER! */}
           <div className="hero-stats-top-panel">
             <div className="hst-title-row">
-              <span className="hst-title">📊 ХАРАКТЕРИСТИКИ АЛЬТУХИ СЕЙЧАС</span>
-              <span className="hst-sub">Пересчитываются сразу от надетых слотов и активных рун</span>
+              <span className="hst-title">СТАТЫ ГЕРОЯ</span>
+              <span className="hst-sub">АЛЬТУХА</span>
             </div>
             <div className="hst-cards-grid">
               <div className="hst-card">
-                <span className="hst-lbl">❤️ Здоровье и Реген</span>
+                <span className="hst-lbl">ЗДОРОВЬЕ</span>
                 <strong className="hst-val">{heroStats.maxHp} ХП</strong>
                 <small className="hst-desc">
-                  Реген: +{totalRegen} ХП/сек
-                  {heroStats.lifestealPct > 0 ? ` • Вампир: ${Math.round(heroStats.lifestealPct)}%` : ''}
+                  Реген +{totalRegen}/с
+                  {heroStats.lifestealPct > 0 ? ` • Вампир ${Math.round(heroStats.lifestealPct)}%` : ''}
                 </small>
               </div>
 
               <div className="hst-card">
-                <span className="hst-lbl">🗡️ Тычка с руки</span>
-                <strong className="hst-val">{handShotDmg} урона</strong>
+                <span className="hst-lbl">АТАКА</span>
+                <strong className="hst-val">{handShotDmg} УРОН</strong>
                 <small className="hst-desc">
-                  Физ: {heroStats.physDmg} • Крит: {heroStats.critChance}% (×{heroStats.critMult.toFixed(2)})
+                  Крит {heroStats.critChance}% (×{heroStats.critMult.toFixed(2)})
                 </small>
               </div>
 
               <div className="hst-card">
-                <span className="hst-lbl">🔮 Магия и КД скиллов</span>
+                <span className="hst-lbl">МАГИЯ И КД</span>
                 <strong className="hst-val">
-                  {heroStats.magDmg} Маг • -{heroStats.cdrPct}% КД
+                  {heroStats.magDmg} МАГ • -{heroStats.cdrPct}% КД
                 </strong>
-                <small className="hst-desc">Усиливает авто-скиллы всех слотов и режет перезарядку</small>
+                <small className="hst-desc">Сила и откат авто-скиллов</small>
               </div>
 
               <div className="hst-card">
-                <span className="hst-lbl">🛡️ Броня и Уворот</span>
+                <span className="hst-lbl">ЗАЩИТА</span>
                 <strong className="hst-val">
-                  {heroStats.armor} Брони (-{armorMitPct}% физ)
+                  {heroStats.armor} БР (-{armorMitPct}%)
                 </strong>
                 <small className="hst-desc">
-                  Уворот: {heroStats.evasionPct}%
-                  {heroStats.flatBlock > 0 ? ` • Блок: -${Math.round(heroStats.flatBlock)} ур.` : ''}
+                  Уворот {heroStats.evasionPct}%
+                  {heroStats.flatBlock > 0 ? ` • Блок -${Math.round(heroStats.flatBlock)}` : ''}
                 </small>
               </div>
 
               <div className="hst-card">
-                <span className="hst-lbl">⚡ Скорость боя и бега</span>
+                <span className="hst-lbl">СКОРОСТЬ</span>
                 <strong className="hst-val">
-                  {shotsPerSec} выстр/с • +{heroStats.moveSpeedPct}% бег
+                  {shotsPerSec}/с • +{heroStats.moveSpeedPct}% БЕГ
                 </strong>
-                <small className="hst-desc">Атака: +{Math.round(heroStats.atkSpeedPct)}% к базовой частоте</small>
+                <small className="hst-desc">Темп атаки +{Math.round(heroStats.atkSpeedPct)}%</small>
               </div>
 
               <div className="hst-card gold-stat">
-                <span className="hst-lbl">🪙 Золото и Магнит</span>
-                <strong className="hst-val">+{Math.round(heroStats.goldBonusPct)}% с мобов</strong>
+                <span className="hst-lbl">ДОБЫЧА</span>
+                <strong className="hst-val">+{Math.round(heroStats.goldBonusPct)}% ЗОЛОТО</strong>
                 <small className="hst-desc">
-                  🧲 Круг подбора: {95 + Math.round(heroStats.magnetBonus)} ед.
+                  Сбор {95 + Math.round(heroStats.magnetBonus)}
                   {heroStats.goldPerSec > 0
                     ? ` • +${Math.round(heroStats.goldPerSec * 10) / 10} 🪙/с`
                     : ''}
@@ -479,10 +478,7 @@ export default function MergeShop({
             <div className="panel-head-row">
               <div>
                 <div className="panel-title">
-                  🖤 ТЕКУЩИЙ БОЕВОЙ ИНВЕНТАРЬ АЛЬТУХИ ({unlockedSlots} / 6 СЛОТОВ)
-                </div>
-                <div className="panel-hint">
-                  Нажми значок <strong>ⓘ</strong> на любом предмете, чтобы посмотреть что именно он даёт!
+                  ЭКИПИРОВКА АЛЬТУХИ ({unlockedSlots}/6)
                 </div>
               </div>
               <button
@@ -493,12 +489,12 @@ export default function MergeShop({
                   setActiveTab('forge');
                 }}
               >
-                ⚒️ Открыть Магазин и Слияние{' '}
+                ⚒ КУЗНЯ И ЛАВКА{' '}
                 {mergeAnalysis.readyPairs.length > 0
-                  ? `(готово слияний: ${mergeAnalysis.readyPairs.length}!)`
+                  ? `[СЛИЯНИЙ: ${mergeAnalysis.readyPairs.length}]`
                   : bagItemCount > 0
-                  ? `(в сумке: ${bagItemCount})`
-                  : '→'}
+                  ? `[СУМКА: ${bagItemCount}]`
+                  : '▸'}
               </button>
             </div>
 
@@ -685,10 +681,7 @@ export default function MergeShop({
               <div className="panel-head-row">
                 <div>
                   <div className="panel-title">
-                    🖤 НАДЕТО НА АЛЬТУХУ ({unlockedSlots}/6) — КНОПКА ⓘ ПОКАЖЕТ ОПИСАНИЕ
-                  </div>
-                  <div className="panel-hint">
-                    Одинаковые предметы подсвечены одним цветом и плашкой «СЛИТЬ»!
+                    ЭКИПИРОВКА ({unlockedSlots}/6)
                   </div>
                 </div>
               </div>
@@ -706,13 +699,13 @@ export default function MergeShop({
               </div>
 
               <div className="bag-head-row">
-                <div className="panel-title">🎒 СУМКА ДЛЯ ПОКУПОК И СЛИЯНИЯ</div>
+                <div className="panel-title">РЮКЗАК</div>
                 <button
                   type="button"
                   className="btn-quick-merge"
                   onClick={onAutoMergeLowTiers}
                 >
-                  ⚡ Авто-мердж Т1–Т3
+                  ⚒ Слить Т1–Т3
                 </button>
               </div>
 
@@ -741,7 +734,7 @@ export default function MergeShop({
                     className="btn-info-inline"
                     onClick={(e) => openInfoPopup(e, selectedItem, selectedInst.star || 0)}
                   >
-                    ⓘ Подробнее
+                    ⓘ Инфо
                   </button>
                   <button
                     type="button"
@@ -756,7 +749,7 @@ export default function MergeShop({
                 </div>
               ) : (
                 <div className="selected-item-placeholder">
-                  💡 Выбери любой предмет, чтобы переставить его в боевой слот или продать. Нажми кружок <strong>i</strong> в углу иконки, чтобы узнать всё про предмет!
+                  Выбери ячейку для переноса или продажи • <strong>i</strong> — свойства предмета
                 </div>
               )}
             </div>
@@ -765,10 +758,7 @@ export default function MergeShop({
             <div className="shop-panel right-col">
               <div className="panel-head-row">
                 <div>
-                  <div className="panel-title">🏪 МАГАЗИН АРТЕФАКТОВ (КУЗНЯ УР. {forgeLevel})</div>
-                  <div className="panel-hint">
-                    Нажми <strong>i</strong> в углу товара, чтобы прочитать что он даёт до покупки!
-                  </div>
+                  <div className="panel-title">ЛАВКА АРТЕФАКТОВ • КУЗНЯ УР. {forgeLevel}</div>
                 </div>
                 <button
                   type="button"
@@ -778,7 +768,7 @@ export default function MergeShop({
                     onOpenAtlas();
                   }}
                 >
-                  📖 Древо 168 ({discoveredCount}/168)
+                  Древо ({discoveredCount}/168)
                 </button>
               </div>
 

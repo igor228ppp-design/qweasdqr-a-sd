@@ -8,7 +8,7 @@ export const CREEPS_BESTIARY = [
     waveFrom: 1,
     role: 'Ближний бой • Быстрый рой',
     roleColor: '#f87171',
-    color: '#f87171',
+    color: '#875260',
     ringColor: null,
     horns: false,
     shieldRim: false,
@@ -24,7 +24,7 @@ export const CREEPS_BESTIARY = [
     waveFrom: 2,
     role: 'Ближний бой • Бронированный танк',
     roleColor: '#94a3b8',
-    color: '#64748b',
+    color: '#53626e',
     ringColor: null,
     horns: false,
     shieldRim: true,
@@ -40,7 +40,7 @@ export const CREEPS_BESTIARY = [
     waveFrom: 2,
     role: 'Редкий стрелок (лимит 2–4 на экране)',
     roleColor: '#a78bfa',
-    color: '#a78bfa',
+    color: '#615882',
     ringColor: null,
     horns: false,
     shieldRim: false,
@@ -56,7 +56,7 @@ export const CREEPS_BESTIARY = [
     waveFrom: 3,
     role: 'Ближний бой • Рывок по прямой',
     roleColor: '#fb923c',
-    color: '#fb923c',
+    color: '#875c42',
     ringColor: null,
     horns: true,
     shieldRim: false,
@@ -72,7 +72,7 @@ export const CREEPS_BESTIARY = [
     waveFrom: 4,
     role: 'Редкий маг • Сфера проклятия',
     roleColor: '#e879f9',
-    color: '#e879f9',
+    color: '#6e4e78',
     ringColor: '#f0abfc',
     horns: false,
     shieldRim: false,
@@ -154,54 +154,42 @@ function MonsterPortrait({ color, horns, ringColor, shieldRim, isBoss }) {
       className="bestiary-svg-icon"
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="14" fill="#0d0a1c" />
-      <ellipse cx="32" cy="50" rx="16" ry="6" fill="rgba(0,0,0,0.5)" />
+      <rect width="64" height="64" rx="8" fill="#161412" />
+      <ellipse cx="32" cy="54" rx="14" ry="4.5" fill="rgba(0,0,0,0.52)" />
       {ringColor && (
         <circle
           cx="32"
-          cy="33"
-          r="22"
+          cy="28"
+          r="21"
           fill="none"
           stroke={ringColor}
-          strokeWidth="2.2"
+          strokeWidth="1.8"
           strokeDasharray="4 3"
+          opacity="0.55"
         />
       )}
       {horns && (
         <>
-          <polygon points="18,22 11,8 25,16" fill="#fde047" />
-          <polygon points="46,22 53,8 39,16" fill="#fde047" />
+          <polygon points="20,19 12,7 26,14" fill={isBoss ? '#eab308' : '#a8896c'} />
+          <polygon points="44,19 52,7 38,14" fill={isBoss ? '#eab308' : '#a8896c'} />
         </>
       )}
-      <circle
-        cx="32"
-        cy="33"
-        r={isBoss ? 19 : 16}
+      {/* Legless spectral ghost cloak with 3 tattered wisps at bottom */}
+      <path
+        d="M16,28 A16,16 0 0,1 48,28 Q49,40 45,48 Q38,41 33,49 Q26,41 19,48 Q15,40 16,28 Z"
         fill={color}
-        stroke={isBoss ? '#fde047' : '#110c1d'}
-        strokeWidth={isBoss ? '3.5' : '2.5'}
+        stroke={isBoss ? '#eab308' : 'rgba(226,232,240,0.28)'}
+        strokeWidth={isBoss ? '2.5' : '1.4'}
       />
       {shieldRim && (
-        <circle
-          cx="32"
-          cy="33"
-          r="12"
-          fill="none"
-          stroke="#e2e8f0"
-          strokeWidth="2.8"
-        />
+        <>
+          <rect x="12" y="25" width="5" height="10" rx="1" fill="#64748b" />
+          <rect x="47" y="25" width="5" height="10" rx="1" fill="#64748b" />
+        </>
       )}
-      <circle cx="26" cy="30" r="3" fill="#090714" />
-      <circle cx="38" cy="30" r="3" fill="#090714" />
-      {isBoss && (
-        <path
-          d="M25 39 Q32 44 39 39"
-          stroke="#090714"
-          strokeWidth="2.5"
-          fill="none"
-          strokeLinecap="round"
-        />
-      )}
+      <ellipse cx="32" cy="26" rx="9" ry="6.5" fill="rgba(8,6,14,0.75)" />
+      <circle cx="28.5" cy="26" r="2.2" fill={isBoss ? '#fde047' : '#e2e8f0'} />
+      <circle cx="35.5" cy="26" r="2.2" fill={isBoss ? '#fde047' : '#e2e8f0'} />
     </svg>
   );
 }

@@ -2953,6 +2953,488 @@ button:disabled {
   background: linear-gradient(90deg, #38bdf8, #818cf8);
 }
 
+/* ==========================================================================
+   V8 AUTHENTIC DARK-FANTASY ACTION-RPG GAME UI OVERHAUL
+   Forged Slate, Dark Iron, Aged Brass & Crimson War-Banner (No AI SaaS Look)
+   ========================================================================== */
+
+html,
+body,
+#root {
+  background: #12100e;
+  color: #ede6d8;
+}
+
+.app-root {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(180, 92, 34, 0.14) 0%, transparent 52%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 238, 205, 0.014) 0px,
+      rgba(255, 238, 205, 0.014) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #1b1714 0%, #110f0d 100%);
+}
+
+/* Corner Game Buttons (Square-Beveled Iron Keys, NOT 999px SaaS Pills) */
+.corner-pill {
+  background: linear-gradient(180deg, #2b2520, #1a1613);
+  color: #e6d7be;
+  border: 2px solid #574a3b;
+  border-bottom: 4px solid #0d0b09;
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 #000;
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 195, 0.14);
+}
+
+.corner-pill:hover {
+  border-color: #d99b38;
+  color: #fff3d6;
+  transform: none;
+}
+
+.corner-pill:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Top Bar Plaques & War Folder Tabs */
+.shop-wave-pill {
+  background: linear-gradient(180deg, #26211c, #171411);
+  border: 2px solid #57493a;
+  border-bottom: 4px solid #0b0908;
+  border-radius: 6px;
+  padding: 6px 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 185, 0.12);
+}
+
+.wave-num {
+  color: #f3c65f;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 0 #000;
+}
+
+.wave-sub {
+  color: #bfa98b;
+  font-weight: 800;
+}
+
+.boss-alert-chip {
+  background: linear-gradient(180deg, #6e1717, #450d0d);
+  border: 1.5px solid #dc2626;
+  color: #fecaca;
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 #000;
+}
+
+.gold-pill {
+  background: linear-gradient(180deg, #332613, #1e160a);
+  border: 2px solid #c9922c;
+  border-bottom: 4px solid #0e0a05;
+  border-radius: 6px;
+  color: #ffd970;
+  text-shadow: 0 2px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.22);
+}
+
+.btn-top-ad-gold {
+  background: linear-gradient(180deg, #2d4224, #1b2915);
+  border: 2px solid #65a346;
+  border-bottom: 4px solid #0d140a;
+  border-radius: 6px;
+  color: #e6f9d8;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 #000;
+  padding: 6px 12px;
+}
+
+.btn-top-ad-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-top-ad-gold:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-top-ad-gold.claimed {
+  background: #1b1815;
+  border-color: #42392f;
+  border-bottom-color: #0e0c0a;
+  color: #8c7f6f;
+}
+
+/* Main Game Navigation Tabs */
+.main-tab-btn {
+  background: linear-gradient(180deg, #26211c, #181512);
+  border: 2px solid #4a3f33;
+  border-bottom: 4px solid #0c0a08;
+  border-radius: 6px;
+  color: #c2b29b;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 #000;
+  padding: 8px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 200, 0.08);
+}
+
+.main-tab-btn:hover {
+  border-color: #8c7353;
+  color: #f5ead6;
+}
+
+.main-tab-btn.active {
+  background: linear-gradient(180deg, #543b1d, #2e2010);
+  border-color: #e0a33a;
+  border-bottom-color: #171007;
+  color: #fff3d1;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.3), 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.tab-merge-count {
+  background: #b91c1c;
+  border: 1px solid #fca5a5;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* Chiseled Slate & Iron Game Panels */
+.launch-and-runes-bar,
+.hero-stats-top-panel,
+.shop-panel,
+.bestiary-card,
+.summary-modal,
+.item-info-modal,
+.atlas-modal {
+  background: linear-gradient(180deg, #211d19 0%, #161310 100%);
+  border: 2px solid #4a3f33;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 190, 0.1),
+    inset 0 0 0 1px #0f0d0b,
+    0 5px 0 #0b0908,
+    0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.launch-and-runes-bar {
+  border-color: #6e5636;
+}
+
+/* BIG WAR-BANNER "В БОЙ" BUTTON */
+.btn-fight-top {
+  background: linear-gradient(180deg, #c22525 0%, #821616 100%);
+  border: 2px solid #f0b243;
+  border-bottom: 5px solid #3d0909;
+  border-radius: 6px;
+  color: #fff7e6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 190, 0.38),
+    0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: filter 0.1s, transform 0.08s;
+}
+
+.btn-fight-top:hover {
+  filter: brightness(1.08);
+  transform: none;
+}
+
+.btn-fight-top:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.fight-top-main {
+  color: #fff8e7;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 0 #380707;
+}
+
+.fight-top-sub {
+  color: #fde6b0;
+  font-weight: 800;
+  text-shadow: 0 1px 0 #380707;
+}
+
+/* Difficulty Selector Stones */
+.difficulty-selector-box {
+  background: #14110e;
+  border: 1.5px solid #3a3128;
+  border-radius: 5px;
+}
+
+.diff-opt-btn {
+  background: #211c18;
+  border: 1.5px solid #42382e;
+  border-bottom: 3px solid #0c0a08;
+  border-radius: 4px;
+  color: #b8a892;
+  font-weight: 900;
+}
+
+.diff-opt-btn.active {
+  background: linear-gradient(180deg, #3b2d1b, #241b10);
+  border-color: var(--diff-col, #eab308);
+  color: #fff5dc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.diff-hint-line {
+  color: #9e8e79;
+}
+
+/* Altar Runes */
+.top-runes-label {
+  color: #d4b483;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 0 #000;
+}
+
+.top-rune-chip {
+  background: linear-gradient(180deg, #241f1b, #171411);
+  border: 2px solid #4d4135;
+  border-left: 4px solid var(--rune-col, #d99b38);
+  border-bottom: 3px solid #0b0908;
+  border-radius: 5px;
+  color: #efe6d5;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.08);
+}
+
+.top-rune-chip:hover {
+  border-color: var(--rune-col, #eab308);
+  transform: none;
+}
+
+.top-rune-chip:active {
+  transform: translateY(2px);
+}
+
+.top-rune-chip.active {
+  background: linear-gradient(180deg, #23361e, #162213);
+  border-color: #65a346;
+  box-shadow: inset 0 0 10px rgba(101, 163, 70, 0.25);
+}
+
+.tr-txt small {
+  color: #d9a94c;
+}
+
+/* Hero Stat Plaques */
+.hst-title,
+.panel-title {
+  color: #ebd3a4;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 0 #000;
+}
+
+.hst-sub,
+.panel-hint {
+  color: #9c8c77;
+  font-weight: 700;
+}
+
+.hst-card {
+  background: #14110e;
+  border: 1.5px solid #3a3128;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hst-card.gold-stat {
+  border-color: #6b5123;
+  background: #19140c;
+}
+
+.hst-lbl {
+  color: #a8967e;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+
+.hst-val {
+  color: #f7ead2;
+  text-shadow: 0 1px 0 #000;
+}
+
+.hst-desc {
+  color: #8c7d69;
+}
+
+/* Armory Action Buttons */
+.btn-go-forge,
+.btn-reroll,
+.btn-quick-merge,
+.btn-upgrade-big,
+.btn-summary-next,
+.btn-buy-offer {
+  background: linear-gradient(180deg, #5e421e, #382610);
+  border: 2px solid #d49635;
+  border-bottom: 4px solid #170f06;
+  border-radius: 5px;
+  color: #fff2d4;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.24);
+}
+
+.btn-go-forge:hover:not(:disabled),
+.btn-reroll:hover:not(:disabled),
+.btn-quick-merge:hover:not(:disabled),
+.btn-buy-offer:hover:not(:disabled),
+.btn-summary-next:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-go-forge:active:not(:disabled),
+.btn-reroll:active:not(:disabled),
+.btn-quick-merge:active:not(:disabled),
+.btn-buy-offer:active:not(:disabled),
+.btn-summary-next:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Recessed Iron Equipment & Backpack Sockets */
+.inv-slot,
+.main-eq-card,
+.offer-card,
+.ready-merge-row {
+  background: #13100d;
+  border: 2px solid #3d342b;
+  border-radius: 6px;
+  box-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.72);
+}
+
+.inv-slot:hover:not(:disabled),
+.main-eq-card:hover,
+.offer-card:hover {
+  border-color: #a68556;
+}
+
+.inv-slot.selected {
+  border-color: #f0b243;
+  box-shadow: 0 0 0 2px rgba(240, 178, 67, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.inv-slot.has-pair,
+.main-eq-card.has-pair {
+  border-color: #65a346;
+}
+
+.slot-info-i-btn {
+  background: #2b241d;
+  border: 1.5px solid #7d684d;
+  border-radius: 4px;
+  color: #ebd5b0;
+}
+
+.slot-info-i-btn:hover {
+  background: #473929;
+  border-color: #f0b243;
+  color: #fff;
+}
+
+/* Arena In-Battle HUD (Carved Iron Bars) */
+.arena-hud-top,
+.arena-boss-bar,
+.arena-cd-slot {
+  border-radius: 5px;
+}
+
+.arena-cd-slot {
+  background: rgba(20, 17, 14, 0.92);
+  border: 2px solid #524537;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 3px 0 #0a0807;
+}
+
+/* Post-Wave Summary & DPS Bars */
+.dps-meter-box,
+.wave-coin-pouch-card {
+  background: #14110e;
+  border: 1.5px solid #453a2e;
+  border-radius: 6px;
+}
+
+.dps-bar-track {
+  background: #241f1a;
+  border-radius: 3px;
+}
+
+.dps-bar-fill {
+  background: linear-gradient(90deg, #b45309, #eab308);
+  border-radius: 3px;
+}
+
+.dps-bar-fill.hand {
+  background: linear-gradient(90deg, #991b1b, #dc2626);
+}
+
+/* Forge, Store & Item Socket Sub-Elements */
+.ready-merges-panel,
+.compact-upgrades-box,
+.selected-item-bar,
+.selected-item-placeholder {
+  background: #14110e;
+  border: 1.5px solid #453a2e;
+  border-radius: 6px;
+}
+
+.rm-pair-card {
+  background: #181411;
+  border-radius: 6px;
+}
+
+.offer-price-btn,
+.btn-shop-util,
+.btn-atlas-small,
+.btn-info-inline {
+  background: linear-gradient(180deg, #3b2d1b, #241b10);
+  border: 1.5px solid #9c7538;
+  border-bottom: 3px solid #0e0a05;
+  border-radius: 5px;
+  color: #f7e8c8;
+  font-weight: 900;
+  text-shadow: 0 1px 0 #000;
+}
+
+.offer-price-btn:hover:not(:disabled),
+.btn-shop-util:hover:not(:disabled),
+.btn-atlas-small:hover:not(:disabled) {
+  border-color: #e0a33a;
+  filter: brightness(1.08);
+}
+
+.btn-shop-util.free-reroll-ready {
+  background: linear-gradient(180deg, #2d4722, #1b2b14);
+  border-color: #74b84f;
+  color: #ebfad9;
+}
+
+.btn-sell {
+  background: linear-gradient(180deg, #5c1c1c, #381010);
+  border: 1.5px solid #b91c1c;
+  border-bottom: 3px solid #170606;
+  border-radius: 5px;
+  color: #fecaca;
+}
+
+.item-info-btn {
+  background: #2b241d;
+  border: 1.5px solid #8c7353;
+  border-radius: 4px;
+  color: #f2dfc0;
+}
+
 /* Mobile & Portrait Responsiveness for Yandex Games */
 @media (max-width: 1020px) {
   .hst-cards-grid {

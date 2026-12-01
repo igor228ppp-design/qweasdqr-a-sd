@@ -9,11 +9,71 @@ import { getItemIconUrl } from './iconGenerator';
 import { SFX } from './soundEngine';
 
 const BOSS_CONFIGS = {
-  3: { name: 'Золотой Гоблин-Казначей', color: '#eab308', radius: 34, unlockBranch: 5 },
-  6: { name: 'Кровавый Мясник', color: '#ef4444', radius: 36, unlockBranch: 1 },
-  10: { name: 'Крылатый Потрошитель', color: '#10b981', radius: 39, unlockBranch: 2 },
-  15: { name: 'Каменный Титан Бездны', color: '#f97316', radius: 42, unlockBranch: 3 },
-  20: { name: 'Кровавая Графиня', color: '#ec4899', radius: 44, unlockBranch: 4 },
+  3: {
+    name: 'Золотой Гоблин-Казначей',
+    color: '#c2922b',
+    radius: 34,
+    unlockBranch: 5,
+    biome: {
+      ground: '#302410',
+      inner: '#4a3614',
+      rim: '#d97706',
+      fissure: 'rgba(245, 158, 11, 0.35)',
+      foliage: '#6b5319',
+    },
+  },
+  6: {
+    name: 'Кровавый Мясник',
+    color: '#9e353b',
+    radius: 36,
+    unlockBranch: 1,
+    biome: {
+      ground: '#2d1316',
+      inner: '#47191f',
+      rim: '#dc2626',
+      fissure: 'rgba(220, 38, 38, 0.38)',
+      foliage: '#541e22',
+    },
+  },
+  10: {
+    name: 'Крылатый Потрошитель',
+    color: '#2f7a5f',
+    radius: 39,
+    unlockBranch: 2,
+    biome: {
+      ground: '#122920',
+      inner: '#193d2f',
+      rim: '#10b981',
+      fissure: 'rgba(16, 185, 129, 0.34)',
+      foliage: '#1d4d3a',
+    },
+  },
+  15: {
+    name: 'Каменный Титан Бездны',
+    color: '#a85226',
+    radius: 42,
+    unlockBranch: 3,
+    biome: {
+      ground: '#291811',
+      inner: '#422214',
+      rim: '#ea580c',
+      fissure: 'rgba(249, 115, 22, 0.4)',
+      foliage: '#4f2b17',
+    },
+  },
+  20: {
+    name: 'Кровавая Графиня',
+    color: '#9c3668',
+    radius: 44,
+    unlockBranch: 4,
+    biome: {
+      ground: '#291222',
+      inner: '#421936',
+      rim: '#db2777',
+      fissure: 'rgba(236, 72, 153, 0.36)',
+      foliage: '#4d1d3e',
+    },
+  },
 };
 
 export function isBossWave(wave) {
@@ -26,9 +86,16 @@ export function getBossInfo(wave) {
     const names = ['Архонт Хаоса', 'Пожиратель Звёзд', 'Владыка Пепла', 'Император Пустоты'];
     return {
       name: `${names[(Math.floor(wave / 5) - 5) % names.length]} (Ур. ${wave})`,
-      color: '#c084fc',
+      color: '#7e52a3',
       radius: 44,
       unlockBranch: null,
+      biome: {
+        ground: '#1f1430',
+        inner: '#311d4d',
+        rim: '#9333ea',
+        fissure: 'rgba(168, 85, 247, 0.38)',
+        foliage: '#382057',
+      },
     };
   }
   return null;
@@ -144,9 +211,63 @@ export default function ArenaCanvas({
       ? 54
       : Math.min(66, 58 + Math.floor(wave * 0.35));
 
-    // Arena world dimensions
-    const WORLD_W = 1040;
-    const WORLD_H = 740;
+    // Expanded 2.5D Woodland & Ruins Arena dimensions!
+    const WORLD_W = 1660;
+    const WORLD_H = 1180;
+
+    // Deterministic seeded PRNG for earthy terrain patches, grass tufts, trees & stone cover
+    let rngSeed = (wave * 7919 + 1337) >>> 0;
+    const nextRand = () => {
+      rngSeed = (rngSeed * 1664525 + 1013904223) >>> 0;
+      return rngSeed / 4294967296;
+    };
+
+    const groundPatches = [];
+    for (let i = 0; i < 46; i++) {
+      groundPatches.push({
+        x: 60 + nextRand() * (WORLD_W - 120),
+        y: 60 + nextRand() * (WORLD_H - 120),
+        rx: 48 + nextRand() * 95,
+        ry: 32 + nextRand() * 62,
+        rot: nextRand() * Math.PI,
+        kind: i % 3 === 0 ? 'dirt' : i % 3 === 1 ? 'moss' : 'stone',
+      });
+    }
+
+    const grassTufts = [];
+    for (let i = 0; i < 110; i++) {
+      grassTufts.push({
+        x: 40 + nextRand() * (WORLD_W - 80),
+        y: 40 + nextRand() * (WORLD_H - 80),
+        sz: 5 + nextRand() * 6,
+        pebble: i % 4 === 0,
+      });
+    }
+
+    // Place collidable 2.5D Trees, Mossy Boulders & Ruin Pillars (keeping Hero center & Boss spawn clear!)
+    const worldProps = [];
+    const heroStartX = WORLD_W / 2;
+    const heroStartY = WORLD_H / 2;
+    const bossStartX = WORLD_W / 2;
+    const bossStartY = 210;
+    for (let attempt = 0; attempt < 150 && worldProps.length < 22; attempt++) {
+      const px = 115 + nextRand() * (WORLD_W - 230);
+      const py = 125 + nextRand() * (WORLD_H - 230);
+      if (Math.hypot(px - heroStartX, py - heroStartY) < 195) continue;
+      if (Math.hypot(px - bossStartX, py - bossStartY) < 175) continue;
+      if (worldProps.some((p) => Math.hypot(p.x - px, p.y - py) < 165)) continue;
+      const rollP = nextRand();
+      const pKind = rollP < 0.56 ? 'tree' : rollP < 0.8 ? 'rock' : 'pillar';
+      worldProps.push({
+        id: worldProps.length + 1,
+        kind: pKind,
+        x: px,
+        y: py,
+        r: pKind === 'tree' ? 21 : pKind === 'rock' ? 27 : 23,
+        canopyR: pKind === 'tree' ? 58 + nextRand() * 14 : 0,
+        variant: nextRand(),
+      });
+    }
 
     // Build slot auto-skills
     const cdrFactor = Math.max(0.28, 1 - stats.cdrPct / 100);
@@ -225,6 +346,11 @@ export default function ArenaCanvas({
           : null;
       }),
       frostWaves: [],
+      groundPatches,
+      grassTufts,
+      worldProps,
+      bossDomainRadius: 0,
+      bossDomainMax: 610,
       midEventSpawned: false,
       shrine: null,
       shrineBuff: false,
@@ -248,9 +374,10 @@ export default function ArenaCanvas({
 
     stateRef.current = st;
 
-    // Spawn Boss immediately on Boss Waves!
+    // Spawn Boss immediately on Boss Waves — rumble the arena & begin spreading Boss Biome circle!
     if (bossInfo) {
       st.bossSpawned = true;
+      st.shake = 20;
       SFX.bossWarn();
       const bossHp = Math.round(
         480 * Math.pow(1.36, wave - 1) * (wave <= 3 ? 0.85 : 1) * diffCfg.hpMult
@@ -262,7 +389,7 @@ export default function ArenaCanvas({
         isBoss: true,
         name: bossInfo.name,
         x: WORLD_W / 2,
-        y: 120,
+        y: 210,
         r: bossInfo.radius,
         color: bossInfo.color,
         hp: bossHp,
@@ -1008,23 +1135,29 @@ export default function ArenaCanvas({
       return false;
     };
 
+    const resolvePropCollisions = (ent, entR) => {
+      for (const p of st.worldProps) {
+        const dx = ent.x - p.x;
+        const dy = ent.y - p.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const minD = entR + p.r;
+        if (d < minD) {
+          const push = minD - d;
+          ent.x += (dx / d) * push;
+          ent.y += (dy / d) * push;
+        }
+      }
+    };
+
     const spawnMob = () => {
-      // Spawn on perimeter away from hero
-      const edge = Math.floor(Math.random() * 4);
-      let x = 40;
-      let y = 40;
-      if (edge === 0) {
-        x = Math.random() * WORLD_W;
-        y = 32;
-      } else if (edge === 1) {
-        x = Math.random() * WORLD_W;
-        y = WORLD_H - 32;
-      } else if (edge === 2) {
-        x = 32;
-        y = Math.random() * WORLD_H;
-      } else {
-        x = WORLD_W - 32;
-        y = Math.random() * WORLD_H;
+      // Spawn around Altushka at comfortable offscreen/outer distance inside expanded woodland map!
+      const h = st.hero;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 510 + Math.random() * 140;
+      let x = Math.max(46, Math.min(WORLD_W - 46, h.x + Math.cos(ang) * dist));
+      let y = Math.max(46, Math.min(WORLD_H - 46, h.y + Math.sin(ang) * dist));
+      if (Math.hypot(x - h.x, y - h.y) < 330) {
+        x = x < WORLD_W / 2 ? WORLD_W - 64 : 64;
       }
 
       const earlyGentle = wave === 1 ? 0.76 : wave === 2 ? 0.9 : 1.0;
@@ -1052,12 +1185,13 @@ export default function ArenaCanvas({
         kind = 'brute';
       }
 
+      // Muted atmospheric phantom palette so legless ghosts blend nicely without glaring!
       const templates = {
-        runner: { r: 14, color: '#f87171', hp: 25, speed: 114, dmg: 17, gold: 0.9 },
-        brute: { r: 19, color: '#64748b', hp: 48, speed: 84, dmg: 23, gold: 1.35 },
-        archer: { r: 15, color: '#a78bfa', hp: 22, speed: 82, dmg: 18, gold: 1.1 },
-        shaman: { r: 17, color: '#e879f9', hp: 36, speed: 74, dmg: 21, gold: 1.55 },
-        charger: { r: 21, color: '#fb923c', hp: 64, speed: 94, dmg: 29, gold: 1.8 },
+        runner: { r: 14, color: '#875260', hp: 25, speed: 114, dmg: 17, gold: 0.9 },
+        brute: { r: 19, color: '#53626e', hp: 48, speed: 84, dmg: 23, gold: 1.35 },
+        archer: { r: 15, color: '#615882', hp: 22, speed: 82, dmg: 18, gold: 1.1 },
+        shaman: { r: 17, color: '#6e4e78', hp: 36, speed: 74, dmg: 21, gold: 1.55 },
+        charger: { r: 21, color: '#875c42', hp: 64, speed: 94, dmg: 29, gold: 1.8 },
       };
       const tp = templates[kind];
       const expectedGold = tp.gold * (1 + (wave - 1) * 0.11);
@@ -1129,7 +1263,15 @@ export default function ArenaCanvas({
       st.elapsed += dt;
       st.timeLeft -= dt;
       if (st.rebirthCd > 0) st.rebirthCd -= dt;
-      if (st.shake > 0) st.shake = Math.max(0, st.shake - dt * 28);
+      if (st.shake > 0) st.shake = Math.max(0, st.shake - dt * 22);
+
+      // Expand Boss Biome Corruption Circle smoothly outward from Boss!
+      const activeBoss = st.enemies.find((e) => e.isBoss && e.hp > 0);
+      if (activeBoss) {
+        st.bossDomainRadius = Math.min(st.bossDomainMax, st.bossDomainRadius + 240 * dt);
+      } else if (st.bossDomainRadius > 0) {
+        st.bossDomainRadius = Math.max(0, st.bossDomainRadius - 320 * dt);
+      }
 
       // Passive HP regen & Gold/sec
       const regenPerSec = st.stats.hpRegen + (st.stats.maxHp * st.stats.hpRegenPct) / 100;
@@ -1282,8 +1424,11 @@ export default function ArenaCanvas({
         (h.slowTimer > 0 ? 0.62 : 1);
       h.vx = mx * baseSpd;
       h.vy = my * baseSpd;
-      h.x = Math.max(36, Math.min(WORLD_W - 36, h.x + h.vx * dt));
-      h.y = Math.max(36, Math.min(WORLD_H - 36, h.y + h.vy * dt));
+      h.x = Math.max(40, Math.min(WORLD_W - 40, h.x + h.vx * dt));
+      h.y = Math.max(40, Math.min(WORLD_H - 40, h.y + h.vy * dt));
+      resolvePropCollisions(h, 16);
+      h.x = Math.max(40, Math.min(WORLD_W - 40, h.x));
+      h.y = Math.max(40, Math.min(WORLD_H - 40, h.y));
       if (Math.abs(mx) > 0.08) h.facing = mx > 0 ? 1 : -1;
       if (mLen > 0.08) h.anim += dt * 11;
 
@@ -1601,6 +1746,9 @@ export default function ArenaCanvas({
 
         e.x = Math.max(e.r, Math.min(WORLD_W - e.r, e.x));
         e.y = Math.max(e.r, Math.min(WORLD_H - e.r, e.y));
+        if (!e.isBoss) {
+          resolvePropCollisions(e, e.r * 0.85);
+        }
 
         // Enemy special attacks (disabled while Hexed into a Frog, and 42% slower when Chilled by Frost Wave!)
         if (e.hexTimer <= 0) {
@@ -1641,6 +1789,8 @@ export default function ArenaCanvas({
             e.dashVy = (dy / dist) * 320;
           } else if (e.isBoss && e.castCd <= 0) {
             e.castCd = 3.1;
+            // Subtle boss stomp screen shake when unleashing domain slam!
+            st.shake = Math.max(st.shake, 7.5);
             // Boss places telegraphed ground slam under Altushka + fires radial bolts!
             st.hazards.push({
               x: h.x,
@@ -1710,12 +1860,27 @@ export default function ArenaCanvas({
         if (remove) st.heroBullets.splice(i, 1);
       }
 
-      // Enemy projectiles
+      // Enemy projectiles (blocked by solid trees, boulders & stone pillars so cover matters!)
       for (let i = st.enemyBullets.length - 1; i >= 0; i--) {
         const b = st.enemyBullets[i];
         b.x += b.vx * dt;
         b.y += b.vy * dt;
         b.life -= dt;
+        const hitCover = st.worldProps.some(
+          (p) => Math.hypot(b.x - p.x, b.y - p.y) <= p.r + b.r * 0.6
+        );
+        if (hitCover) {
+          st.particles.push({
+            x: b.x,
+            y: b.y,
+            vx: (Math.random() - 0.5) * 60,
+            vy: (Math.random() - 0.5) * 60,
+            color: '#94a3b8',
+            life: 0.25,
+          });
+          st.enemyBullets.splice(i, 1);
+          continue;
+        }
         if (Math.hypot(b.x - h.x, b.y - h.y) <= b.r + 16) {
           if (b.isControl) {
             if (!tryBlockIncomingControlOrSpell(b.owner)) {
@@ -1807,96 +1972,468 @@ export default function ArenaCanvas({
       }
     }
 
-    function drawAltushka(ctx, x, y, facing, anim, scale = 1, isClone = false, bkb = false) {
+    // 2.5D Volumetric Character Maquette of Altushka (3/4 perspective diorama style)
+    function drawAltushka25D(ctx, x, y, facing, anim, vx = 0, scale = 1, isClone = false, bkb = false) {
       ctx.save();
       ctx.translate(x, y);
-      if (isClone) ctx.globalAlpha = 0.62;
-      const s = scale * (bkb ? 1.28 : 1);
+      if (isClone) ctx.globalAlpha = 0.64;
+      const s = scale * (bkb ? 1.24 : 1.06);
+      const lean = Math.max(-0.09, Math.min(0.09, (vx / 260) * 0.08));
+      ctx.rotate(lean);
       ctx.scale(s * facing, s);
 
-      // Ground shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      const bounce = Math.sin(anim) * 2.1;
+      const step = Math.sin(anim) * 4.2;
+
+      // 2.5D Ground contact shadow + subtle diorama base ring
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
       ctx.beginPath();
-      ctx.ellipse(0, 19, 16, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 21, 18, 7.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      const bounce = Math.sin(anim) * 2.2;
-
-      // Twin-tails hair (iconic Altushka black + neon pink/magenta tips!)
-      const tailSwing = Math.sin(anim * 0.9) * 4;
-      [-1, 1].forEach((dir) => {
-        ctx.strokeStyle = bkb ? '#fde047' : '#181326';
-        ctx.lineWidth = 8;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(dir * 11, -10 + bounce);
-        ctx.quadraticCurveTo(dir * (21 + tailSwing * 0.4), 0 + bounce, dir * 18, 12 + bounce);
-        ctx.stroke();
-
-        ctx.strokeStyle = isClone ? '#5eead4' : bkb ? '#fef08a' : '#f43f5e';
-        ctx.lineWidth = 6.5;
-        ctx.beginPath();
-        ctx.moveTo(dir * 19, 4 + bounce);
-        ctx.lineTo(dir * (18 + tailSwing * 0.3), 15 + bounce);
-        ctx.stroke();
-      });
-
-      // Gothic pleated skirt / dress
-      ctx.fillStyle = bkb ? '#eab308' : '#1e1633';
-      ctx.strokeStyle = isClone ? '#2dd4bf' : '#ec4899';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = bkb ? 'rgba(253, 224, 71, 0.55)' : 'rgba(236, 72, 153, 0.28)';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(-8, -2 + bounce);
-      ctx.lineTo(8, -2 + bounce);
-      ctx.lineTo(14, 14 + bounce);
-      ctx.lineTo(-14, 14 + bounce);
+      ctx.ellipse(0, 21, 15, 6, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // BACK twin-tail (rendered behind body for true 2.5D depth!)
+      const tailSwing = Math.sin(anim * 0.85) * 4.2;
+      ctx.strokeStyle = bkb ? '#b45309' : '#120e1c';
+      ctx.lineWidth = 8.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-9, -12 + bounce);
+      ctx.quadraticCurveTo(-22 - tailSwing * 0.35, -1 + bounce, -19, 12 + bounce);
+      ctx.stroke();
+      ctx.strokeStyle = isClone ? '#2dd4bf' : bkb ? '#fde047' : '#be185d';
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(-20, 4 + bounce);
+      ctx.lineTo(-18 - tailSwing * 0.25, 15 + bounce);
+      ctx.stroke();
+
+      // 2.5D Chunky Platform Boots (extruded sole thickness + upper shaft)
+      const drawBoot = (bx, by) => {
+        // Thick platform sole (dark bevel)
+        ctx.fillStyle = '#09070f';
+        ctx.beginPath();
+        ctx.roundRect(bx - 4, by + 4, 8.5, 5, 2);
+        ctx.fill();
+        // Boot upper leather
+        ctx.fillStyle = bkb ? '#92400e' : '#1c1629';
+        ctx.strokeStyle = '#3b2d54';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(bx - 3.5, by - 2, 7.5, 7, 2);
+        ctx.fill();
+        ctx.stroke();
+        // Buckle strap
+        ctx.fillStyle = '#ec4899';
+        ctx.fillRect(bx - 2.5, by + 1, 5.5, 1.5);
+      };
+      // Back leg first, front leg second
+      drawBoot(-5.5, 14 - step * 0.38);
+      drawBoot(4.5, 15 + step * 0.38);
+
+      // 2.5D Volumetric Pleated Gothic Skirt (lit left, shaded right cone + elliptical hem!)
+      const skirtGrad = ctx.createLinearGradient(-14, 0, 14, 14);
+      if (bkb) {
+        skirtGrad.addColorStop(0, '#fef08a');
+        skirtGrad.addColorStop(0.55, '#eab308');
+        skirtGrad.addColorStop(1, '#854d0e');
+      } else {
+        skirtGrad.addColorStop(0, '#32244d');
+        skirtGrad.addColorStop(0.5, '#1e1530');
+        skirtGrad.addColorStop(1, '#100b1c');
+      }
+      ctx.fillStyle = skirtGrad;
+      ctx.strokeStyle = isClone ? '#2dd4bf' : '#db2777';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-7.5, -1 + bounce);
+      ctx.lineTo(7.5, -1 + bounce);
+      ctx.lineTo(14.5, 12.5 + bounce);
+      ctx.quadraticCurveTo(0, 16.5 + bounce, -14.5, 12.5 + bounce);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Platform boots
-      const step = Math.sin(anim) * 3.5;
-      ctx.fillStyle = '#0f0b1a';
-      ctx.fillRect(-9, 13 + step * 0.4, 6, 7);
-      ctx.fillRect(3, 13 - step * 0.4, 6, 7);
+      // 2.5D Skirt pleat folds
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      [-6, 0, 6].forEach((px) => {
+        ctx.beginPath();
+        ctx.moveTo(px * 0.55, 1 + bounce);
+        ctx.lineTo(px, 13.5 + bounce);
+        ctx.stroke();
+      });
 
-      // Choker
-      ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = 2.5;
+      // Fitted 2.5D Corset Torso & puffed sleeves
+      const torsoGrad = ctx.createLinearGradient(-7, -8, 8, 2);
+      torsoGrad.addColorStop(0, bkb ? '#fde047' : '#2b2140');
+      torsoGrad.addColorStop(1, bkb ? '#a16207' : '#140e21');
+      ctx.fillStyle = torsoGrad;
       ctx.beginPath();
-      ctx.moveTo(-5, -4 + bounce);
-      ctx.lineTo(5, -4 + bounce);
+      ctx.roundRect(-6.8, -8.5 + bounce, 13.6, 9.5, 3);
+      ctx.fill();
+
+      // Corset Pink X-lacing
+      ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-2.5, -6 + bounce);
+      ctx.lineTo(2.5, -2 + bounce);
+      ctx.moveTo(2.5, -6 + bounce);
+      ctx.lineTo(-2.5, -2 + bounce);
       ctx.stroke();
 
-      // Head
-      ctx.fillStyle = bkb ? '#fef08a' : '#fde8e8';
+      // Swinging front arm in 2.5D
+      ctx.strokeStyle = bkb ? '#fef08a' : '#f5d5d8';
+      ctx.lineWidth = 3.4;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(0, -11 + bounce, 11, 0, Math.PI * 2);
+      ctx.moveTo(6.5, -6 + bounce);
+      ctx.lineTo(10.5, 2 + bounce - step * 0.25);
+      ctx.stroke();
+
+      // Spiked Choker
+      ctx.strokeStyle = '#e11d48';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-4.5, -8.5 + bounce);
+      ctx.lineTo(4.5, -8.5 + bounce);
+      ctx.stroke();
+
+      // 2.5D Shaded Sphere Head (3/4 turn offset toward facing!)
+      const headGrad = ctx.createRadialGradient(-3, -19 + bounce, 2, 0, -16 + bounce, 13);
+      headGrad.addColorStop(0, bkb ? '#fef9c3' : '#fff1f2');
+      headGrad.addColorStop(0.7, bkb ? '#fde047' : '#f7d4d8');
+      headGrad.addColorStop(1, bkb ? '#ca8a04' : '#cfa2ab');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.arc(0, -16.5 + bounce, 11.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Bangs
-      ctx.fillStyle = bkb ? '#ca8a04' : '#171224';
+      // Layered 3D Bangs & Crown Hair
+      ctx.fillStyle = bkb ? '#a16207' : '#171126';
       ctx.beginPath();
-      ctx.arc(0, -13 + bounce, 11.5, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.arc(0, -18.5 + bounce, 11.8, Math.PI * 0.92, Math.PI * 2.08);
+      ctx.fill();
+      // Side face-framing hair locks
+      ctx.beginPath();
+      ctx.moveTo(-10.5, -17 + bounce);
+      ctx.quadraticCurveTo(-12, -10 + bounce, -8.5, -6 + bounce);
+      ctx.lineTo(-6.5, -13 + bounce);
+      ctx.closePath();
       ctx.fill();
 
-      // Pink hair clips (X)
+      // FRONT twin-tail (in front of shoulder for 2.5D volume!)
+      ctx.strokeStyle = bkb ? '#ca8a04' : '#1d1630';
+      ctx.lineWidth = 8.2;
+      ctx.beginPath();
+      ctx.moveTo(10, -15 + bounce);
+      ctx.quadraticCurveTo(22 + tailSwing * 0.4, -3 + bounce, 18.5, 11 + bounce);
+      ctx.stroke();
+      ctx.strokeStyle = isClone ? '#5eead4' : bkb ? '#fef08a' : '#f43f5e';
+      ctx.lineWidth = 6.2;
+      ctx.beginPath();
+      ctx.moveTo(19.5, 3 + bounce);
+      ctx.lineTo(18 + tailSwing * 0.3, 14.5 + bounce);
+      ctx.stroke();
+
+      // Iconic X Hairpin
       ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.moveTo(4.5, -22 + bounce);
+      ctx.lineTo(8.5, -18 + bounce);
+      ctx.moveTo(8.5, -22 + bounce);
+      ctx.lineTo(4.5, -18 + bounce);
+      ctx.stroke();
+
+      // 3/4 Expressive Eyes + white specular catchlight
+      ctx.fillStyle = isClone ? '#14b8a6' : '#be123c';
+      ctx.beginPath();
+      ctx.ellipse(-2.2, -15.5 + bounce, 1.9, 2.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(5.0, -15.5 + bounce, 2.1, 2.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-2.6, -16.4 + bounce, 0.8, 0, Math.PI * 2);
+      ctx.arc(4.5, -16.4 + bounce, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Muted, Atmospheric Legless Floating Ghosts ("призраки без ног разного вида, окраса и формы")
+    function drawGhostEntity(ctx, e, elapsed) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
+
+      if (e.hexTimer > 0) {
+        // HEXED INTO A GREEN FROG!
+        const hop = Math.abs(Math.sin(elapsed * 10)) * 6;
+        ctx.fillStyle = '#22c55e';
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, -hop, 13, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(-5, -8 - hop, 3.2, 0, Math.PI * 2);
+        ctx.arc(5, -8 - hop, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const phase = elapsed * 4.2 + e.id * 17;
+        const bob = Math.sin(phase) * (e.isBoss ? 4.5 : 3.2);
+        const r = e.r;
+
+        // Soft detached ground shadow beneath hovering legless spirit
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        ctx.beginPath();
+        ctx.ellipse(0, r * 0.95, r * 0.72, r * 0.28, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(0, -5 + bob);
+        ctx.globalAlpha = e.isBoss ? 0.96 : 0.88;
+
+        const baseCol = e.slowTimer > 0 ? '#4b7c96' : e.color;
+        const grad = ctx.createLinearGradient(0, -r * 1.15, 0, r * 1.25);
+        grad.addColorStop(0, baseCol);
+        grad.addColorStop(0.72, '#1d1b29');
+        grad.addColorStop(1, 'rgba(18, 16, 28, 0.12)');
+
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = e.isBoss
+          ? 'rgba(245, 196, 81, 0.75)'
+          : 'rgba(203, 213, 225, 0.22)';
+        ctx.lineWidth = e.isBoss ? 2.6 : 1.3;
+
+        const wave1 = Math.sin(phase * 1.5) * (r * 0.18);
+        const wave2 = Math.cos(phase * 1.4) * (r * 0.18);
+
+        // Distinct legless ghost silhouettes by kind!
+        ctx.beginPath();
+        if (e.kind === 'archer') {
+          // Tall narrow spindle/lantern spirit tapering to a single wispy tail
+          ctx.moveTo(0, -r * 1.28);
+          ctx.quadraticCurveTo(r * 0.92, -r * 0.25, r * 0.52, r * 0.55);
+          ctx.quadraticCurveTo(wave1, r * 1.35, 0, r * 1.38);
+          ctx.quadraticCurveTo(-wave1, r * 1.35, -r * 0.52, r * 0.55);
+          ctx.quadraticCurveTo(-r * 0.92, -r * 0.25, 0, -r * 1.28);
+        } else if (e.kind === 'brute') {
+          // Broad bell-shaped armored phantom with wide misty skirt (no legs!)
+          ctx.arc(0, -r * 0.2, r * 0.98, Math.PI, 0);
+          ctx.lineTo(r * 1.08, r * 0.72);
+          ctx.quadraticCurveTo(r * 0.55, r * 1.15 + wave1 * 0.5, r * 0.2, r * 0.85);
+          ctx.quadraticCurveTo(0, r * 1.22 - wave1 * 0.5, -r * 0.25, r * 0.85);
+          ctx.quadraticCurveTo(-r * 0.65, r * 1.15 + wave2 * 0.5, -r * 1.08, r * 0.72);
+          ctx.closePath();
+        } else {
+          // Classic hooded wraith / Boss Arch-Phantom with 3 fluttering spectral tatters at bottom
+          ctx.arc(0, -r * 0.22, r * 0.92, Math.PI, 0);
+          ctx.quadraticCurveTo(r * 0.96, r * 0.5, r * 0.78 + wave1 * 0.4, r * 1.05);
+          ctx.quadraticCurveTo(r * 0.35, r * 0.68, r * 0.08 + wave2 * 0.4, r * 1.18);
+          ctx.quadraticCurveTo(-r * 0.28, r * 0.7, -r * 0.78 + wave1 * 0.4, r * 1.05);
+          ctx.quadraticCurveTo(-r * 0.96, r * 0.5, -r * 0.92, -r * 0.22);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Kind-specific subtle ghost details
+        if (e.isBoss || e.kind === 'charger') {
+          // Swept spectral horns
+          ctx.fillStyle = e.isBoss ? '#eab308' : '#a8896c';
+          [-1, 1].forEach((dir) => {
+            ctx.beginPath();
+            ctx.moveTo(dir * r * 0.52, -r * 0.75);
+            ctx.lineTo(dir * r * 1.05, -r * 1.32);
+            ctx.lineTo(dir * r * 0.18, -r * 0.95);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else if (e.kind === 'brute') {
+          // Floating muted iron shoulder plates
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(-r * 1.05, -r * 0.25, r * 0.36, r * 0.48);
+          ctx.fillRect(r * 0.69, -r * 0.25, r * 0.36, r * 0.48);
+        } else if (e.kind === 'shaman') {
+          // Faint occult halo behind hood
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.42)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.3, r * 1.08, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (e.kind === 'archer') {
+          // Two dim orbiting spirit motes
+          const oa = elapsed * 3.5 + e.id;
+          ctx.fillStyle = 'rgba(196, 181, 253, 0.55)';
+          ctx.beginPath();
+          ctx.arc(Math.cos(oa) * (r + 5), Math.sin(oa) * 6, 2.6, 0, Math.PI * 2);
+          ctx.arc(-Math.cos(oa) * (r + 5), -Math.sin(oa) * 6, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hollow dark hood cavity + soft spectral eyes
+        ctx.fillStyle = 'rgba(8, 6, 14, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.24, r * 0.52, r * 0.38, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = e.isBoss
+          ? '#fde047'
+          : e.isGoblin
+          ? '#fef08a'
+          : 'rgba(226, 232, 240, 0.78)';
+        if (e.kind === 'archer') {
+          // Cyclops spirit slit
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.25, r * 0.22, r * 0.12, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(-r * 0.22, -r * 0.25, Math.max(1.8, r * 0.11), 0, Math.PI * 2);
+          ctx.arc(r * 0.22, -r * 0.25, Math.max(1.8, r * 0.11), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (e.stunTimer > 0) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.ellipse(0, -r - 8, 11, 3.8, elapsed * 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (e.isGoblin) {
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`💰 ВОР ${Math.ceil(e.escapeTimer)}с`, 0, -e.r - 20);
+      }
+      if ((e.hp < e.maxHp || e.isGoblin) && !e.isBoss) {
+        const bw = Math.max(24, e.r * 1.7);
+        ctx.fillStyle = 'rgba(0,0,0,0.65)';
+        ctx.fillRect(-bw / 2, -e.r - 15, bw, 4);
+        ctx.fillStyle = '#c25968';
+        ctx.fillRect(-bw / 2, -e.r - 15, bw * Math.max(0, e.hp / e.maxHp), 4);
+      }
+      ctx.restore();
+    }
+
+    // 2.5D Props: Collidable Tree Trunks, Extruded Boulders & Ruin Pillars
+    function drawWorldProp(ctx, p, activeBoss) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      const corrupted =
+        activeBoss &&
+        st.bossInfo?.biome &&
+        Math.hypot(p.x - activeBoss.x, p.y - activeBoss.y) < st.bossDomainRadius;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath();
+      ctx.ellipse(4, 8, p.r * 1.35, p.r * 0.62, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.kind === 'rock') {
+        // 2.5D Extruded Mossy Boulder (dark front cliff face + lighter top face)
+        ctx.fillStyle = '#252826';
+        ctx.strokeStyle = '#141715';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, p.r, p.r * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = corrupted ? st.bossInfo.biome.inner : '#3b423c';
+        ctx.beginPath();
+        ctx.ellipse(-2, -6, p.r * 0.86, p.r * 0.56, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Moss patch on top
+        ctx.fillStyle = corrupted ? st.bossInfo.biome.rim : '#385233';
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.ellipse(-5, -8, p.r * 0.42, p.r * 0.25, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'pillar') {
+        // 2.5D Ancient Ruin Stone Pillar (blocks projectiles!)
+        ctx.fillStyle = '#2b2927';
+        ctx.strokeStyle = '#141312';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-p.r * 0.85, -34, p.r * 1.7, 42, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Lighter chiseled top bevel
+        ctx.fillStyle = corrupted ? st.bossInfo.biome.rim : '#47443f';
+        ctx.beginPath();
+        ctx.roundRect(-p.r * 0.85, -36, p.r * 1.7, 12, 3);
+        ctx.fill();
+      } else {
+        // 2.5D Gnarled Tree Trunk & Roots (canopy drawn in upper layer!)
+        ctx.fillStyle = '#2b1f17';
+        ctx.strokeStyle = '#140e0a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-11, 8);
+        ctx.quadraticCurveTo(-8, -14, -7, -34);
+        ctx.lineTo(7, -34);
+        ctx.quadraticCurveTo(8, -14, 11, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawTreeCanopy(ctx, p, h, activeBoss) {
+      if (p.kind !== 'tree') return;
+      const distHero = Math.hypot(h.x - p.x, h.y - (p.y - 38));
+      // Fade canopy slightly when Altushka walks behind/under the branches!
+      const heroBehind = h.y < p.y + 8 && distHero < p.canopyR + 18;
+      const corrupted =
+        activeBoss &&
+        st.bossInfo?.biome &&
+        Math.hypot(p.x - activeBoss.x, p.y - activeBoss.y) < st.bossDomainRadius;
+
+      ctx.save();
+      ctx.translate(p.x, p.y - 42);
+      if (heroBehind) ctx.globalAlpha = 0.48;
+
+      const cOuter = corrupted ? st.bossInfo.biome.ground : '#1c2e20';
+      const cMid = corrupted ? st.bossInfo.biome.foliage : '#263f2a';
+      const cTop = corrupted ? st.bossInfo.biome.inner : '#325236';
+      const cr = p.canopyR;
+
+      ctx.fillStyle = cOuter;
+      ctx.strokeStyle = '#0f1711';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(4, -17 + bounce);
-      ctx.lineTo(8, -13 + bounce);
-      ctx.moveTo(8, -17 + bounce);
-      ctx.lineTo(4, -13 + bounce);
+      ctx.arc(0, 4, cr, 0, Math.PI * 2);
+      ctx.fill();
       ctx.stroke();
 
-      // Expressive neon eyes
-      ctx.fillStyle = isClone ? '#2dd4bf' : '#e11d48';
+      ctx.fillStyle = cMid;
       ctx.beginPath();
-      ctx.arc(-3.5, -10 + bounce, 2, 0, Math.PI * 2);
-      ctx.arc(4.2, -10 + bounce, 2, 0, Math.PI * 2);
+      ctx.arc(-cr * 0.22, -4, cr * 0.76, 0, Math.PI * 2);
+      ctx.arc(cr * 0.26, -2, cr * 0.68, 0, Math.PI * 2);
       ctx.fill();
 
+      ctx.fillStyle = cTop;
+      ctx.beginPath();
+      ctx.arc(-4, -10, cr * 0.5, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
 
@@ -1916,17 +2453,17 @@ export default function ArenaCanvas({
       const vw = rect.width;
       const vh = rect.height;
 
-      // Background void
-      ctx.fillStyle = '#090714';
+      // Outer forest darkness
+      ctx.fillStyle = '#0d100d';
       ctx.fillRect(0, 0, vw, vh);
 
-      // Camera follows Altushka smoothly inside WORLD_W x WORLD_H
+      // Camera follows Altushka smoothly inside expanded WORLD_W x WORLD_H
       const h = st.hero;
-      const zoom = vw < 560 ? 0.86 : 1.0;
+      const zoom = vw < 560 ? 0.84 : 0.96;
       const halfW = vw / (2 * zoom);
       const halfH = vh / (2 * zoom);
-      let camX = Math.max(halfW - 40, Math.min(WORLD_W - halfW + 40, h.x));
-      let camY = Math.max(halfH - 40, Math.min(WORLD_H - halfH + 40, h.y));
+      let camX = Math.max(halfW - 36, Math.min(WORLD_W - halfW + 36, h.x));
+      let camY = Math.max(halfH - 36, Math.min(WORLD_H - halfH + 36, h.y));
       if (WORLD_W * zoom <= vw) camX = WORLD_W / 2;
       if (WORLD_H * zoom <= vh) camY = WORLD_H / 2;
 
@@ -1938,38 +2475,98 @@ export default function ArenaCanvas({
       ctx.scale(zoom, zoom);
       ctx.translate(-camX, -camY);
 
-      // Arena floor & cyber-arcane grid
-      ctx.fillStyle = '#120f24';
+      // 1. NATURAL WOODLAND EARTH & MOSS TERRAIN
+      ctx.fillStyle = '#1d221a';
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-      ctx.strokeStyle = 'rgba(99, 102, 241, 0.12)';
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx <= WORLD_W; gx += 65) {
+      for (const gp of st.groundPatches) {
+        ctx.save();
+        ctx.translate(gp.x, gp.y);
+        ctx.rotate(gp.rot);
+        ctx.fillStyle =
+          gp.kind === 'dirt'
+            ? 'rgba(54, 43, 32, 0.52)'
+            : gp.kind === 'moss'
+            ? 'rgba(36, 56, 36, 0.45)'
+            : 'rgba(46, 50, 48, 0.42)';
         ctx.beginPath();
-        ctx.moveTo(gx, 0);
-        ctx.lineTo(gx, WORLD_H);
-        ctx.stroke();
+        ctx.ellipse(0, 0, gp.rx, gp.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
-      for (let gy = 0; gy <= WORLD_H; gy += 65) {
+
+      // 2. CIRCULAR BOSS BIOME TRANSFORMATION SPREADING FROM BOSS!
+      const activeBoss = st.enemies.find((e) => e.isBoss && e.hp > 0);
+      if (activeBoss && st.bossInfo?.biome && st.bossDomainRadius > 4) {
+        const bm = st.bossInfo.biome;
+        const domR = st.bossDomainRadius;
+        ctx.save();
+        const bgGrad = ctx.createRadialGradient(
+          activeBoss.x,
+          activeBoss.y,
+          18,
+          activeBoss.x,
+          activeBoss.y,
+          domR
+        );
+        bgGrad.addColorStop(0, bm.inner);
+        bgGrad.addColorStop(0.72, bm.ground);
+        bgGrad.addColorStop(1, 'rgba(29, 34, 26, 0)');
+        ctx.fillStyle = bgGrad;
         ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(WORLD_W, gy);
+        ctx.arc(activeBoss.x, activeBoss.y, domR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Radial biome fissures emanating from the Boss
+        ctx.strokeStyle = bm.fissure;
+        ctx.lineWidth = 2.2;
+        for (let k = 0; k < 8; k++) {
+          const fa = (k * Math.PI) / 4 + 0.25;
+          ctx.beginPath();
+          ctx.moveTo(activeBoss.x + Math.cos(fa) * 28, activeBoss.y + Math.sin(fa) * 28);
+          ctx.lineTo(
+            activeBoss.x + Math.cos(fa + 0.08) * (domR * 0.85),
+            activeBoss.y + Math.sin(fa + 0.08) * (domR * 0.85)
+          );
+          ctx.stroke();
+        }
+
+        // Pulsating Boss Domain Frontier Ring
+        ctx.strokeStyle = bm.rim;
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([14, 9]);
+        ctx.beginPath();
+        ctx.arc(activeBoss.x, activeBoss.y, domR, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
       }
 
-      // Center arena rune circle
-      ctx.strokeStyle = 'rgba(168, 85, 247, 0.16)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(WORLD_W / 2, WORLD_H / 2, 150, 0, Math.PI * 2);
-      ctx.stroke();
+      // Grass blades & small stones across the earth
+      for (const gt of st.grassTufts) {
+        if (gt.pebble) {
+          ctx.fillStyle = 'rgba(100, 108, 102, 0.35)';
+          ctx.beginPath();
+          ctx.ellipse(gt.x, gt.y, gt.sz * 0.7, gt.sz * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = 'rgba(66, 94, 58, 0.55)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(gt.x, gt.y);
+          ctx.lineTo(gt.x - 3, gt.y - gt.sz);
+          ctx.moveTo(gt.x, gt.y);
+          ctx.lineTo(gt.x + 2.5, gt.y - gt.sz * 0.9);
+          ctx.stroke();
+        }
+      }
 
-      // Arena border
-      ctx.strokeStyle = st.bossInfo ? '#f43f5e' : '#6366f1';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(2, 2, WORLD_W - 4, WORLD_H - 4);
+      // Ancient stone arena perimeter wall
+      ctx.strokeStyle = st.bossInfo ? st.bossInfo.biome?.rim || '#b91c1c' : '#4a5546';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, WORLD_W - 8, WORLD_H - 8);
 
-      // Solar Burn Aura + Crisp Fiery Outline (`Аура Пекла` / Radiance-analog at 215px!)
+      // Solar Burn Aura + Crisp Fiery Outline (`Аура Пекла` at 215px!)
       if (st.stats.radianceDps > 0) {
         const burnRad = 215;
         const rg = ctx.createRadialGradient(h.x, h.y, 24, h.x, h.y, burnRad);
@@ -1981,7 +2578,6 @@ export default function ArenaCanvas({
         ctx.arc(h.x, h.y, burnRad, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp fiery boundary outline so player sees exact burn circle!
         ctx.save();
         ctx.strokeStyle = 'rgba(251, 146, 60, 0.58)';
         ctx.lineWidth = 1.6;
@@ -2019,7 +2615,7 @@ export default function ArenaCanvas({
         ctx.restore();
       }
 
-      // Expanding Shiva's Guard Frost Waves!
+      // Expanding Shiva's Guard Frost Waves (195px)!
       for (const fw of st.frostWaves) {
         const fade = Math.max(0.18, 1 - fw.r / fw.maxR);
         ctx.save();
@@ -2077,7 +2673,7 @@ export default function ArenaCanvas({
       // SUBTLE THIN GREY COIN-MAGNET PICKUP OUTLINE ("тоненькая серая обводка подбора монет")
       const pickupRad = 95 + st.stats.magnetBonus;
       ctx.save();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(h.x, h.y, pickupRad, 0, Math.PI * 2);
@@ -2086,130 +2682,53 @@ export default function ArenaCanvas({
 
       // Gold coins
       for (const c of st.coins) {
-        ctx.fillStyle = '#facc15';
-        ctx.strokeStyle = '#713f12';
-        ctx.lineWidth = 2;
+        ctx.fillStyle = '#eab308';
+        ctx.strokeStyle = '#422006';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(c.x, c.y, 6.5, 0, Math.PI * 2);
+        ctx.arc(c.x, c.y, 6, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
 
-      // Enemies
-      for (const e of st.enemies) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-
-        if (e.hexTimer > 0) {
-          // HEXED INTO A GREEN FROG! 🐸
-          const hop = Math.abs(Math.sin(st.elapsed * 10)) * 6;
-          ctx.fillStyle = '#22c55e';
-          ctx.strokeStyle = '#14532d';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.ellipse(0, -hop, 13, 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(-5, -8 - hop, 3.5, 0, Math.PI * 2);
-          ctx.arc(5, -8 - hop, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // Shadow
-          ctx.fillStyle = 'rgba(0,0,0,0.4)';
-          ctx.beginPath();
-          ctx.ellipse(0, e.r * 0.85, e.r * 0.85, e.r * 0.38, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Body
-          ctx.fillStyle = e.slowTimer > 0 ? '#38bdf8' : e.color;
-          ctx.strokeStyle = e.isBoss ? '#fde047' : '#110c1d';
-          ctx.lineWidth = e.isBoss ? 4 : 2.5;
-          ctx.beginPath();
-          ctx.arc(0, 0, e.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          // Horns for Boss or Shaman crown
-          if (e.isBoss || e.kind === 'charger') {
-            ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.moveTo(-e.r * 0.7, -e.r * 0.6);
-            ctx.lineTo(-e.r * 1.05, -e.r * 1.25);
-            ctx.lineTo(-e.r * 0.25, -e.r * 0.85);
-            ctx.closePath();
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(e.r * 0.7, -e.r * 0.6);
-            ctx.lineTo(e.r * 1.05, -e.r * 1.25);
-            ctx.lineTo(e.r * 0.25, -e.r * 0.85);
-            ctx.closePath();
-            ctx.fill();
-          } else if (e.kind === 'shaman') {
-            ctx.strokeStyle = '#f0abfc';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(0, 0, e.r + 4, 0, Math.PI * 2);
-            ctx.stroke();
-          } else if (e.kind === 'brute') {
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(0, 0, e.r - 3, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-
-          // Eyes
-          ctx.fillStyle = '#090714';
-          ctx.beginPath();
-          ctx.arc(-e.r * 0.32, -e.r * 0.15, Math.max(2.2, e.r * 0.14), 0, Math.PI * 2);
-          ctx.arc(e.r * 0.32, -e.r * 0.15, Math.max(2.2, e.r * 0.14), 0, Math.PI * 2);
-          ctx.fill();
-
-          // Stun stars
-          if (e.stunTimer > 0) {
-            ctx.strokeStyle = '#fde047';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(0, -e.r - 8, 12, 4, st.elapsed * 5, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        }
-
-        // Treasure Goblin Thief escape timer bar + label!
-        if (e.isGoblin) {
-          ctx.fillStyle = '#fde047';
-          ctx.font = 'bold 10px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(`💰 ВОР ${Math.ceil(e.escapeTimer)}с`, 0, -e.r - 17);
-        }
-        // Enemy HP mini-bar if damaged
-        if ((e.hp < e.maxHp || e.isGoblin) && !e.isBoss) {
-          const bw = Math.max(26, e.r * 1.8);
-          ctx.fillStyle = 'rgba(0,0,0,0.65)';
-          ctx.fillRect(-bw / 2, -e.r - 12, bw, 4.5);
-          ctx.fillStyle = '#fb7185';
-          ctx.fillRect(-bw / 2, -e.r - 12, bw * Math.max(0, e.hp / e.maxHp), 4.5);
-        }
-        ctx.restore();
+      // 3. TRUE 2.5D Y-SORTED RENDER PASS (Props + Legless Ghosts + Clones + 2.5D Altushka!)
+      const renderQueue = [];
+      for (const p of st.worldProps) {
+        renderQueue.push({ sortY: p.y, kind: 'prop', obj: p });
       }
-
-      // Altushka Clones (`Призма Армии Альтушек`)
+      for (const e of st.enemies) {
+        renderQueue.push({ sortY: e.y, kind: 'enemy', obj: e });
+      }
       for (let c = 0; c < st.stats.clones; c++) {
         const ca = st.elapsed * 2.4 + (c * Math.PI * 2) / st.stats.clones;
         const cx = h.x + Math.cos(ca) * 44;
         const cy = h.y + Math.sin(ca) * 44;
-        drawAltushka(ctx, cx, cy, h.facing, h.anim + c, 0.88, true, false);
+        renderQueue.push({ sortY: cy, kind: 'clone', cx, cy, c });
+      }
+      renderQueue.push({ sortY: h.y, kind: 'hero' });
+      renderQueue.sort((a, b) => a.sortY - b.sortY);
+
+      for (const item of renderQueue) {
+        if (item.kind === 'prop') {
+          drawWorldProp(ctx, item.obj, activeBoss);
+        } else if (item.kind === 'enemy') {
+          drawGhostEntity(ctx, item.obj, st.elapsed);
+        } else if (item.kind === 'clone') {
+          drawAltushka25D(ctx, item.cx, item.cy, h.facing, h.anim + item.c, h.vx, 0.86, true, false);
+        } else {
+          drawAltushka25D(ctx, h.x, h.y, h.facing, h.anim, h.vx, 1.04, false, h.bkbTimer > 0);
+        }
       }
 
-      // Main Hero: ALTUSHKA!
-      drawAltushka(ctx, h.x, h.y, h.facing, h.anim, 1.05, false, h.bkbTimer > 0);
+      // Upper 2.5D Tree Canopies (overhead foliage with auto-fade when Altushka walks behind!)
+      for (const p of st.worldProps) {
+        if (p.kind === 'tree') drawTreeCanopy(ctx, p, h, activeBoss);
+      }
 
       // Active Golden BKB Halo
       if (h.bkbTimer > 0) {
         ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.arc(h.x, h.y, 32 + Math.sin(st.elapsed * 12) * 3, 0, Math.PI * 2);
         ctx.stroke();
