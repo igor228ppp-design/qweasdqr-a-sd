@@ -2756,6 +2756,58 @@ button:disabled {
   border-left: 3px solid #38bdf8;
 }
 
+/* v5 3-Mode Difficulty Switcher between waves ("🌱 Изи / ⚔️ Средне / 💀 Хард") */
+.fight-launch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.difficulty-selector-box {
+  background: rgba(14, 11, 28, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 13px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.diff-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.diff-opt-btn {
+  background: #17122f;
+  border: 1.5px solid #332b5e;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 6px 8px;
+  border-radius: 9px;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.diff-opt-btn:hover {
+  border-color: var(--diff-col, #fde047);
+}
+
+.diff-opt-btn.active {
+  border-color: var(--diff-col, #fde047);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+}
+
+.diff-hint-line {
+  font-size: 10.5px;
+  color: #94a3b8;
+  text-align: center;
+  font-weight: 700;
+}
+
 /* Mobile & Portrait Responsiveness for Yandex Games */
 @media (max-width: 1020px) {
   .hst-cards-grid {

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   BRANCHES,
   BRANCH_ORDER,
+  DIFFICULTY_LEVELS,
   ITEMS_BY_ID,
   REWARDED_RUNES,
   computeHeroStats,
@@ -33,6 +34,8 @@ const PAIR_PALETTE = [
 
 export default function MergeShop({
   wave,
+  difficulty = 'normal',
+  onChangeDifficulty,
   gold,
   equipped,
   unlockedSlots,
@@ -329,18 +332,43 @@ export default function MergeShop({
       {/* ========================================================================= */}
       {activeTab === 'main' && (
         <div className="main-hub-wrap">
-          {/* 1. BIG FIGHT BUTTON + 4 REWARDED AD RUNES RIGHT AT THE START */}
+          {/* 1. BIG FIGHT BUTTON + DIFFICULTY SWITCHER (EASY / NORMAL / HARD) + 4 REWARDED AD RUNES */}
           <div className="launch-and-runes-bar">
-            <button type="button" className="btn-fight-top" onClick={onStartWave}>
-              <span className="fight-top-main">
-                {upcomingBoss
-                  ? `⚔️ В БОЙ С БОССОМ ВОЛНЫ ${wave}!`
-                  : `⚔️ В БОЙ — ВОЛНА ${wave}!`}
-              </span>
-              <span className="fight-top-sub">
-                Волна {waveSec} сек • ХП: {heroStats.maxHp} • Урон: {heroStats.physDmg} физ / {heroStats.magDmg} маг
-              </span>
-            </button>
+            <div className="fight-launch-col">
+              <button type="button" className="btn-fight-top" onClick={onStartWave}>
+                <span className="fight-top-main">
+                  {upcomingBoss
+                    ? `⚔️ В БОЙ С БОССОМ ВОЛНЫ ${wave}!`
+                    : `⚔️ В БОЙ — ВОЛНА ${wave}!`}
+                </span>
+                <span className="fight-top-sub">
+                  Волна {waveSec} сек • {(DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.normal).badge}
+                </span>
+              </button>
+
+              {/* 3-Mode Difficulty Selector switchable freely between waves! */}
+              <div className="difficulty-selector-box">
+                <div className="diff-buttons-row">
+                  {Object.values(DIFFICULTY_LEVELS).map((d) => {
+                    const isAct = difficulty === d.id;
+                    return (
+                      <button
+                        key={d.id}
+                        type="button"
+                        className={`diff-opt-btn ${isAct ? 'active' : ''}`}
+                        style={{ '--diff-col': d.color }}
+                        onClick={() => onChangeDifficulty && onChangeDifficulty(d.id)}
+                      >
+                        {d.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="diff-hint-line">
+                  {(DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.normal).hint}
+                </div>
+              </div>
+            </div>
 
             <div className="top-runes-strip">
               <div className="top-runes-label">🎬 Руны за рекламу (бафф на 2 волны):</div>
@@ -420,12 +448,13 @@ export default function MergeShop({
               </div>
 
               <div className="hst-card gold-stat">
-                <span className="hst-lbl">🪙 Доход золота</span>
+                <span className="hst-lbl">🪙 Золото и Магнит</span>
                 <strong className="hst-val">+{Math.round(heroStats.goldBonusPct)}% с мобов</strong>
                 <small className="hst-desc">
+                  🧲 Круг подбора: {95 + Math.round(heroStats.magnetBonus)} ед.
                   {heroStats.goldPerSec > 0
-                    ? `Пассивно капает: +${Math.round(heroStats.goldPerSec * 10) / 10} 🪙/сек`
-                    : 'Качается веткой «🪙 Медная Монетка» (с 3-й волны)'}
+                    ? ` • +${Math.round(heroStats.goldPerSec * 10) / 10} 🪙/с`
+                    : ''}
                 </small>
               </div>
             </div>

@@ -100,6 +100,7 @@ function createFreshRun() {
   const bag = Array(12).fill(null);
   return {
     wave: 1,
+    difficulty: 'normal',
     gold: 18,
     equipped,
     unlockedSlots: 2,
@@ -731,6 +732,18 @@ export default function App() {
     });
   };
 
+  const handleChangeDifficulty = (nextDiff) => {
+    unlockAudioOnce();
+    SFX.click();
+    setRun((prev) => (prev ? { ...prev, difficulty: nextDiff } : prev));
+    const names = {
+      easy: '🌱 Сложность волны: ИЗИ (мобы слабее)',
+      normal: '⚔️ Сложность волны: СРЕДНЯЯ (стандарт)',
+      hard: '💀 Сложность волны: ХАРД (+35% золота!)',
+    };
+    showToast(names[nextDiff] || names.normal);
+  };
+
   return (
     <div className="app-root">
       {/* Persistent Top Corner Sound Control (NO reset-to-start menu!) */}
@@ -757,6 +770,8 @@ export default function App() {
       {screen === 'shop' && run && (
         <MergeShop
           wave={run.wave}
+          difficulty={run.difficulty || 'normal'}
+          onChangeDifficulty={handleChangeDifficulty}
           gold={run.gold}
           equipped={run.equipped}
           unlockedSlots={run.unlockedSlots}
@@ -787,6 +802,7 @@ export default function App() {
       {screen === 'arena' && run && (
         <ArenaCanvas
           wave={run.wave}
+          difficulty={run.difficulty || 'normal'}
           equipped={run.equipped}
           unlockedSlots={run.unlockedSlots}
           activeRunes={run.activeRunes}

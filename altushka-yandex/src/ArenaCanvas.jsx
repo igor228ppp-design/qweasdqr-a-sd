@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ITEMS_BY_ID, computeHeroStats, getStarMultiplier } from './itemsData';
+import {
+  DIFFICULTY_LEVELS,
+  ITEMS_BY_ID,
+  computeHeroStats,
+  getStarMultiplier,
+} from './itemsData';
 import { getItemIconUrl } from './iconGenerator';
 import { SFX } from './soundEngine';
 
@@ -31,6 +36,7 @@ export function getBossInfo(wave) {
 
 export default function ArenaCanvas({
   wave,
+  difficulty = 'normal',
   equipped,
   unlockedSlots,
   activeRunes,
@@ -40,6 +46,7 @@ export default function ArenaCanvas({
   onLowHpComebackOffer,
   onWaveComplete,
 }) {
+  const diffCfg = DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.normal;
   const canvasRef = useRef(null);
   const [hudState, setHudState] = useState({
     hp: 90,
@@ -232,8 +239,10 @@ export default function ArenaCanvas({
     if (bossInfo) {
       st.bossSpawned = true;
       SFX.bossWarn();
-      const bossHp = Math.round(480 * Math.pow(1.36, wave - 1) * (wave <= 3 ? 0.85 : 1));
-      const bossDmg = Math.round(28 * Math.pow(1.22, wave - 1));
+      const bossHp = Math.round(
+        480 * Math.pow(1.36, wave - 1) * (wave <= 3 ? 0.85 : 1) * diffCfg.hpMult
+      );
+      const bossDmg = Math.round(28 * Math.pow(1.22, wave - 1) * diffCfg.dmgMult);
       st.enemies.push({
         id: Math.random(),
         kind: 'boss',
@@ -872,7 +881,13 @@ export default function ArenaCanvas({
         targets.forEach((t) => {
           const bonusGold = Math.max(
             6,
-            Math.round((t.goldVal || 5) * (sk.mult || 5) * (1 + st.stats.goldBonusPct / 100) * 0.45)
+            Math.round(
+              (t.goldVal || 5) *
+                (sk.mult || 5) *
+                (1 + st.stats.goldBonusPct / 100) *
+                0.45 *
+                diffCfg.goldMult
+            )
           );
           st.waveGold += bonusGold;
           if (!t.isBoss) {
@@ -885,7 +900,7 @@ export default function ArenaCanvas({
           st.texts.push({
             x: t.x,
             y: t.y - 28,
-            txt: `✋ МИДАС +${bonusGold}🪙!`,
+            txt: `✨ ЗЛАТОПЛАВ +${bonusGold}🪙!`,
             color: '#fde047',
             life: 1.1,
             big: true,
@@ -936,8 +951,9 @@ export default function ArenaCanvas({
       }
 
       const earlyGentle = wave === 1 ? 0.76 : wave === 2 ? 0.9 : 1.0;
-      const hpScale = Math.pow(1.27, wave - 1) * earlyGentle;
-      const dmgScale = Math.pow(1.22, wave - 1) * (wave === 1 ? 0.72 : wave === 2 ? 0.88 : 1.0);
+      const hpScale = Math.pow(1.27, wave - 1) * earlyGentle * diffCfg.hpMult;
+      const dmgScale =
+        Math.pow(1.22, wave - 1) * (wave === 1 ? 0.72 : wave === 2 ? 0.88 : 1.0) * diffCfg.dmgMult;
       const roll = Math.random();
 
       // Strict cap on simultaneous ranged shooters (archer + shaman) so arena isn't bullet-hell!
@@ -1268,7 +1284,10 @@ export default function ArenaCanvas({
         if (e.hp <= 0) {
           st.kills += 1;
           if (st.stats.killHeal > 0) addHeal(st.stats.killHeal, false);
-          const gVal = Math.max(1, Math.round(e.goldVal * (1 + st.stats.goldBonusPct / 100)));
+          const gVal = Math.max(
+            1,
+            Math.round(e.goldVal * (1 + st.stats.goldBonusPct / 100) * diffCfg.goldMult)
+          );
           st.coins.push({ x: e.x, y: e.y, val: gVal });
           for (let p = 0; p < (e.isBoss ? 22 : 6); p++) {
             const a = Math.random() * Math.PI * 2;
@@ -1288,6 +1307,10 @@ export default function ArenaCanvas({
           // Killing the Wave Boss clears the Boss Wave in triumph!
           if (killedWasBoss && !st.finished) {
             st.finished = true;
+            // Hard difficulty bonus trophy chest roll on Boss kill!
+            if (difficulty === 'hard' && Math.random() < 0.5) {
+              st.droppedItems.push(Math.min(4, 2 + Math.floor(wave / 7)));
+            }
             // Collect remaining ground coins automatically!
             for (const c of st.coins) st.waveGold += c.val;
             st.coins.length = 0;
@@ -1295,7 +1318,7 @@ export default function ArenaCanvas({
             onWaveComplete({
               won: true,
               bossKilled: true,
-              goldEarned: Math.round(st.waveGold + 16 + wave * 5),
+              goldEarned: Math.round(st.waveGold + (16 + wave * 5) * diffCfg.goldMult),
               kills: st.kills,
               droppedItems: st.droppedItems,
             });
@@ -1529,7 +1552,7 @@ export default function ArenaCanvas({
           onWaveComplete({
             won: true,
             bossKilled: false,
-            goldEarned: Math.round(st.waveGold + 8 + wave * 3),
+            goldEarned: Math.round(st.waveGold + (8 + wave * 3) * diffCfg.goldMult),
             kills: st.kills,
             droppedItems: st.droppedItems,
           });
@@ -1747,6 +1770,50 @@ export default function ArenaCanvas({
         ctx.beginPath();
         ctx.arc(hz.x, hz.y, hz.r * prog, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // COIN-MAGNET PICKUP OUTLINE ("обводка подбора монет") around Altushka!
+      const pickupRad = 95 + st.stats.magnetBonus;
+      const pullingCoins = st.coins.filter(
+        (c) => Math.hypot(c.x - h.x, c.y - h.y) <= pickupRad
+      );
+      const isPullingAny = pullingCoins.length > 0;
+
+      ctx.save();
+      // Subtle soft golden aura ring at outer rim
+      ctx.fillStyle = isPullingAny
+        ? 'rgba(250, 204, 21, 0.075)'
+        : 'rgba(250, 204, 21, 0.032)';
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, pickupRad, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rotating neon-gold dashed pickup outline
+      ctx.translate(h.x, h.y);
+      ctx.rotate(st.elapsed * 0.45);
+      ctx.strokeStyle = isPullingAny
+        ? 'rgba(253, 224, 71, 0.78)'
+        : 'rgba(250, 204, 21, 0.38)';
+      ctx.lineWidth = isPullingAny ? 2.4 : 1.7;
+      ctx.setLineDash([9, 7]);
+      ctx.beginPath();
+      ctx.arc(0, 0, pickupRad, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Golden magnetic pull threads when coins enter the outline!
+      if (isPullingAny) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.42)';
+        ctx.lineWidth = 1.4;
+        for (const pc of pullingCoins) {
+          ctx.beginPath();
+          ctx.moveTo(pc.x, pc.y);
+          ctx.lineTo(h.x, h.y);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
 
       // Gold coins
@@ -2009,7 +2076,7 @@ export default function ArenaCanvas({
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
     };
-  }, [wave, equipped, unlockedSlots, activeRunes]);
+  }, [wave, difficulty, equipped, unlockedSlots, activeRunes]);
 
   const hpPct = Math.max(0, Math.min(100, (hudState.hp / Math.max(1, hudState.maxHp)) * 100));
 
@@ -2031,6 +2098,12 @@ export default function ArenaCanvas({
             <div className="arena-hp-fill" style={{ width: `${hpPct}%` }} />
           </div>
           <div className="arena-buff-pills">
+            <span
+              className="buff-pill"
+              style={{ borderColor: diffCfg.color, color: diffCfg.color }}
+            >
+              {diffCfg.badge}
+            </span>
             {hudState.bkbActive && <span className="buff-pill gold">👑 АВАТАР БКБ</span>}
             {hudState.linkenReady && <span className="buff-pill cyan">💧 СФЕРА ГОТОВА</span>}
             {(activeRunes.damage || 0) > 0 && <span className="buff-pill red">⚔️ РУНА ×2 УР</span>}

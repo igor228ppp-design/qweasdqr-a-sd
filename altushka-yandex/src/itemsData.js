@@ -361,14 +361,14 @@ export const BRANCHES = [
   {
     "index": 5,
     "key": "gold",
-    "shortName": "Фарм, Мидас и Радик",
+    "shortName": "Золото, Златоплав и Пекло",
     "emoji": "💰",
     "unlockWave": 3,
     "unlockEarlyCost": 65,
     "starterCost": 16,
     "posterFile": "merge-tree-6-gold.png",
-    "desc": "Авто-Мидас в монеты, солнечный Радик, дроп шмоток и воронка алчности",
-    "title": "ВЕТКА №6: ФАРМ ЗОЛОТА, МИДАС, СПЛЭШ И РАДИК (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
+    "desc": "Златоплавка врагов в монеты, Аура Пекла вокруг героя, сундуки и воронка алчности",
+    "title": "ВЕТКА ЗОЛОТА: ЗЛАТОПЛАВКА, АУРА ПЕКЛА И СУНДУКИ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 20-й волны • Взрыв экономики: мобы сгорают аурой и рассыпаются горами золота!",
     "accent": [
       250,
@@ -5816,7 +5816,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 6,
       "goldPerSec": 0.4,
-      "physDmg": 3
+      "physDmg": 3,
+      "magnetBonus": 12
     },
     "skill": null
   },
@@ -5850,7 +5851,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 13,
       "goldPerSec": 0.9,
-      "physDmg": 6
+      "physDmg": 6,
+      "magnetBonus": 22
     },
     "skill": null
   },
@@ -5884,7 +5886,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 24,
       "goldPerSec": 2.0,
-      "physDmg": 12
+      "physDmg": 12,
+      "magnetBonus": 34
     },
     "skill": {
       "type": "midas",
@@ -5927,7 +5930,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 38,
       "goldPerSec": 4.2,
-      "physDmg": 24
+      "physDmg": 24,
+      "magnetBonus": 48
     },
     "skill": {
       "type": "midas",
@@ -5967,7 +5971,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 65,
-      "goldPerSec": 8.5
+      "goldPerSec": 8.5,
+      "magnetBonus": 62
     },
     "skill": {
       "type": "midas",
@@ -5975,7 +5980,7 @@ export const ITEMS_LIST = [
       "mult": 3,
       "targets": 1,
       "power": 378,
-      "label": "Рука Мидаса"
+      "label": "Печать Златоплава"
     }
   },
   {
@@ -6008,7 +6013,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 95,
-      "goldPerSec": 17
+      "goldPerSec": 17,
+      "magnetBonus": 78
     },
     "skill": {
       "type": "midas",
@@ -6016,7 +6022,7 @@ export const ITEMS_LIST = [
       "mult": 4.5,
       "targets": 1,
       "power": 792,
-      "label": "Рука Мидаса"
+      "label": "Печать Златоплава"
     }
   },
   {
@@ -6027,7 +6033,7 @@ export const ITEMS_LIST = [
     "tier": 5,
     "tierLabel": "Т5-Б",
     "name": "Уголь Пламени",
-    "st1": "+58% Голды • Радик 45/с",
+    "st1": "+58% Голды • Пекло 45/с",
     "st2": "Жжёт всех врагов вокруг!",
     "shape": "sun",
     "c1": [
@@ -6049,7 +6055,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 58,
       "goldPerSec": 8.5,
-      "radianceDps": 45
+      "radianceDps": 45,
+      "magnetBonus": 62
     },
     "skill": {
       "type": "sunPulse",
@@ -6066,7 +6073,7 @@ export const ITEMS_LIST = [
     "tier": 6,
     "tierLabel": "Т6-Б ★",
     "name": "Плащ Пекла",
-    "st1": "+85% Голды • Радик 105/с",
+    "st1": "+85% Голды • Пекло 105/с",
     "st2": "Мобы тают сами! (РАЗВИЛКА)",
     "shape": "sun",
     "c1": [
@@ -6089,7 +6096,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 85,
       "goldPerSec": 17,
-      "radianceDps": 105
+      "radianceDps": 105,
+      "magnetBonus": 78
     },
     "skill": {
       "type": "sunPulse",
@@ -6129,7 +6137,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 58,
       "goldPerSec": 8.5,
       "physDmg": 55,
-      "cleavePct": 45
+      "cleavePct": 45,
+      "magnetBonus": 62
     },
     "skill": {
       "type": "goldSlash",
@@ -6170,7 +6179,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 85,
       "goldPerSec": 17,
       "physDmg": 120,
-      "cleavePct": 65
+      "cleavePct": 65,
+      "magnetBonus": 78
     },
     "skill": {
       "type": "goldSlash",
@@ -6208,7 +6218,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 140,
-      "goldPerSec": 35
+      "goldPerSec": 35,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "midas",
@@ -6216,7 +6227,7 @@ export const ITEMS_LIST = [
       "mult": 6,
       "targets": 1,
       "power": 2444,
-      "label": "Длань Мидаса"
+      "label": "Длань Алхимика"
     }
   },
   {
@@ -6226,7 +6237,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Скипетр Мидаса",
+    "name": "Скипетр Златоплава",
     "st1": "+210% Голды",
     "st2": "Превращает сразу двоих в голд!",
     "shape": "coin",
@@ -6248,7 +6259,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 210,
-      "goldPerSec": 72
+      "goldPerSec": 72,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "midas",
@@ -6256,7 +6268,7 @@ export const ITEMS_LIST = [
       "mult": 8,
       "targets": 2,
       "power": 5200,
-      "label": "Длань Мидаса"
+      "label": "Длань Алхимика"
     }
   },
   {
@@ -6266,7 +6278,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 9,
     "tierLabel": "Т9 БОГ",
-    "name": "Божественная Длань Мидаса",
+    "name": "Божественная Длань Алхимика",
     "st1": "+330% Голды",
     "st2": "Миллионы золота каждую волну!",
     "shape": "coin",
@@ -6286,7 +6298,8 @@ export const ITEMS_LIST = [
     "isGod": true,
     "stats": {
       "goldBonusPct": 330,
-      "goldPerSec": 150
+      "goldPerSec": 150,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "midas",
@@ -6294,7 +6307,7 @@ export const ITEMS_LIST = [
       "mult": 11,
       "targets": 2,
       "power": 11180,
-      "label": "Длань Мидаса"
+      "label": "Длань Алхимика"
     }
   },
   {
@@ -6328,7 +6341,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 125,
       "goldPerSec": 35,
       "bankInterestPct": 0,
-      "lootDropTier": 1
+      "lootDropTier": 1,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "midas",
@@ -6370,7 +6384,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 190,
       "goldPerSec": 72,
       "bankInterestPct": 8,
-      "lootDropTier": 2
+      "lootDropTier": 2,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "midas",
@@ -6410,7 +6425,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 290,
       "goldPerSec": 150,
       "bankInterestPct": 14,
-      "lootDropTier": 3
+      "lootDropTier": 3,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "midas",
@@ -6428,8 +6444,8 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Клинок Сияния",
-    "st1": "+125% Голды • Радик 250/с",
+    "name": "Факел Соляриса",
+    "st1": "+125% Голды • Пекло 250/с",
     "st2": "Огненное кольцо + промахи мобов",
     "shape": "sun",
     "c1": [
@@ -6451,7 +6467,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 125,
       "goldPerSec": 35,
-      "radianceDps": 250
+      "radianceDps": 250,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "sunPulse",
@@ -6468,7 +6485,7 @@ export const ITEMS_LIST = [
     "tier": 8,
     "tierLabel": "Т8",
     "name": "Око Солнца",
-    "st1": "+185% Голды • Радик 560/с",
+    "st1": "+185% Голды • Пекло 560/с",
     "st2": "Мелкие мобы сгорают на подходе!",
     "shape": "sun",
     "c1": [
@@ -6490,7 +6507,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 185,
       "goldPerSec": 72,
-      "radianceDps": 560
+      "radianceDps": 560,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "sunPulse",
@@ -6507,7 +6525,7 @@ export const ITEMS_LIST = [
     "tier": 9,
     "tierLabel": "Т9 БОГ",
     "name": "Сверхновая Солнечного Бога",
-    "st1": "+280% Голды • Радик 1300/с",
+    "st1": "+280% Голды • Пекло 1300/с",
     "st2": "Жжёт весь экран в чистое золото!",
     "shape": "sun",
     "c1": [
@@ -6527,7 +6545,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 280,
       "goldPerSec": 150,
-      "radianceDps": 1300
+      "radianceDps": 1300,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "sunPulse",
@@ -6566,7 +6585,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 125,
       "goldPerSec": 35,
-      "goldToDmgPct": 6
+      "goldToDmgPct": 6,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "meteor",
@@ -6606,7 +6626,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 185,
       "goldPerSec": 72,
-      "goldToDmgPct": 12
+      "goldToDmgPct": 12,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "meteor",
@@ -6644,7 +6665,8 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 280,
       "goldPerSec": 150,
-      "goldToDmgPct": 24
+      "goldToDmgPct": 24,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "meteor",
@@ -6685,7 +6707,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 125,
       "goldPerSec": 35,
       "physDmg": 260,
-      "cleavePct": 70
+      "cleavePct": 70,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "goldSlash",
@@ -6725,7 +6748,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 185,
       "goldPerSec": 72,
       "physDmg": 560,
-      "cleavePct": 85
+      "cleavePct": 85,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "goldSlash",
@@ -6763,7 +6787,8 @@ export const ITEMS_LIST = [
       "goldBonusPct": 280,
       "goldPerSec": 150,
       "physDmg": 1180,
-      "cleavePct": 100
+      "cleavePct": 100,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "goldSlash",
@@ -6801,7 +6826,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 125,
-      "goldPerSec": 35
+      "goldPerSec": 35,
+      "magnetBonus": 96
     },
     "skill": {
       "type": "greedVortex",
@@ -6840,7 +6866,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 185,
-      "goldPerSec": 72
+      "goldPerSec": 72,
+      "magnetBonus": 118
     },
     "skill": {
       "type": "greedVortex",
@@ -6877,7 +6904,8 @@ export const ITEMS_LIST = [
     "isGod": true,
     "stats": {
       "goldBonusPct": 280,
-      "goldPerSec": 150
+      "goldPerSec": 150,
+      "magnetBonus": 145
     },
     "skill": {
       "type": "greedVortex",
@@ -6926,7 +6954,7 @@ export const REWARDED_RUNES = [
     emoji: '💰',
     color: '#facc15',
     waves: 2,
-    desc: '×2 ЗОЛОТА со всех мобов, Мидаса и волны на 2 волны!',
+    desc: '×2 ЗОЛОТА со всех мобов, Златоплава и конца волны на 2 волны!',
   },
 ];
 
@@ -7035,3 +7063,36 @@ export function computeHeroStats(equippedSlots, activeRunes = {}) {
 
   return totals;
 }
+
+export const DIFFICULTY_LEVELS = {
+  easy: {
+    id: 'easy',
+    label: '🌱 Изи',
+    badge: '🌱 ИЗИ',
+    color: '#4ade80',
+    hpMult: 0.72,
+    dmgMult: 0.68,
+    goldMult: 0.9,
+    hint: 'Мобы слабее (-28% ХП, -32% урона) • Золото ×0.9',
+  },
+  normal: {
+    id: 'normal',
+    label: '⚔️ Средне',
+    badge: '⚔️ СРЕДНЕ',
+    color: '#38bdf8',
+    hpMult: 1.0,
+    dmgMult: 1.0,
+    goldMult: 1.0,
+    hint: 'Стандартный баланс арены (ХП ×1.0, Золото ×1.0)',
+  },
+  hard: {
+    id: 'hard',
+    label: '💀 Хард',
+    badge: '💀 ХАРД +35%🪙',
+    color: '#f43f5e',
+    hpMult: 1.35,
+    dmgMult: 1.3,
+    goldMult: 1.35,
+    hint: 'Мобы злее (+35% ХП, +30% урона) • Награда +35% ЗОЛОТА!',
+  },
+};
