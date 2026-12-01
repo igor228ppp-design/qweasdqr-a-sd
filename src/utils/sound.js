@@ -3,6 +3,43 @@ import { getIconUrl } from './iconUrl';
 let audioCtx = null;
 let activeAnnouncerAudio = null;
 let externalMuted = false;
+let mobileUnlocked = false;
+
+function ensureMobileAudioUnlock() {
+  if (typeof window === 'undefined' || mobileUnlocked) return;
+  const unlock = () => {
+    try {
+      if (typeof navigator !== 'undefined' && 'audioSession' in navigator && navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && Ctx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx) {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      }
+      mobileUnlocked = true;
+      window.removeEventListener('touchstart', unlock, true);
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('click', unlock, true);
+    } catch {
+      // ignore
+    }
+  };
+  window.addEventListener('touchstart', unlock, true);
+  window.addEventListener('pointerdown', unlock, true);
+  window.addEventListener('click', unlock, true);
+}
+
+ensureMobileAudioUnlock();
 
 export function setGlobalAudioSuspension(muted) {
   externalMuted = Boolean(muted);

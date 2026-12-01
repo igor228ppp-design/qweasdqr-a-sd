@@ -25,9 +25,18 @@ export default function SkillAudioPlayer({
 
   const audioRef = useRef(null);
   const rafRef = useRef(null);
-  const pendingPlayPctRef = useRef(null);
+  const timeoutRef = useRef(null);
+  const autoPlayOnSwitchRef = useRef(null);
+
+  const clearLoadTimeout = useCallback(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
 
   const stopPlayback = useCallback(() => {
+    clearLoadTimeout();
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -41,13 +50,14 @@ export default function SkillAudioPlayer({
       }
     }
     setIsPlaying(false);
+    setIsLoading(false);
     onPlayingChange?.(false);
-  }, [onPlayingChange]);
+  }, [clearLoadTimeout, onPlayingChange]);
 
   // Reset when ability changes
   useEffect(() => {
     stopPlayback();
-    pendingPlayPctRef.current = null;
+    autoPlayOnSwitchRef.current = null;
     setUrlIdx(0);
     setSelectedPct(10);
     setUnlockedMaxPct(10);
@@ -74,6 +84,7 @@ export default function SkillAudioPlayer({
         if (audioRef.current !== audio) return;
         const d = audio.duration;
         if (Number.isFinite(d) && d > 0) {
+          setDuration(d);
           const limit = pct >= 100 ? d : Math.min(d, Math.max(0.15, (d * pct) / 100));
           const cur = audio.currentTime;
           setProgressPct(Math.min(pct, (cur / d) * 100));
@@ -101,7 +112,7 @@ export default function SkillAudioPlayer({
     [onPlayingChange]
   );
 
-  // Create and preload Audio element for current URL
+  // Create Audio element for current URL
   useEffect(() => {
     if (!hasSound) return undefined;
     const currentUrl = urls[urlIdx];
@@ -113,8 +124,9 @@ export default function SkillAudioPlayer({
 
     const audio = new Audio();
     audio.referrerPolicy = 'no-referrer';
-    audio.preload = 'auto';
-    audio.volume = 0.85;
+    audio.preload = 'metadata';
+    audio.playsInline = true;
+    audio.volume = 0.88;
     audioRef.current = audio;
 
     const onLoadedMeta = () => {
@@ -125,45 +137,31 @@ export default function SkillAudioPlayer({
       setLoadError(false);
     };
 
-    const onCanPlay = () => {
+    const onPlaying = () => {
       if (audioRef.current !== audio) return;
+      clearLoadTimeout();
       setIsLoading(false);
-      if (pendingPlayPctRef.current !== null) {
-        const pct = pendingPlayPctRef.current;
-        pendingPlayPctRef.current = null;
-        try {
-          audio.currentTime = 0;
-        } catch {
-          // ignore
-        }
-        audio
-          .play()
-          .then(() => {
-            if (audioRef.current !== audio) return;
-            setIsPlaying(true);
-            onPlayingChange?.(true);
-            startSliceLoop(audio, pct);
-          })
-          .catch(() => {
-            setIsPlaying(false);
-            onPlayingChange?.(false);
-          });
-      }
+      setIsPlaying(true);
+      onPlayingChange?.(true);
     };
 
     const onEnded = () => {
       if (audioRef.current !== audio) return;
+      clearLoadTimeout();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       setProgressPct(100);
       setIsPlaying(false);
+      setIsLoading(false);
       onPlayingChange?.(false);
     };
 
-    const onError = () => {
+    const handleFail = () => {
       if (audioRef.current !== audio) return;
+      clearLoadTimeout();
       if (urlIdx + 1 < urls.length) {
         setUrlIdx((i) => i + 1);
       } else {
+        autoPlayOnSwitchRef.current = null;
         setIsLoading(false);
         setIsPlaying(false);
         setLoadError(true);
@@ -172,27 +170,56 @@ export default function SkillAudioPlayer({
     };
 
     audio.addEventListener('loadedmetadata', onLoadedMeta);
-    audio.addEventListener('canplay', onCanPlay);
+    audio.addEventListener('playing', onPlaying);
     audio.addEventListener('ended', onEnded);
-    audio.addEventListener('error', onError);
+    audio.addEventListener('error', handleFail);
     audio.src = currentUrl;
-    audio.load();
+
+    // If we switched to fallback URL idx after an error, try playing it
+    if (autoPlayOnSwitchRef.current !== null) {
+      const pct = autoPlayOnSwitchRef.current;
+      audio
+        .play()
+        .then(() => {
+          if (audioRef.current !== audio) return;
+          autoPlayOnSwitchRef.current = null;
+          clearLoadTimeout();
+          setIsLoading(false);
+          setIsPlaying(true);
+          onPlayingChange?.(true);
+          startSliceLoop(audio, pct);
+        })
+        .catch(() => {
+          autoPlayOnSwitchRef.current = null;
+          setIsLoading(false);
+        });
+    }
 
     return () => {
+      clearLoadTimeout();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       audio.pause();
       audio.removeEventListener('loadedmetadata', onLoadedMeta);
-      audio.removeEventListener('canplay', onCanPlay);
+      audio.removeEventListener('playing', onPlaying);
       audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('error', onError);
+      audio.removeEventListener('error', handleFail);
       if (audioRef.current === audio) {
         audioRef.current = null;
       }
     };
-  }, [ability?.id, hasSound, urlIdx, urls, onPlayingChange, startSliceLoop]);
+  }, [ability?.id, hasSound, urlIdx, urls, clearLoadTimeout, onPlayingChange, startSliceLoop]);
 
   const playPercentage = (pct) => {
     if (!hasSound || loadError) return;
+
+    try {
+      if (typeof navigator !== 'undefined' && 'audioSession' in navigator && navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch {
+      // ignore
+    }
+
     setSelectedPct(pct);
     setUnlockedMaxPct((prev) => {
       const next = Math.max(prev, pct);
@@ -204,37 +231,73 @@ export default function SkillAudioPlayer({
     if (!audio) return;
 
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    clearLoadTimeout();
     audio.pause();
 
-    if (audio.readyState >= 2 && Number.isFinite(audio.duration) && audio.duration > 0) {
-      setDuration(audio.duration);
-      setIsLoading(false);
-      try {
+    try {
+      if (audio.readyState >= 1) {
         audio.currentTime = 0;
-      } catch {
-        // ignore
       }
-      setProgressPct(0);
-      audio
-        .play()
+    } catch {
+      // ignore seek before metadata on iOS
+    }
+
+    setProgressPct(0);
+    setIsLoading(true);
+    autoPlayOnSwitchRef.current = pct;
+
+    // Watchdog in case mobile ISP throttles external wiki CDN
+    timeoutRef.current = setTimeout(() => {
+      if (audioRef.current !== audio) return;
+      if (audio.paused) {
+        audio.pause();
+        if (urlIdx + 1 < urls.length) {
+          setUrlIdx((i) => i + 1);
+        } else {
+          autoPlayOnSwitchRef.current = null;
+          setIsLoading(false);
+          setIsPlaying(false);
+          setLoadError(true);
+          onPlayingChange?.(false);
+        }
+      }
+    }, 6000);
+
+    // IMPORTANT for iOS Safari / Android Chrome: call audio.play() synchronously inside tap gesture!
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
         .then(() => {
+          if (audioRef.current !== audio) return;
+          autoPlayOnSwitchRef.current = null;
+          clearLoadTimeout();
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            setDuration(audio.duration);
+          }
+          setIsLoading(false);
           setIsPlaying(true);
           onPlayingChange?.(true);
           startSliceLoop(audio, pct);
         })
-        .catch(() => {
-          setIsPlaying(false);
-          onPlayingChange?.(false);
+        .catch((err) => {
+          if (audioRef.current !== audio) return;
+          if (err && err.name === 'AbortError') return;
+          clearLoadTimeout();
+          if (urlIdx + 1 < urls.length) {
+            setUrlIdx((i) => i + 1);
+          } else {
+            autoPlayOnSwitchRef.current = null;
+            setIsLoading(false);
+            setIsPlaying(false);
+            setLoadError(true);
+            onPlayingChange?.(false);
+          }
         });
-    } else {
-      pendingPlayPctRef.current = pct;
-      setIsLoading(true);
-      audio.load();
     }
   };
 
   const handleTogglePlay = () => {
-    if (isPlaying) {
+    if (isPlaying || isLoading) {
       stopPlayback();
     } else {
       playPercentage(selectedPct);
