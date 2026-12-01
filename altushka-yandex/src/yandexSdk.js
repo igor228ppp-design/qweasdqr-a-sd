@@ -199,3 +199,42 @@ export function maybeShowInterstitialAd(onDone) {
     },
   });
 }
+
+let yandexPlayerPromise = null;
+let cloudSaveTimer = null;
+
+function getYandexPlayer() {
+  if (!ysdkInstance?.getPlayer) return Promise.resolve(null);
+  if (!yandexPlayerPromise) {
+    yandexPlayerPromise = ysdkInstance
+      .getPlayer({ scopes: false })
+      .catch(() => null);
+  }
+  return yandexPlayerPromise;
+}
+
+export async function loadYandexCloudSave() {
+  await initYandexSDK({ markReady: false });
+  const player = await getYandexPlayer();
+  if (!player?.getData) return null;
+  try {
+    const data = await player.getData(['altushkaSaveV2', 'altushkaMetaV1']);
+    return data || null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveYandexCloudSave(payload) {
+  if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(async () => {
+    const player = await getYandexPlayer();
+    if (!player?.setData) return;
+    try {
+      await player.setData(payload, true);
+    } catch {
+      // ignore cloud sync error (localStorage already saved)
+    }
+  }, 900);
+}
+

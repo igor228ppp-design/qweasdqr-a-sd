@@ -18,8 +18,10 @@ import {
 } from './soundEngine';
 import {
   initYandexSDK,
+  loadYandexCloudSave,
   maybeShowInterstitialAd,
   onYandexPauseChange,
+  saveYandexCloudSave,
   setGameplayActive,
   showRewardedAd,
 } from './yandexSdk';
@@ -128,14 +130,15 @@ function findTerminalGodItems(startItemId) {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState('menu'); // 'menu' | 'shop' | 'arena'
+  // Boots directly into saved run — ZERO reset-to-start menu/tab!
+  const [screen, setScreen] = useState('shop'); // 'shop' | 'arena'
   const [muted, setMuted] = useState(() => getUserMuted());
   const [sdkPaused, setSdkPaused] = useState(false);
 
   const [meta, setMeta] = useState(() =>
     loadJson(META_KEY, { bestWave: 1, discoveredIds: ['b0_t1'] })
   );
-  const [run, setRun] = useState(() => loadJson(SAVE_KEY, null));
+  const [run, setRun] = useState(() => loadJson(SAVE_KEY, null) || createFreshRun());
 
   // Modals & Overlays
   const [atlasOpen, setAtlasOpen] = useState(false);
@@ -153,9 +156,32 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToast(null), 2400);
   }, []);
 
-  // Init Yandex Games SDK on mount & call LoadingAPI.ready()
+  // Init Yandex Games SDK on mount, restore Yandex Cloud Player save if newer, & call LoadingAPI.ready()
   useEffect(() => {
     initYandexSDK({ markReady: true });
+    loadYandexCloudSave().then((cloud) => {
+      if (cloud?.altushkaSaveV2?.wave) {
+        setRun((local) =>
+          !local || cloud.altushkaSaveV2.wave > local.wave
+            ? cloud.altushkaSaveV2
+            : local
+        );
+      }
+      if (cloud?.altushkaMetaV1?.discoveredIds) {
+        setMeta((local) => {
+          const mergedIds = Array.from(
+            new Set([
+              ...(local?.discoveredIds || []),
+              ...(cloud.altushkaMetaV1.discoveredIds || []),
+            ])
+          );
+          return {
+            bestWave: Math.max(local?.bestWave || 1, cloud.altushkaMetaV1.bestWave || 1),
+            discoveredIds: mergedIds,
+          };
+        });
+      }
+    });
     return onYandexPauseChange((paused) => setSdkPaused(paused));
   }, []);
 
@@ -166,14 +192,13 @@ export default function App() {
     setGameplayActive(isPlaying);
   }, [screen, comebackModal, simAdCountdown, sdkPaused]);
 
-  // Persist run & meta
+  // Persist run & meta automatically on EVERY change (localStorage + Yandex Cloud)
   useEffect(() => {
-    if (run) saveJson(SAVE_KEY, run);
-  }, [run]);
-
-  useEffect(() => {
-    saveJson(META_KEY, meta);
-  }, [meta]);
+    if (run) {
+      saveJson(SAVE_KEY, run);
+      saveYandexCloudSave({ altushkaSaveV2: run, altushkaMetaV1: meta });
+    }
+  }, [run, meta]);
 
   const discoverItems = useCallback((ids) => {
     setMeta((prev) => {
@@ -708,18 +733,19 @@ export default function App() {
 
   return (
     <div className="app-root">
-      {/* Persistent Top Corner Controls (Menu + Mute) */}
+      {/* Persistent Top Corner Sound Control (NO reset-to-start menu!) */}
       <div className="floating-corner-controls">
-        {screen !== 'menu' && (
+        {screen === 'arena' && (
           <button
             type="button"
             className="corner-pill"
             onClick={() => {
               SFX.click();
-              setScreen('menu');
+              setComebackModal(null);
+              setScreen('shop');
             }}
           >
-            🏠 Меню
+            🏪 В Лавку
           </button>
         )}
         <button type="button" className="corner-pill" onClick={toggleMute}>
@@ -727,66 +753,7 @@ export default function App() {
         </button>
       </div>
 
-      {/* MAIN MENU SCREEN */}
-      {screen === 'menu' && (
-        <div className="menu-screen">
-          <div className="menu-card">
-            <div className="menu-badge">ЯНДЕКС ИГРЫ • МЕРДЖ ЭКШН-РПГ</div>
-            <h1 className="menu-title">АЛЬТУХА: АРЕНА РЕЛИКТОВ</h1>
-            <p className="menu-subtitle">
-              Манси Альтухой на арене, собирай <strong>168 уникальных предметов</strong> (6 веток от Тира 1 до Божественного Тира 9 ★5) — все надетые артефакты стреляют, хексят и сейвят <strong>автоматически по КД!</strong>
-            </p>
-
-            <div className="menu-feature-chips">
-              <span>🔮 Авто-скиллы на КД</span>
-              <span>🌿 Старт с 1 атрибута</span>
-              <span>👹 Ветки падают с Боссов</span>
-              <span>🎬 Алтарь 4 Рун</span>
-            </div>
-
-            <div className="menu-stats-row">
-              <div className="menu-stat-box">
-                <small>РЕКОРД ВОЛНЫ</small>
-                <strong>Волна {meta.bestWave || 1}</strong>
-              </div>
-              <div className="menu-stat-box">
-                <small>КОЛЛЕКЦИЯ ШМОТА</small>
-                <strong>{(meta.discoveredIds || []).length} / 168</strong>
-              </div>
-            </div>
-
-            <div className="menu-buttons">
-              {run && (
-                <button type="button" className="btn-menu-primary" onClick={continueRun}>
-                  ▶ ПРОДОЛЖИТЬ ЗАБЕГ (ВОЛНА {run.wave} • 🪙 {run.gold})
-                </button>
-              )}
-
-              <button
-                type="button"
-                className={run ? 'btn-menu-secondary' : 'btn-menu-primary'}
-                onClick={startNewRun}
-              >
-                🔥 {run ? 'НАЧАТЬ ЗАНОВО С 1-Й ВОЛНЫ' : 'ИГРАТЬ — С 1-Й ВОЛНЫ!'}
-              </button>
-
-              <button
-                type="button"
-                className="btn-menu-atlas"
-                onClick={() => {
-                  unlockAudioOnce();
-                  SFX.click();
-                  setAtlasOpen(true);
-                }}
-              >
-                📖 СМОТРЕТЬ ВСЕ 6 ВЕТОК ПРОКАЧКИ (168 ПРЕДМЕТОВ)
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MERGE SHOP SCREEN */}
+      {/* MERGE SHOP / MAIN HUB SCREEN */}
       {screen === 'shop' && run && (
         <MergeShop
           wave={run.wave}

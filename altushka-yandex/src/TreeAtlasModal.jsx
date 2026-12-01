@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BRANCHES, ITEMS_BY_ID } from './itemsData';
+import { BRANCHES, BRANCH_ORDER, ITEMS_BY_ID } from './itemsData';
 import { getItemIconUrl } from './iconGenerator';
 import { SFX } from './soundEngine';
 
@@ -59,9 +59,10 @@ export default function TreeAtlasModal({
           </button>
         </div>
 
-        {/* 6 Branch Switcher Tabs */}
+        {/* 6 Branch Switcher Tabs (ordered with Gold #2 right at the start!) */}
         <div className="atlas-tabs">
-          {BRANCHES.map((b) => {
+          {BRANCH_ORDER.map((bId) => {
+            const b = BRANCHES[bId];
             const open = unlockedBranches.includes(b.index);
             return (
               <button

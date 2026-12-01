@@ -1,5 +1,7 @@
 // AUTO-GENERATED FULL 168-ITEM DATABASE (v2 Tight Progression & Non-AFK Balance)
 
+export const BRANCH_ORDER = [0, 5, 1, 2, 3, 4];
+
 export const BRANCHES = [
   {
     "index": 0,
@@ -69,16 +71,17 @@ export const BRANCHES = [
         "b0_l5_t8",
         "b0_l5_t9"
       ]
-    ]
+    ],
+    "order": 1
   },
   {
     "index": 1,
     "key": "damage",
     "shortName": "Урон и Криты",
     "emoji": "⚔️",
-    "unlockWave": 3,
-    "unlockEarlyCost": 180,
-    "starterCost": 18,
+    "unlockWave": 6,
+    "unlockEarlyCost": 220,
+    "starterCost": 19,
     "posterFile": "merge-tree-2-damage.png",
     "desc": "Красные криты, Божественная Рапира, пробитие брони боссов, казнь и баш-кувалда",
     "title": "ВЕТКА №2: УРОН, КРИТЫ, ПРОБИТИЕ И СЕКИРЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
@@ -139,15 +142,16 @@ export const BRANCHES = [
         "b1_l5_t8",
         "b1_l5_t9"
       ]
-    ]
+    ],
+    "order": 3
   },
   {
     "index": 2,
     "key": "speed",
     "shortName": "Скорость и Клоны",
     "emoji": "⚡",
-    "unlockWave": 6,
-    "unlockEarlyCost": 480,
+    "unlockWave": 10,
+    "unlockEarlyCost": 520,
     "starterCost": 22,
     "posterFile": "merge-tree-3-speed.png",
     "desc": "Быстрый бег Альтухи, цепные молнии, увороты, авто-блинк и армия из 3 клонов",
@@ -209,15 +213,16 @@ export const BRANCHES = [
         "b2_l5_t8",
         "b2_l5_t9"
       ]
-    ]
+    ],
+    "order": 4
   },
   {
     "index": 3,
     "key": "hp",
     "shortName": "ХП, Шипы и БКБ",
     "emoji": "🛡️",
-    "unlockWave": 10,
-    "unlockEarlyCost": 1100,
+    "unlockWave": 15,
+    "unlockEarlyCost": 1200,
     "starterCost": 25,
     "posterFile": "merge-tree-4-hp.png",
     "desc": "Прибавка ХП, шипы-возвратка, ледяная нова, Золотой Аватар (БКБ) и защита от ваншота",
@@ -279,15 +284,16 @@ export const BRANCHES = [
         "b3_l5_t8",
         "b3_l5_t9"
       ]
-    ]
+    ],
+    "order": 5
   },
   {
     "index": 4,
     "key": "heal",
     "shortName": "Хил и Вампирик",
     "emoji": "💖",
-    "unlockWave": 15,
-    "unlockEarlyCost": 2400,
+    "unlockWave": 20,
+    "unlockEarlyCost": 2500,
     "starterCost": 28,
     "posterFile": "merge-tree-5-heal.png",
     "desc": "Отжор в бою, щит крови поверх ХП, урон святым хилом и авто-воскрешение Феникса",
@@ -349,16 +355,17 @@ export const BRANCHES = [
         "b4_l5_t8",
         "b4_l5_t9"
       ]
-    ]
+    ],
+    "order": 6
   },
   {
     "index": 5,
     "key": "gold",
     "shortName": "Фарм, Мидас и Радик",
     "emoji": "💰",
-    "unlockWave": 20,
-    "unlockEarlyCost": 5000,
-    "starterCost": 32,
+    "unlockWave": 3,
+    "unlockEarlyCost": 65,
+    "starterCost": 16,
     "posterFile": "merge-tree-6-gold.png",
     "desc": "Авто-Мидас в монеты, солнечный Радик, дроп шмоток и воронка алчности",
     "title": "ВЕТКА №6: ФАРМ ЗОЛОТА, МИДАС, СПЛЭШ И РАДИК (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
@@ -419,7 +426,8 @@ export const BRANCHES = [
         "b5_l5_t8",
         "b5_l5_t9"
       ]
-    ]
+    ],
+    "order": 2
   }
 ];
 
@@ -5786,7 +5794,7 @@ export const ITEMS_LIST = [
     "tier": 1,
     "tierLabel": "Т1",
     "name": "Медная Монетка",
-    "st1": "+6% Голды",
+    "st1": "+6% Голды • +3 Ур",
     "st2": "Копеечка к копеечке",
     "shape": "coin",
     "c1": [
@@ -5807,7 +5815,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 6,
-      "goldPerSec": 0.4
+      "goldPerSec": 0.4,
+      "physDmg": 3
     },
     "skill": null
   },
@@ -5819,7 +5828,7 @@ export const ITEMS_LIST = [
     "tier": 2,
     "tierLabel": "Т2",
     "name": "Кошель Старателя",
-    "st1": "+13% Голды",
+    "st1": "+13% Голды • +6 Ур",
     "st2": "Больше дропа с мобов",
     "shape": "coin",
     "c1": [
@@ -5840,7 +5849,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 13,
-      "goldPerSec": 0.9
+      "goldPerSec": 0.9,
+      "physDmg": 6
     },
     "skill": null
   },
@@ -5852,7 +5862,7 @@ export const ITEMS_LIST = [
     "tier": 3,
     "tierLabel": "Т3",
     "name": "Кубок Жадности",
-    "st1": "+24% Голды",
+    "st1": "+24% Голды • +12 Ур",
     "st2": "Шанс х2 монетки с килла",
     "shape": "coin",
     "c1": [
@@ -5873,7 +5883,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 24,
-      "goldPerSec": 2.0
+      "goldPerSec": 2.0,
+      "physDmg": 12
     },
     "skill": {
       "type": "midas",
@@ -5892,7 +5903,7 @@ export const ITEMS_LIST = [
     "tier": 4,
     "tierLabel": "Т4 ★",
     "name": "Слиток Алхимика",
-    "st1": "+38% Голды",
+    "st1": "+38% Голды • +24 Ур",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "coin",
     "c1": [
@@ -5915,7 +5926,8 @@ export const ITEMS_LIST = [
     "isGod": false,
     "stats": {
       "goldBonusPct": 38,
-      "goldPerSec": 4.2
+      "goldPerSec": 4.2,
+      "physDmg": 24
     },
     "skill": {
       "type": "midas",

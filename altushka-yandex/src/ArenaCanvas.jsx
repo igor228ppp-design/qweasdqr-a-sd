@@ -4,11 +4,11 @@ import { getItemIconUrl } from './iconGenerator';
 import { SFX } from './soundEngine';
 
 const BOSS_CONFIGS = {
-  3: { name: 'Гнилой Древень', color: '#ef4444', radius: 34, unlockBranch: 1 },
-  6: { name: 'Крылатый Потрошитель', color: '#10b981', radius: 36, unlockBranch: 2 },
-  10: { name: 'Каменный Титан Бездны', color: '#f97316', radius: 40, unlockBranch: 3 },
-  15: { name: 'Кровавая Графиня', color: '#ec4899', radius: 38, unlockBranch: 4 },
-  20: { name: 'Золотой Дракон Алчности', color: '#eab308', radius: 44, unlockBranch: 5 },
+  3: { name: 'Золотой Гоблин-Казначей', color: '#eab308', radius: 34, unlockBranch: 5 },
+  6: { name: 'Кровавый Мясник', color: '#ef4444', radius: 36, unlockBranch: 1 },
+  10: { name: 'Крылатый Потрошитель', color: '#10b981', radius: 39, unlockBranch: 2 },
+  15: { name: 'Каменный Титан Бездны', color: '#f97316', radius: 42, unlockBranch: 3 },
+  20: { name: 'Кровавая Графиня', color: '#ec4899', radius: 44, unlockBranch: 4 },
 };
 
 export function isBossWave(wave) {

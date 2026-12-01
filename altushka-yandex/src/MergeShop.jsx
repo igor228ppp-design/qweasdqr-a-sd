@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   BRANCHES,
+  BRANCH_ORDER,
   ITEMS_BY_ID,
   REWARDED_RUNES,
   computeHeroStats,
@@ -8,6 +9,7 @@ import {
 } from './itemsData';
 import { getItemIconUrl } from './iconGenerator';
 import { isBossWave, getBossInfo } from './ArenaCanvas';
+import ItemInfoModal from './ItemInfoModal';
 import { SFX } from './soundEngine';
 
 export const FORGE_UPGRADE_COSTS = [0, 160, 420, 980, 2200, 4800];
@@ -20,6 +22,13 @@ const FORGE_TIER_ODDS = {
   5: '20% Тир 1 • 55% Тир 2 • 25% Тир 3',
   6: '55% Тир 2 • 37% Тир 3 • 8% Тир 4 ★',
 };
+
+const PAIR_PALETTE = [
+  { border: '#4ade80', bg: 'rgba(74, 222, 128, 0.16)', tag: '#22c55e', label: 'СЛИТЬ #1' },
+  { border: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', tag: '#0ea5e9', label: 'СЛИТЬ #2' },
+  { border: '#facc15', bg: 'rgba(250, 204, 21, 0.16)', tag: '#eab308', label: 'СЛИТЬ #3' },
+  { border: '#f472b6', bg: 'rgba(244, 114, 182, 0.16)', tag: '#ec4899', label: 'СЛИТЬ #4' },
+];
 
 export default function MergeShop({
   wave,
@@ -47,29 +56,66 @@ export default function MergeShop({
   onOpenAtlas,
   onStartWave,
 }) {
-  const [activeTab, setActiveTab] = useState('battle'); // 'battle' | 'upgrades'
+  // 'main' = ONLY Fight + Rewarded Runes + Current Equipped Inventory!
+  // 'forge' = Merge Table + Shop + Upgrades!
+  const [activeTab, setActiveTab] = useState('main');
   const [selectedLoc, setSelectedLoc] = useState(null); // { area: 'equip' | 'bag', index }
+  const [inspectedItem, setInspectedItem] = useState(null); // { item, star }
 
   const heroStats = useMemo(
     () => computeHeroStats(equipped, activeRunes),
     [equipped, activeRunes]
   );
 
-  // Highlight matching mergeable pairs across equip + bag
-  const pairCounts = useMemo(() => {
-    const map = new Map();
-    const scan = (inst) => {
+  // Build explicit list of all mergeable pairs across equip + bag so player NEVER gets confused!
+  const mergeAnalysis = useMemo(() => {
+    const groups = new Map();
+    equipped.forEach((inst, idx) => {
+      if (!inst || idx >= unlockedSlots) return;
+      const it = ITEMS_BY_ID[inst.itemId];
+      if (!it || (it.tier === 9 && (inst.star || 0) >= 5)) return;
+      const k = `${inst.itemId}_${inst.star || 0}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push({ area: 'equip', index: idx, inst, item: it });
+    });
+    bag.forEach((inst, idx) => {
       if (!inst) return;
       const it = ITEMS_BY_ID[inst.itemId];
-      if (!it) return;
-      if (it.tier === 9 && (inst.star || 0) >= 5) return;
+      if (!it || (it.tier === 9 && (inst.star || 0) >= 5)) return;
       const k = `${inst.itemId}_${inst.star || 0}`;
-      map.set(k, (map.get(k) || 0) + 1);
-    };
-    equipped.forEach((inst, i) => i < unlockedSlots && scan(inst));
-    bag.forEach(scan);
-    return map;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push({ area: 'bag', index: idx, inst, item: it });
+    });
+
+    const readyPairs = [];
+    const slotStyleByKey = new Map();
+    let colorIdx = 0;
+
+    for (const [k, list] of groups.entries()) {
+      if (list.length >= 2) {
+        const pal = PAIR_PALETTE[colorIdx % PAIR_PALETTE.length];
+        colorIdx += 1;
+        slotStyleByKey.set(k, pal);
+        // Prefer merging INTO equip slot if one of the pair is already equipped!
+        const sorted = [...list].sort((a, b) =>
+          a.area === 'equip' && b.area !== 'equip' ? -1 : 1
+        );
+        readyPairs.push({
+          key: k,
+          to: sorted[0], // keep/upgrade in this slot
+          from: sorted[1], // consume from this slot
+          item: sorted[0].item,
+          star: sorted[0].inst.star || 0,
+          palette: pal,
+          count: list.length,
+        });
+      }
+    }
+
+    return { readyPairs, slotStyleByKey };
   }, [equipped, unlockedSlots, bag]);
+
+  const bagItemCount = useMemo(() => bag.filter(Boolean).length, [bag]);
 
   const getSelectedInstance = () => {
     if (!selectedLoc) return null;
@@ -102,17 +148,29 @@ export default function MergeShop({
     setSelectedLoc(null);
   };
 
+  const openInfoPopup = (e, item, star = 0) => {
+    e.stopPropagation();
+    SFX.click();
+    setInspectedItem({ item, star });
+  };
+
   const forgeUpgradeCost = FORGE_UPGRADE_COSTS[forgeLevel] || 99999;
-  const nextLockedBranch = BRANCHES.find((b) => !unlockedBranches.includes(b.index));
+  const orderedBranches = useMemo(
+    () => BRANCH_ORDER.map((id) => BRANCHES[id]),
+    []
+  );
+  const nextLockedBranch = orderedBranches.find((b) => !unlockedBranches.includes(b.index));
   const upcomingBoss = isBossWave(wave) ? getBossInfo(wave) : null;
   const waveSec = upcomingBoss ? 75 : Math.min(66, 58 + Math.floor(wave * 0.35));
+  const unlockWaveBySlot = [1, 1, 3, 6, 10, 15];
 
-  const renderSlotCell = (area, idx, inst, locked = false, unlockHint = '') => {
+  const renderMergeGridSlot = (area, idx, inst, locked = false, unlockHint = '') => {
     const isSel = selectedLoc && selectedLoc.area === area && selectedLoc.index === idx;
     const item = inst ? ITEMS_BY_ID[inst.itemId] : null;
     const pairKey = inst ? `${inst.itemId}_${inst.star || 0}` : '';
-    const hasMergeMate = inst && (pairCounts.get(pairKey) || 0) >= 2;
-    const isExactMatchToSelected =
+    const pairPalette = inst ? mergeAnalysis.slotStyleByKey.get(pairKey) : null;
+
+    const isExactMergePartner =
       selectedInst &&
       !isSel &&
       inst &&
@@ -120,11 +178,12 @@ export default function MergeShop({
       (inst.star || 0) === (selectedInst.star || 0) &&
       !(item?.tier === 9 && (inst.star || 0) >= 5);
 
+    const shouldDim =
+      selectedInst && !isSel && !isExactMergePartner && Boolean(inst);
+
     return (
-      <button
+      <div
         key={`${area}_${idx}`}
-        type="button"
-        disabled={locked}
         draggable={Boolean(inst && !locked)}
         onDragStart={(e) => {
           if (!inst || locked) return;
@@ -147,10 +206,17 @@ export default function MergeShop({
             // ignore
           }
         }}
-        onClick={() => handleSlotTap(area, idx)}
+        onClick={() => !locked && handleSlotTap(area, idx)}
+        style={
+          pairPalette && !isSel && !isExactMergePartner
+            ? { borderColor: pairPalette.border, background: pairPalette.bg }
+            : undefined
+        }
         className={`inv-slot ${locked ? 'locked' : ''} ${isSel ? 'selected' : ''} ${
-          isExactMatchToSelected ? 'merge-target' : hasMergeMate ? 'has-pair' : ''
-        } ${item?.isGod ? 'god' : ''} ${item?.isFork ? 'fork' : ''}`}
+          isExactMergePartner ? 'merge-target' : ''
+        } ${shouldDim ? 'dimmed-slot' : ''} ${item?.isGod ? 'god' : ''} ${
+          item?.isFork ? 'fork' : ''
+        }`}
       >
         {locked ? (
           <div className="inv-lock-box">
@@ -159,26 +225,48 @@ export default function MergeShop({
           </div>
         ) : item ? (
           <>
+            {/* Dedicated ⓘ Info Button right on the item! */}
+            <button
+              type="button"
+              className="item-info-btn"
+              title="Что даёт этот предмет?"
+              onClick={(e) => openInfoPopup(e, item, inst.star || 0)}
+            >
+              i
+            </button>
+
             <img src={getItemIconUrl(item, inst.star || 0)} alt={item.name} className="inv-icon" />
             <span className="inv-tier-badge">{item.tierLabel}</span>
-            {hasMergeMate && <span className="inv-merge-dot">⚡</span>}
+
+            {isExactMergePartner ? (
+              <span className="pair-ribbon target">СЮДА = СЛИТЬ!</span>
+            ) : pairPalette ? (
+              <span
+                className="pair-ribbon"
+                style={{ background: pairPalette.tag }}
+              >
+                {pairPalette.label}
+              </span>
+            ) : null}
+
             <span className="inv-item-caption">{item.name}</span>
           </>
         ) : (
-          <span className="inv-empty-lbl">{area === 'equip' ? `Слот ${idx + 1}` : '+'}</span>
+          <span className="inv-empty-lbl">{area === 'equip' ? `Слот ${idx + 1}` : 'Пусто'}</span>
         )}
-      </button>
+      </div>
     );
   };
 
   return (
     <div className="shop-screen">
-      {/* Top Bar with Wave, Gold & Main 2-Tab Switcher */}
+      {/* Persistent Top Header: Wave, Gold (Saved Automatically!) & 2 Clean Tabs */}
       <div className="shop-topbar">
         <div className="shop-status-group">
           <div className="shop-wave-pill">
             <span className="wave-num">ВОЛНА {wave}</span>
-            <span className="wave-sub">⏱ {waveSec} сек</span>
+            <span className="wave-sub">⏱ {waveSec}с</span>
+            <span className="autosave-pill">💾 Прогресс сохранён</span>
             {upcomingBoss && <span className="boss-alert-chip">👹 БОСС: {upcomingBoss.name}</span>}
           </div>
           <div className="gold-pill">🪙 {gold}</div>
@@ -187,37 +275,37 @@ export default function MergeShop({
         <div className="shop-main-tabs">
           <button
             type="button"
-            className={`main-tab-btn ${activeTab === 'battle' ? 'active' : ''}`}
+            className={`main-tab-btn ${activeTab === 'main' ? 'active' : ''}`}
             onClick={() => {
               SFX.click();
-              setActiveTab('battle');
+              setActiveTab('main');
             }}
           >
-            ⚔️ Бой и Лавка
+            ⚔️ Главная (В бой)
           </button>
+
           <button
             type="button"
-            className={`main-tab-btn ${activeTab === 'upgrades' ? 'active' : ''}`}
+            className={`main-tab-btn ${activeTab === 'forge' ? 'active' : ''}`}
             onClick={() => {
               SFX.click();
-              setActiveTab('upgrades');
+              setActiveTab('forge');
             }}
           >
-            🛠️ Улучшения и Ветки
-            {(forgeLevel < 6 && gold >= forgeUpgradeCost) ||
-            (nextLockedBranch && gold >= nextLockedBranch.unlockEarlyCost) ? (
-              <span className="tab-notify-dot" />
-            ) : null}
+            ⚒️ Слияние и Магазин
+            {mergeAnalysis.readyPairs.length > 0 && (
+              <span className="tab-merge-count">{mergeAnalysis.readyPairs.length}</span>
+            )}
           </button>
         </div>
       </div>
 
-      {/* ======================================================== */}
-      {/* TAB 1: ⚔️ БОЙ (В САМОМ НАЧАЛЕ + РУНЫ ЗА РЕКЛАМУ) + ЛАВКА  */}
-      {/* ======================================================== */}
-      {activeTab === 'battle' && (
-        <>
-          {/* TOP HERO LAUNCH + REWARDED RUNES BAR RIGHT AT THE START! */}
+      {/* ========================================================================= */}
+      {/* ВКЛАДКА 1: ⚔️ ГЛАВНАЯ — СТРОГО: КНОПКА В БОЙ + РУНЫ + ТЕКУЩИЙ ИНВЕНТАРЬ!  */}
+      {/* ========================================================================= */}
+      {activeTab === 'main' && (
+        <div className="main-hub-wrap">
+          {/* 1. BIG FIGHT BUTTON + 4 REWARDED AD RUNES RIGHT AT THE START */}
           <div className="launch-and-runes-bar">
             <button type="button" className="btn-fight-top" onClick={onStartWave}>
               <span className="fight-top-main">
@@ -226,12 +314,12 @@ export default function MergeShop({
                   : `⚔️ В БОЙ — ВОЛНА ${wave}!`}
               </span>
               <span className="fight-top-sub">
-                Длительность {waveSec}с • ХП Альтухи: {heroStats.maxHp} • Урон: {heroStats.physDmg} физ / {heroStats.magDmg} маг
+                Волна {waveSec} сек • ХП: {heroStats.maxHp} • Урон: {heroStats.physDmg} физ / {heroStats.magDmg} маг
               </span>
             </button>
 
             <div className="top-runes-strip">
-              <div className="top-runes-label">🎬 Руны за рекламу (на 2 волны):</div>
+              <div className="top-runes-label">🎬 Руны за рекламу (бафф на 2 волны):</div>
               <div className="top-runes-row">
                 {REWARDED_RUNES.map((r) => {
                   const rem = activeRunes[r.id] || 0;
@@ -256,36 +344,241 @@ export default function MergeShop({
             </div>
           </div>
 
-          {/* Two-Column Inventory + Item Shop */}
+          {/* 2. CURRENT EQUIPPED INVENTORY OF ALTUSHKA (WITH ⓘ INFO BUTTONS!) */}
+          <div className="shop-panel main-equip-showcase">
+            <div className="panel-head-row">
+              <div>
+                <div className="panel-title">
+                  🖤 ТЕКУЩИЙ БОЕВОЙ ИНВЕНТАРЬ АЛЬТУХИ ({unlockedSlots} / 6 СЛОТОВ)
+                </div>
+                <div className="panel-hint">
+                  Нажми значок <strong>ⓘ</strong> на любом предмете, чтобы посмотреть что именно он даёт!
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-go-forge"
+                onClick={() => {
+                  SFX.click();
+                  setActiveTab('forge');
+                }}
+              >
+                ⚒️ Открыть Магазин и Слияние{' '}
+                {mergeAnalysis.readyPairs.length > 0
+                  ? `(готово слияний: ${mergeAnalysis.readyPairs.length}!)`
+                  : bagItemCount > 0
+                  ? `(в сумке: ${bagItemCount})`
+                  : '→'}
+              </button>
+            </div>
+
+            <div className="main-equip-cards-grid">
+              {[0, 1, 2, 3, 4, 5].map((idx) => {
+                const locked = idx >= unlockedSlots;
+                const inst = !locked ? equipped[idx] : null;
+                const item = inst ? ITEMS_BY_ID[inst.itemId] : null;
+
+                if (locked) {
+                  return (
+                    <div key={idx} className="main-eq-card locked">
+                      <span className="meq-lock-ico">🔒</span>
+                      <div className="meq-lock-title">Боевой слот #{idx + 1}</div>
+                      <div className="meq-lock-sub">
+                        Откроется с Босса {unlockWaveBySlot[idx]}-й волны
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (!item) {
+                  return (
+                    <div
+                      key={idx}
+                      className="main-eq-card empty"
+                      onClick={() => {
+                        SFX.click();
+                        setActiveTab('forge');
+                      }}
+                    >
+                      <span className="meq-empty-plus">+</span>
+                      <div className="meq-lock-title">Свободный слот #{idx + 1}</div>
+                      <div className="meq-lock-sub">Нажми, чтобы купить или надеть шмотку</div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div
+                    key={idx}
+                    className={`main-eq-card filled ${item.isGod ? 'god' : ''}`}
+                    onClick={(e) => openInfoPopup(e, item, inst.star || 0)}
+                  >
+                    <button
+                      type="button"
+                      className="item-info-btn big"
+                      title="Что даёт этот предмет?"
+                      onClick={(e) => openInfoPopup(e, item, inst.star || 0)}
+                    >
+                      i
+                    </button>
+
+                    <div className="meq-top">
+                      <img
+                        src={getItemIconUrl(item, inst.star || 0)}
+                        alt={item.name}
+                        className="meq-icon"
+                      />
+                      <div className="meq-meta">
+                        <span className="meq-tier">
+                          {item.tierLabel}{' '}
+                          {(inst.star || 0) > 0 ? '★'.repeat(inst.star) : ''}
+                        </span>
+                        <div className="meq-name">{item.name}</div>
+                      </div>
+                    </div>
+                    <div className="meq-st1">{item.st1}</div>
+                    <div className="meq-st2">
+                      {item.skill
+                        ? `⚡ Авто-скилл (КД ${item.skill.cd}с): ${item.skill.label}`
+                        : `Пассивка: ${item.st2}`}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Clean Hero Summary Strip */}
+            <div className="hero-stats-strip">
+              <span>❤️ ХП: {heroStats.maxHp}</span>
+              <span>⚔️ Урон: {heroStats.physDmg}</span>
+              <span>🔮 Маг: {heroStats.magDmg}</span>
+              <span>🛡️ Броня: {heroStats.armor}</span>
+              <span>⚡ Атака: +{heroStats.atkSpeedPct}%</span>
+              <span>👟 Бег: +{heroStats.moveSpeedPct}%</span>
+              <span>⏱️ КД скиллов: -{heroStats.cdrPct}%</span>
+              <span>💰 Бонус золота: +{Math.round(heroStats.goldBonusPct)}%</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* ВКЛАДКА 2: ⚒️ СЛИЯНИЕ, МАГАЗИН И ПРОКАЧКА (ЯРКАЯ ПОДСВЕТКА ПАР + ⓘ!)     */}
+      {/* ========================================================================= */}
+      {activeTab === 'forge' && (
+        <div className="forge-tab-scroll">
+          {/* 1. SUPER VISIBLE READY-TO-MERGE STRIP SO YOU NEVER GET CONFUSED! */}
+          {mergeAnalysis.readyPairs.length > 0 && (
+            <div className="ready-merges-banner">
+              <div className="rm-head">
+                <div className="rm-title">
+                  🔥 ДОСТУПНО СЛИЯНИЙ СЕЙЧАС: {mergeAnalysis.readyPairs.length}! НАЖМИ, ЧТОБЫ СЛИТЬ ПАРУ:
+                </div>
+                <button
+                  type="button"
+                  className="btn-quick-merge"
+                  onClick={onAutoMergeLowTiers}
+                >
+                  ⚡ Слить все Т1–Т3 разом
+                </button>
+              </div>
+
+              <div className="rm-cards-row">
+                {mergeAnalysis.readyPairs.map((pair) => {
+                  const nextIds = pair.item.nextIds || [];
+                  const singleNext = nextIds.length === 1 ? ITEMS_BY_ID[nextIds[0]] : null;
+                  const isFork = nextIds.length > 1;
+                  return (
+                    <div
+                      key={pair.key}
+                      className="rm-pair-card"
+                      style={{ borderColor: pair.palette.border }}
+                    >
+                      <div className="rm-visual">
+                        <img src={getItemIconUrl(pair.item, pair.star)} alt={pair.item.name} />
+                        <span className="rm-plus">+</span>
+                        <img src={getItemIconUrl(pair.item, pair.star)} alt={pair.item.name} />
+                        <span className="rm-arrow">➔</span>
+                        {singleNext ? (
+                          <div className="rm-result">
+                            <img src={getItemIconUrl(singleNext, 0)} alt={singleNext.name} />
+                            <button
+                              type="button"
+                              className="item-info-btn mini"
+                              onClick={(e) => openInfoPopup(e, singleNext, 0)}
+                              title="Посмотреть что даст новый предмет"
+                            >
+                              i
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="rm-fork-badge">
+                            {isFork ? `🌟 ВЫБОР ИЗ ${nextIds.length}` : `★${pair.star + 1}`}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="rm-names">
+                        2× «{pair.item.name}» ➔{' '}
+                        <strong>
+                          {singleNext
+                            ? `${singleNext.tierLabel} ${singleNext.name}`
+                            : isFork
+                            ? 'Развилка ветки!'
+                            : `Пробуждение ★${pair.star + 1}`}
+                        </strong>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn-do-pair-merge"
+                        style={{ background: pair.palette.border }}
+                        onClick={() => {
+                          onMoveOrMerge(
+                            { area: pair.from.area, index: pair.from.index },
+                            { area: pair.to.area, index: pair.to.index }
+                          );
+                          setSelectedLoc(null);
+                        }}
+                      >
+                        {isFork ? '🌟 СЛИТЬ И ВЫБРАТЬ ПУТЬ!' : '⚒️ СЛИТЬ В ТИР ВЫШЕ!'}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* 2. TWO-COLUMN MERGE GRID + ITEM STORE */}
           <div className="shop-columns">
-            {/* LEFT: Equipped Slots + Merge Bag */}
+            {/* LEFT: Slots + Bag */}
             <div className="shop-panel">
               <div className="panel-head-row">
                 <div>
                   <div className="panel-title">
-                    🖤 БОЕВЫЕ СЛОТЫ АЛЬТУХИ ({unlockedSlots}/6)
+                    🖤 НАДЕТО НА АЛЬТУХУ ({unlockedSlots}/6) — КНОПКА ⓘ ПОКАЖЕТ ОПИСАНИЕ
                   </div>
                   <div className="panel-hint">
-                    Не стой АФК в бою — манси! Все слоты ниже бьют и сейвят по своему КД.
+                    Одинаковые предметы подсвечены одним цветом и плашкой «СЛИТЬ»!
                   </div>
                 </div>
               </div>
 
               <div className="equip-grid">
-                {[0, 1, 2, 3, 4, 5].map((idx) => {
-                  const unlockWaveMap = [1, 1, 3, 6, 10, 15];
-                  return renderSlotCell(
+                {[0, 1, 2, 3, 4, 5].map((idx) =>
+                  renderMergeGridSlot(
                     'equip',
                     idx,
                     equipped[idx],
                     idx >= unlockedSlots,
-                    `Босс В.${unlockWaveMap[idx]}`
-                  );
-                })}
+                    `Босс В.${unlockWaveBySlot[idx]}`
+                  )
+                )}
               </div>
 
               <div className="bag-head-row">
-                <div className="panel-title">🎒 СУМКА СЛИЯНИЯ (2 ОДИНАКОВЫХ = ТИР ВЫШЕ)</div>
+                <div className="panel-title">🎒 СУМКА ДЛЯ ПОКУПОК И СЛИЯНИЯ</div>
                 <button
                   type="button"
                   className="btn-quick-merge"
@@ -296,7 +589,7 @@ export default function MergeShop({
               </div>
 
               <div className="bag-grid">
-                {bag.map((inst, idx) => renderSlotCell('bag', idx, inst, false))}
+                {bag.map((inst, idx) => renderMergeGridSlot('bag', idx, inst, false))}
               </div>
 
               {selectedItem ? (
@@ -310,14 +603,18 @@ export default function MergeShop({
                     <div className="sel-bar-title">
                       <span className="sel-tier">{selectedItem.tierLabel}</span>
                       <strong>{selectedItem.name}</strong>
-                      {(selectedInst.star || 0) > 0 && (
-                        <span className="sel-stars">{'★'.repeat(selectedInst.star)}</span>
-                      )}
                     </div>
                     <div className="sel-bar-desc">
                       {selectedItem.st1} • {selectedItem.st2}
                     </div>
                   </div>
+                  <button
+                    type="button"
+                    className="btn-info-inline"
+                    onClick={(e) => openInfoPopup(e, selectedItem, selectedInst.star || 0)}
+                  >
+                    ⓘ Подробнее
+                  </button>
                   <button
                     type="button"
                     className="btn-sell"
@@ -331,20 +628,30 @@ export default function MergeShop({
                 </div>
               ) : (
                 <div className="selected-item-placeholder">
-                  💡 Нажми на предмет, затем на такой же со значком ⚡ для слияния. На Тире 4 ★ и Тире 6 ★ выберешь путь ветки!
+                  💡 Выбери любой предмет, чтобы переставить его в боевой слот или продать. Нажми кружок <strong>i</strong> в углу иконки, чтобы узнать всё про предмет!
                 </div>
               )}
             </div>
 
-            {/* RIGHT: Pure Item Shop + Persistent Escalating Reroll */}
+            {/* RIGHT: Store + Forge Level + Early Gold/Branch Unlocks */}
             <div className="shop-panel right-col">
               <div className="panel-head-row">
                 <div>
-                  <div className="panel-title">🏪 МАГАЗИН ПРЕДМЕТОВ</div>
+                  <div className="panel-title">🏪 МАГАЗИН АРТЕФАКТОВ (КУЗНЯ УР. {forgeLevel})</div>
                   <div className="panel-hint">
-                    Кузня Ур.{forgeLevel} • Открыто веток: {unlockedBranches.length}/6 (прокачка во вкладке «Улучшения»)
+                    Нажми <strong>i</strong> в углу товара, чтобы прочитать что он даёт до покупки!
                   </div>
                 </div>
+                <button
+                  type="button"
+                  className="btn-atlas-small"
+                  onClick={() => {
+                    SFX.click();
+                    onOpenAtlas();
+                  }}
+                >
+                  📖 Древо 168 ({discoveredCount}/168)
+                </button>
               </div>
 
               <div className="offers-grid">
@@ -359,13 +666,20 @@ export default function MergeShop({
                   const item = ITEMS_BY_ID[off.itemId];
                   const canAfford = gold >= off.cost;
                   return (
-                    <button
+                    <div
                       key={i}
-                      type="button"
-                      disabled={!canAfford}
-                      onClick={() => onBuyOffer(i)}
-                      className={`offer-card ${canAfford ? 'affordable' : 'expensive'}`}
+                      onClick={() => canAfford && onBuyOffer(i)}
+                      className={`offer-card ${canAfford ? 'affordable' : 'expensive-card'}`}
                     >
+                      <button
+                        type="button"
+                        className="item-info-btn"
+                        title="Что даёт этот предмет?"
+                        onClick={(e) => openInfoPopup(e, item, 0)}
+                      >
+                        i
+                      </button>
+
                       <div className="offer-top">
                         <img src={getItemIconUrl(item, 0)} alt={item.name} className="offer-icon" />
                         <div className="offer-meta">
@@ -375,8 +689,18 @@ export default function MergeShop({
                       </div>
                       <div className="offer-stats">{item.st1}</div>
                       <div className="offer-sub">{item.st2}</div>
-                      <div className="offer-price">Купить за {off.cost} 🪙</div>
-                    </button>
+                      <button
+                        type="button"
+                        disabled={!canAfford}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onBuyOffer(i);
+                        }}
+                        className="offer-price-btn"
+                      >
+                        Купить за {off.cost} 🪙
+                      </button>
+                    </div>
                   );
                 })}
               </div>
@@ -388,7 +712,7 @@ export default function MergeShop({
                   className="btn-shop-util reroll"
                   onClick={onRerollShop}
                 >
-                  🔄 Обновить за {rerollCost}🪙 (исп. {rerollCount} • дорожает!)
+                  🔄 Обновить за {rerollCost}🪙 (исп. {rerollCount} • цена не сбрасывается!)
                 </button>
 
                 <button
@@ -400,127 +724,62 @@ export default function MergeShop({
                 </button>
               </div>
 
-              <div className="reroll-note">
-                ⚠️ Цена обновления лавки <strong>не сбрасывается между волнами</strong> и растёт с каждым нажатием — крути с умом!
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+              {/* Compact Upgrades Box: Next Attribute (Gold is #2 right at the start!) + Forge */}
+              <div className="compact-upgrades-box">
+                <div className="cub-title">🛠️ ПРОКАЧКА КУЗНИ И ОТКРЫТИЕ ВЕТОК ({unlockedBranches.length}/6):</div>
 
-      {/* ======================================================== */}
-      {/* TAB 2: 🛠️ УЛУЧШЕНИЯ (КУЗНЯ, ОТКРЫТИЕ АТРИБУТОВ, КНИГА)   */}
-      {/* ======================================================== */}
-      {activeTab === 'upgrades' && (
-        <div className="upgrades-tab-grid">
-          {/* Card 1: Forge Level + Tree Atlas */}
-          <div className="shop-panel">
-            <div className="panel-title">🔥 УЛУЧШЕНИЕ КУЗНИ ЛАВКИ (УР. {forgeLevel} / 6)</div>
-            <div className="panel-hint">
-              Повышает тиры предметов, которые напрямую появляются на витрине магазина:
-            </div>
-
-            <div className="forge-info-box">
-              <div>
-                Текущий Ур. {forgeLevel}: <strong>{FORGE_TIER_ODDS[forgeLevel]}</strong>
-              </div>
-              {forgeLevel < 6 ? (
-                <div className="forge-next-line">
-                  Следующий Ур. {forgeLevel + 1}: <span>{FORGE_TIER_ODDS[forgeLevel + 1]}</span>
-                </div>
-              ) : (
-                <div className="forge-next-line">Достигнут максимальный уровень Кузни!</div>
-              )}
-            </div>
-
-            {forgeLevel < 6 && (
-              <button
-                type="button"
-                disabled={gold < forgeUpgradeCost}
-                className="btn-upgrade-big"
-                onClick={() => onUpgradeForge(forgeUpgradeCost)}
-              >
-                🔥 Прокачать Кузню до Ур.{forgeLevel + 1} за {forgeUpgradeCost} 🪙
-              </button>
-            )}
-
-            <div className="panel-title" style={{ marginTop: 10 }}>
-              📖 СПРАВОЧНИК И ХАРАКТЕРИСТИКИ АЛЬТУХИ
-            </div>
-
-            <div className="hero-stats-strip">
-              <span>❤️ ХП: {heroStats.maxHp}</span>
-              <span>💚 Реген: {heroStats.hpRegen}/с</span>
-              <span>🛡️ Броня: {heroStats.armor}</span>
-              <span>⚔️ Физ. урон: {heroStats.physDmg}</span>
-              <span>🔮 Маг. урон: {heroStats.magDmg}</span>
-              <span>💥 Крит: {heroStats.critChance}% (×{heroStats.critMult.toFixed(1)})</span>
-              <span>⚡ Скор. атаки: +{heroStats.atkSpeedPct}%</span>
-              <span>👟 Бег: +{heroStats.moveSpeedPct}%</span>
-              <span>💨 Уворот: {heroStats.evasionPct}%</span>
-              <span>⏱️ Ускор. КД: -{heroStats.cdrPct}%</span>
-              <span>🧛 Вампирик: {heroStats.lifestealPct}%</span>
-              <span>💰 Бонус голды: +{Math.round(heroStats.goldBonusPct)}%</span>
-            </div>
-
-            <button
-              type="button"
-              className="btn-open-atlas-big"
-              onClick={() => {
-                SFX.click();
-                onOpenAtlas();
-              }}
-            >
-              📖 Открыть Полное Древо Всех 6 Веток ({discoveredCount} / 168 шмоток)
-            </button>
-          </div>
-
-          {/* Card 2: Sequential Attribute Unlocks (6 Branches) */}
-          <div className="shop-panel">
-            <div className="panel-title">🌿 ВЕТКИ АТРИБУТОВ ({unlockedBranches.length} / 6 ОТКРЫТО)</div>
-            <div className="panel-hint">
-              Новые атрибуты и боевые слоты падают бесплатно с Боссов волн по очереди — либо следующую ветку можно выкупить досрочно за монеты:
-            </div>
-
-            <div className="branches-upgrade-list">
-              {BRANCHES.map((b) => {
-                const isOpen = unlockedBranches.includes(b.index);
-                const isNext = nextLockedBranch && nextLockedBranch.index === b.index;
-                return (
-                  <div
-                    key={b.index}
-                    className={`branch-upg-row ${isOpen ? 'open' : isNext ? 'next' : 'locked'}`}
-                  >
-                    <div className="bu-emoji">{b.emoji}</div>
-                    <div className="bu-info">
-                      <div className="bu-title">
-                        <span>
-                          Ветка №{b.index + 1}: {b.shortName}
-                        </span>
-                        {isOpen ? (
-                          <span className="bu-tag open">ОТКРЫТО ✓</span>
-                        ) : (
-                          <span className="bu-tag boss">Бесплатно с Босса В.{b.unlockWave}</span>
-                        )}
-                      </div>
-                      <div className="bu-desc">{b.desc}</div>
+                {nextLockedBranch && (
+                  <div className="next-branch-banner">
+                    <div className="nb-text">
+                      <strong>
+                        Следующая ветка: {nextLockedBranch.emoji} {nextLockedBranch.shortName}
+                      </strong>
+                      <span>
+                        Бесплатно с Босса {nextLockedBranch.unlockWave}-й волны (+ боевой слот!)
+                      </span>
                     </div>
-                    {isNext && (
-                      <button
-                        type="button"
-                        disabled={gold < b.unlockEarlyCost}
-                        onClick={() => onEarlyUnlockBranch(b)}
-                        className="btn-early-unlock"
-                      >
-                        Купить ({b.unlockEarlyCost}🪙)
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={gold < nextLockedBranch.unlockEarlyCost}
+                      onClick={() => onEarlyUnlockBranch(nextLockedBranch)}
+                      className="btn-early-unlock"
+                    >
+                      Открыть сейчас ({nextLockedBranch.unlockEarlyCost}🪙)
+                    </button>
                   </div>
-                );
-              })}
+                )}
+
+                {forgeLevel < 6 && (
+                  <div className="next-branch-banner forge-row">
+                    <div className="nb-text">
+                      <strong>
+                        🔥 Кузня Ур.{forgeLevel} ➔ Ур.{forgeLevel + 1}
+                      </strong>
+                      <span>Шансы витрины станут: {FORGE_TIER_ODDS[forgeLevel + 1]}</span>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={gold < forgeUpgradeCost}
+                      onClick={() => onUpgradeForge(forgeUpgradeCost)}
+                      className="btn-early-unlock orange"
+                    >
+                      Улучшить ({forgeUpgradeCost}🪙)
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
+      )}
+
+      {/* Detailed ⓘ Item Info Popup */}
+      {inspectedItem && (
+        <ItemInfoModal
+          item={inspectedItem.item}
+          star={inspectedItem.star}
+          onClose={() => setInspectedItem(null)}
+        />
       )}
     </div>
   );

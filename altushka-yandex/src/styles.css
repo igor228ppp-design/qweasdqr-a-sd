@@ -1941,6 +1941,561 @@ button:disabled {
   margin-top: 2px;
 }
 
+/* v3 Clean Main Hub (ONLY Fight + Runes + Current Inventory), ⓘ Info Button & Super-Visible Merge Pairs */
+.autosave-pill {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tab-merge-count {
+  margin-left: 7px;
+  background: #4ade80;
+  color: #0b0918;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+}
+
+.main-hub-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.main-equip-showcase {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.btn-go-forge {
+  background: linear-gradient(90deg, #4f46e5, #9333ea);
+  border: 1.5px solid #c084fc;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 8px 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.main-equip-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.main-eq-card {
+  position: relative;
+  min-height: 118px;
+  background: #14112a;
+  border: 2px solid #3c3470;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.14s;
+}
+
+.main-eq-card.filled:hover,
+.main-eq-card.empty:hover {
+  border-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.main-eq-card.god {
+  border-color: #fde047;
+  background: radial-gradient(circle at top left, #2f2312 0%, #14112a 85%);
+}
+
+.main-eq-card.empty {
+  align-items: center;
+  text-align: center;
+  border-style: dashed;
+  border-color: #4f46e5;
+  background: rgba(24, 20, 48, 0.6);
+}
+
+.main-eq-card.locked {
+  align-items: center;
+  text-align: center;
+  border-style: dashed;
+  border-color: #29234a;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.meq-empty-plus {
+  font-size: 26px;
+  font-weight: 900;
+  color: #818cf8;
+  line-height: 1;
+}
+
+.meq-lock-ico {
+  font-size: 22px;
+}
+
+.meq-lock-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.meq-lock-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.meq-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 26px;
+}
+
+.meq-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 11px;
+  border: 1.5px solid #fde047;
+  flex-shrink: 0;
+}
+
+.meq-tier {
+  display: inline-block;
+  background: #fde047;
+  color: #110c22;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.meq-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.meq-st1 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #67e8f9;
+}
+
+.meq-st2 {
+  font-size: 11px;
+  color: #fef08a;
+}
+
+/* ⓘ Item Info Button on EVERY item! */
+.item-info-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.92);
+  border: 1.5px solid #e0f2fe;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  font-style: italic;
+  font-family: Georgia, serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s, background 0.12s;
+}
+
+.item-info-btn:hover {
+  transform: scale(1.15);
+  background: #0284c7;
+}
+
+.item-info-btn.big {
+  width: 24px;
+  height: 24px;
+  top: 8px;
+  right: 8px;
+  font-size: 13px;
+}
+
+.item-info-btn.mini {
+  width: 17px;
+  height: 17px;
+  top: -4px;
+  right: -4px;
+  font-size: 10px;
+}
+
+.btn-info-inline {
+  background: rgba(14, 165, 233, 0.24);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+/* SUPER VISIBLE MERGE STRIP & COLOR-CODED PAIR RIBBONS */
+.forge-tab-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.ready-merges-banner {
+  background: linear-gradient(90deg, rgba(16, 48, 36, 0.94), rgba(24, 22, 54, 0.95));
+  border: 2px solid #4ade80;
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 0 24px rgba(74, 222, 128, 0.22);
+}
+
+.rm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rm-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #86efac;
+}
+
+.rm-cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rm-pair-card {
+  background: rgba(15, 12, 30, 0.92);
+  border: 2px solid #4ade80;
+  border-radius: 13px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 235px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.rm-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.rm-visual img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.rm-result {
+  position: relative;
+}
+
+.rm-result img {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #fde047;
+}
+
+.rm-plus,
+.rm-arrow {
+  font-size: 15px;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.rm-fork-badge {
+  background: rgba(250, 204, 21, 0.22);
+  border: 1.5px solid #fde047;
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.rm-names {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.rm-names strong {
+  color: #fde047;
+}
+
+.btn-do-pair-merge {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: #090d16;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.pair-ribbon {
+  position: absolute;
+  bottom: 17px;
+  left: 3px;
+  right: 3px;
+  color: #07110b;
+  font-size: 8.5px;
+  font-weight: 900;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.pair-ribbon.target {
+  background: #4ade80;
+  font-size: 9px;
+}
+
+.inv-slot.dimmed-slot {
+  opacity: 0.36;
+}
+
+.offer-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.offer-card.expensive-card {
+  opacity: 0.68;
+  cursor: default;
+}
+
+.offer-price-btn {
+  margin-top: 2px;
+  width: 100%;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  color: #fde047;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.btn-atlas-small {
+  background: rgba(79, 70, 229, 0.32);
+  border: 1px solid #818cf8;
+  color: #e0e7ff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.compact-upgrades-box {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(13, 10, 26, 0.72);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 13px;
+  padding: 9px 10px;
+}
+
+.cub-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.btn-early-unlock.orange {
+  background: rgba(249, 115, 22, 0.26);
+  border-color: #fb923c;
+  color: #fed7aa;
+}
+
+/* Detailed ⓘ ItemInfoModal */
+.item-info-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #16122e;
+  border: 2px solid #38bdf8;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+}
+
+.iim-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.iim-big-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  border: 2px solid #fde047;
+  flex-shrink: 0;
+}
+
+.iim-title-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.iim-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.iim-tier {
+  background: #fde047;
+  color: #110c22;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.iim-branch {
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid #818cf8;
+  color: #e0e7ff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.iim-stars {
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.iim-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.iim-short {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.iim-section {
+  background: rgba(12, 10, 24, 0.8);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+
+.iim-section.skill-box {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(14, 28, 48, 0.6);
+}
+
+.iim-sec-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+
+.iim-stat-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.iim-skill-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #bae6fd;
+}
+
+.iim-next-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iim-next-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #1c1738;
+  border: 1px solid #4f46e5;
+  border-radius: 10px;
+  padding: 6px 9px;
+}
+
+.iim-next-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+}
+
+.iim-next-chip strong {
+  display: block;
+  font-size: 12.5px;
+  color: #fde047;
+}
+
+.iim-next-chip span {
+  font-size: 11px;
+  color: #67e8f9;
+}
+
 /* Mobile & Portrait Responsiveness for Yandex Games */
 @media (max-width: 880px) {
   .shop-topbar {
@@ -1951,6 +2506,9 @@ button:disabled {
   .shop-columns,
   .upgrades-tab-grid {
     grid-template-columns: 1fr;
+  }
+  .main-equip-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .top-runes-row {
     grid-template-columns: repeat(2, 1fr);
@@ -1965,6 +2523,9 @@ button:disabled {
 }
 
 @media (max-width: 480px) {
+  .main-equip-cards-grid {
+    grid-template-columns: 1fr;
+  }
   .equip-grid,
   .bag-grid {
     grid-template-columns: repeat(3, 1fr);
