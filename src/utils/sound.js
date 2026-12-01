@@ -151,8 +151,7 @@ export function playStreakOrCorrectSound(streak = 1, enabled = true) {
         activeAnnouncerAudio = null;
       }
       const audio = new window.Audio(getIconUrl(soundPath));
-      audio.volume = 0.88;
-      audio.playbackRate = 1.04;
+      audio.volume = 0.9;
       activeAnnouncerAudio = audio;
       audio.play().catch(() => {
         playCorrectChime(streak);

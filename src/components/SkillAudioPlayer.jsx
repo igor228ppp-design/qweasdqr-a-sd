@@ -104,7 +104,7 @@ export default function SkillAudioPlayer({
         const d = audio.duration;
         if (Number.isFinite(d) && d > 0) {
           setDuration(d);
-          const limit = pct >= 100 ? d : Math.min(d, Math.max(0.15, (d * pct) / 100));
+          const limit = pct >= 100 ? d : Math.min(d, Math.max(0.5, (d * pct) / 100));
           const cur = audio.currentTime;
           setProgressPct(Math.min(pct, (cur / d) * 100));
 
@@ -339,7 +339,7 @@ export default function SkillAudioPlayer({
     duration > 0
       ? selectedPct >= 100
         ? duration
-        : Math.min(duration, Math.max(0.15, (duration * selectedPct) / 100))
+        : Math.min(duration, Math.max(0.5, (duration * selectedPct) / 100))
       : null;
 
   return (
