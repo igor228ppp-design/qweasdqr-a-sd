@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181614">
+<title>Мега Суши 73 — доставка суши, роллов и пиццы в Ульяновске</title>
+<meta name="description" content="Мега Суши 73 — вкусное рядом с 2013 года. Роллы, суши, сеты и пицца с доставкой по Ульяновску. Демоверсия сайта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== База ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#221f1b;--muted:#7a7266;--line:#e8e3d8;--dark:#181614;--dark2:#26221c;--accent:#c4704f;--accent-d:#a75a38;--accent-soft:#f4e5dc;--sage:#7c8a6e;--r:18px;--shadow:0 12px 32px rgba(24,22,20,.09)}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{max-width:100%}
+svg text{font-family:'Manrope',system-ui,sans-serif}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;line-height:1.2}
+a{color:var(--accent-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 20px;transition:background .2s,transform .15s,border-color .2s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#b0603f}
+.btn-dark{background:var(--dark);color:#f3ede2}.btn-dark:hover{background:#2c2822}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn-ghost:hover{border-color:var(--accent)}
+.btn-light{background:#f3ede2;color:var(--dark)}.btn-light:hover{background:#fff}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:transparent;border:0;color:inherit;cursor:pointer}
+.icon-btn:hover{background:rgba(122,114,102,.12)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== Шапка ===== */
+.site-head{position:sticky;top:0;z-index:50;background:var(--dark);color:#f3ede2}
+.demo-strip{background:#2a2620;color:#cfc4b2;font-size:12.5px;text-align:center;padding:6px 14px}
+.head-top{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:#b9ac97;padding:8px 0;border-bottom:1px solid #2e2a24}
+.head-top span{display:inline-flex;align-items:center;gap:7px}
+.head-top svg{width:15px;height:15px}
+.head-top a{color:#d9d0c0;text-decoration:none;font-weight:700}
+.head-main{display:flex;align-items:center;gap:22px;padding:11px 0}
+.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}
+.brand-badge{width:47px;height:47px;flex:none}
+.brand-txt b{font-size:16.5px;letter-spacing:.05em;display:block;line-height:1.15}
+.brand-txt i{color:var(--accent);font-style:normal}
+.brand-txt small{color:#b9ac97;font-size:11.5px}
+.main-nav{display:flex;gap:3px;margin-left:auto}
+.main-nav a{color:#d9d0c0;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:10px}
+.main-nav a:hover{background:var(--dark2);color:#fff}
+.main-nav a.active{background:#2e2921;color:#fff}
+.head-cart{position:relative;background:var(--dark2);color:#f3ede2;border-radius:12px;display:flex;gap:9px;align-items:center;padding:10px 16px;border:1px solid #35302a;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px}
+.head-cart:hover{background:#2e2921}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--accent);color:#fff;font-size:11.5px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;font-weight:800}
+.burger{display:none}
+/* ===== Параллакс ===== */
+.px{position:relative;overflow:hidden;background:var(--dark)}
+.px-img{position:absolute;left:0;top:-90px;width:100%;height:calc(100% + 180px);object-fit:cover;will-change:transform}
+.px-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.66),rgba(20,17,14,.46) 55%,rgba(20,17,14,.72))}
+.hero{min-height:560px;display:flex;align-items:center;color:#f6f1e7}
+.hero .container{position:relative;z-index:2;padding-top:72px;padding-bottom:72px;width:100%}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e5b795;background:rgba(24,22,20,.55);border:1px solid rgba(229,183,149,.35);padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:18px 0 12px;color:#fff}
+.hero p{max-width:560px;font-size:17.5px;color:#e9e2d4;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hchip{display:inline-flex;gap:8px;align-items:center;background:rgba(24,22,20,.55);border:1px solid rgba(243,237,226,.18);padding:8px 14px;border-radius:999px;font-size:13.5px;color:#efe9dc}
+.hchip svg{width:16px;height:16px;color:#e5b795}
+.band{color:#f3ede2;text-align:center}
+.band .container{position:relative;z-index:2;padding-top:92px;padding-bottom:92px}
+.band h2{font-size:clamp(28px,4.4vw,44px);color:#fff;margin-bottom:12px}
+.band p{color:#d9d0c0;max-width:520px;margin:0 auto 26px}
+/* ===== Секции ===== */
+.section{padding:62px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-head .sub{color:var(--muted);margin:7px 0 0;font-size:15px;max-width:640px}
+.link-more{font-weight:700;color:var(--accent-d);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.link-more svg{width:17px;height:17px}
+.adv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.adv-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;gap:16px}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-d);display:grid;place-items:center;flex:none}
+.adv-card b{display:block;margin-bottom:4px;font-size:15.5px}
+.adv-card p{font-size:13.5px;color:var(--muted)}
+/* Категории */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s;min-height:122px}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cat .ic{width:42px;height:42px}
+.cat b{font-size:14px;line-height:1.3}
+.cat small{color:var(--muted);font-size:12.5px;margin-top:auto}
+/* Акции */
+.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.promo{border-radius:20px;padding:26px;min-height:216px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.promo h3{font-size:22px}
+.promo p{font-size:14.5px;opacity:.85}
+.promo .btn{margin-top:auto;align-self:flex-start;position:relative;z-index:2}
+.promo-dark{background:var(--dark);color:#f3ede2}
+.promo-dark h3{color:#fff}
+.promo-photo{color:#fff}
+.promo-photo .px-img{top:-40px;height:calc(100% + 80px)}
+.promo-photo .px-shade{background:linear-gradient(100deg,rgba(20,17,14,.82) 30%,rgba(20,17,14,.35))}
+.promo-photo h3,.promo-photo p{position:relative;z-index:2}
+.promo-empty{border:1.5px dashed #d8d0c0;color:var(--muted)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);position:relative;z-index:2}
+.promo-dark .tag{color:#e5b795}
+/* ===== Карточки товаров ===== */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:var(--shadow)}
+.card.clickable{cursor:pointer}
+.card.clickable:hover{transform:translateY(-3px)}
+.card-img{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#e9e2d4,#d9cdb9)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;top:10px;right:10px;background:rgba(24,22,20,.74);color:#f3ede2;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:15.5px;line-height:1.3}
+.meta{font-size:12.5px;color:var(--muted)}
+.comp{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.price{font-weight:800;font-size:16.5px;white-space:nowrap}
+/* ===== Страницы ===== */
+.page-head{padding:38px 0 6px}
+.crumbs{font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent-d)}
+.page-head h1{font-size:clamp(30px,4vw,44px);margin:10px 0 6px}
+.page-head .sub{color:var(--muted);font-size:15px}
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);border:1px solid #ecd6c8;color:#7c4a2d;border-radius:14px;padding:12px 16px;font-size:13.5px;margin:20px 0 26px}
+.demo-note svg{width:18px;height:18px;margin-top:2px}
+.stub{background:var(--surface);border:1.5px dashed var(--line);border-radius:20px;padding:58px 24px;text-align:center;color:var(--muted)}
+.stub .ic{margin:0 auto 16px;width:56px;height:56px}
+.stub h3{color:var(--ink);margin-bottom:8px}
+.stub p{max-width:420px;margin:0 auto 22px;font-size:14.5px}
+.stub-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.deliv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;gap:16px}
+.info-card b{display:block;margin-bottom:4px;font-size:16px}
+.info-card p{font-size:14px;color:var(--muted)}
+.info-card a.big{font-size:24px;font-weight:800;color:var(--ink);text-decoration:none}
+.about{display:flex;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px}
+.about-badge{width:150px;height:150px;flex:none}
+.about h2{font-size:26px;margin-bottom:10px}
+.about p{color:var(--muted);font-size:15px;max-width:640px}
+.about-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.achip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+/* ===== Подвал ===== */
+.site-foot{background:var(--dark);color:#b9ac97;margin-top:44px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding:46px 0 30px}
+.foot-brand{display:flex;gap:16px;align-items:flex-start}
+.foot-brand svg{width:84px;height:84px;flex:none}
+.foot-brand b{color:#f3ede2;font-size:16px;letter-spacing:.05em;display:block}
+.foot-brand p{font-size:13px;margin-top:6px;max-width:260px}
+.site-foot h4{color:#f3ede2;font-size:12.5px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.foot-links{display:flex;flex-direction:column;gap:9px}
+.foot-links a{color:#d9d0c0;text-decoration:none;font-size:14px}
+.foot-links a:hover{color:#fff}
+.foot-links span{font-size:14px}
+.foot-bottom{border-top:1px solid #2e2a24;padding:18px 0;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* ===== Панели (меню, корзина) ===== */
+.scrim{position:fixed;inset:0;background:rgba(20,17,14,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--bg);z-index:90;transform:translateX(103%);transition:transform .32s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.22)}
+.drawer.open{transform:none}
+.drawer-left{left:0;right:auto;transform:translateX(-103%);width:min(330px,88%);background:var(--dark);color:#f3ede2;box-shadow:20px 0 60px rgba(0,0,0,.22)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:18px}
+.drawer-left .drawer-head{border-color:#2e2a24}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 20px 16px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 20px;background:var(--surface)}
+.link-del{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+.mnav{display:flex;flex-direction:column;padding:10px}
+.mnav a{color:#e9e2d4;text-decoration:none;font-weight:700;font-size:17px;padding:13px 14px;border-radius:12px}
+.mnav a:hover,.mnav a.active{background:var(--dark2)}
+.mnav-foot{padding:16px 24px;border-top:1px solid #2e2a24;margin-top:auto}
+.mnav-foot a{color:#fff;font-size:20px;font-weight:800;text-decoration:none;display:block}
+.mnav-foot small{color:#b9ac97;font-size:13px}
+/* Корзина */
+.ci{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.ci-img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none;background:#e9e2d4}
+.ci-info{flex:1;min-width:0}
+.ci-info h4{font-size:14px;line-height:1.3}
+.ci-info .meta{margin:2px 0 8px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.qty button{width:30px;height:30px;background:none;border:0;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.qty button svg{width:14px;height:14px}
+.qty b{min-width:26px;text-align:center;font-size:14px}
+.ci-right{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ci-sum{font-weight:800;font-size:14.5px;white-space:nowrap}
+.freebar{margin-bottom:12px}
+.freebar p{font-size:13px;margin-bottom:7px;color:var(--muted)}
+.freebar b{color:var(--accent-d)}
+.freebar .ok{color:var(--sage);font-weight:700}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--sage);border-radius:3px;transition:width .3s}
+.totals{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:4px 0}
+.totals.big{color:var(--ink);font-weight:800;font-size:18px;margin:8px 0 12px}
+.cart-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.empty{text-align:center;padding:52px 10px;color:var(--muted)}
+.empty svg{width:46px;height:46px;margin-bottom:14px;color:#c9c1b2}
+.empty h3{color:var(--ink);margin-bottom:6px}
+.empty p{font-size:14px;margin-bottom:20px}
+/* ===== Модальное окно ===== */
+.modal-scrim{position:fixed;inset:0;background:rgba(20,17,14,.55);z-index:100;display:grid;place-items:center;padding:18px;overflow-y:auto}
+.modal{background:var(--bg);border-radius:20px;max-width:432px;width:100%;max-height:min(88vh,760px);overflow-y:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .26s cubic-bezier(.2,.7,.3,1.05)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.m-img{position:relative;aspect-ratio:16/9;background:#e9e2d4}
+.m-img img{width:100%;height:100%;object-fit:cover;display:block}
+.m-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:12px;border:0;background:rgba(24,22,20,.66);color:#fff;display:grid;place-items:center;cursor:pointer}
+.m-close:hover{background:rgba(24,22,20,.85)}
+.m-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:15px}
+.m-body h3{font-size:20px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes label{border:1.5px solid var(--line);border-radius:12px;padding:9px;text-align:center;cursor:pointer;font-weight:700;font-size:14px;background:var(--surface);transition:.15s}
+.sizes label small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.sizes input:checked+label{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+.sizes input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.m-sec h4{margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.m-sec p{font-size:14.5px}
+.kbju{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kbju-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.kbju-grid b{display:block;font-size:17px}
+.kbju-grid span{font-size:11.5px;color:var(--muted)}
+.kbju-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.m-foot .price{font-size:21px}
+.m-demo{padding:26px 24px 24px;text-align:center}
+.m-demo .ic{margin:0 auto 14px;width:54px;height:54px}
+.m-demo h3{margin-bottom:8px}
+.m-demo p{font-size:14px;color:var(--muted);margin-bottom:18px}
+.m-demo .btn{margin-bottom:8px}
+/* ===== Тосты и мобильная корзина ===== */
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--dark);color:#f3ede2;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .25s;display:flex;gap:9px;align-items:center;max-width:92vw}
+.toast svg{color:#9fb08a;width:17px;height:17px}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.mcart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--dark);color:#f3ede2;border-radius:16px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 16px 40px rgba(0,0,0,.32);cursor:pointer;border:0;font:inherit;text-align:left}
+.mcart b{font-size:14.5px;display:block}
+.mcart small{color:#b9ac97;font-size:12px}
+.mcart-sum{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;white-space:nowrap}
+/* ===== Анимации появления ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+/* ===== Адаптив ===== */
+@media (max-width:1024px){
+.cats{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(3,1fr)}
+.deliv{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+.main-nav,.head-top{display:none}
+.burger{display:grid}
+.head-main{gap:12px}
+.head-cart{margin-left:auto}
+.head-cart span{display:none}
+.head-cart{padding:10px 13px}
+}
+@media (max-width:900px){
+.promos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.promo{min-width:300px;scroll-snap-align:start}
+.adv{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr 1fr}
+.foot-brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+.section{padding:46px 0}
+.cats{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:520px}
+.about{flex-direction:column;text-align:center;padding:28px 22px}
+.about-chips{justify-content:center}
+.info-grid{grid-template-columns:1fr}
+body.has-items:not(.panel-open) .mcart{display:flex}
+body.has-items .toasts{bottom:86px}
+.sec-head{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (max-width:520px){
+.cats{grid-template-columns:repeat(2,1fr)}
+.deliv{grid-template-columns:1fr}
+.card .btn-sm span{display:none}
+.card .btn-sm{padding:9px 11px}
+.brand-txt small{display:none}
+.foot-grid{grid-template-columns:1fr}
+.hero-cta .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none}
+.px-img{transform:none!important}
+*{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG-спрайт: логотип (перерисовка аватарки) и иконки ===== -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="logoBadge" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="58" fill="#181614"/>
+<circle cx="60" cy="60" r="56.5" fill="none" stroke="#3a352f" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="49" fill="none" stroke="#57503f" stroke-width=".8" opacity=".8"/>
+<path id="arcT" d="M 18 62 A 42 42 0 0 1 102 62" fill="none"/>
+<path id="arcB" d="M 15 60 A 45 45 0 0 0 105 60" fill="none"/>
+<text font-size="12" font-weight="800" letter-spacing="2.2" fill="#f3ede2"><textPath href="#arcT" startOffset="50%" text-anchor="middle">МЕГА СУШИ</textPath></text>
+<text font-size="7.6" font-weight="600" letter-spacing="1.1" fill="#b9ac97"><textPath href="#arcB" startOffset="50%" text-anchor="middle">ВКУСНОЕ РЯДОМ · С 2013</textPath></text>
+<g><circle cx="78" cy="49" r="12.5" fill="#20241c"/><circle cx="78" cy="49" r="9.5" fill="#f3ede2"/><circle cx="78" cy="49" r="4.2" fill="#c4704f"/><circle cx="74.5" cy="45.5" r="1.4" fill="#7c8a6e"/></g>
+<g><ellipse cx="46" cy="58" rx="17" ry="8.5" fill="#f3ede2"/><path d="M30 54c0-5 7-8.5 16-8.5S62 49 62 54c0 2.5-2 4-4.5 4h-23C32 58 30 56.5 30 54z" fill="#cf7a52"/><path d="M36 50c4-1.5 12-1.5 16 0M38 54c4-1.5 8-1.5 12 0" stroke="#e9b28f" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="42" y="44.5" width="8" height="16" rx="1.5" fill="#20241c" opacity=".9"/></g>
+<text x="60" y="84" font-size="15" font-weight="800" fill="#c4704f" text-anchor="middle" letter-spacing="1">73</text>
+</symbol>
+</svg>
+
+<!-- ===== Шапка ===== -->
+<header class="site-head">
+<div class="demo-strip">Демоверсия для согласования · товары и корзина работают, оформление заказа будет подключено позже</div>
+<div class="container">
+<div class="head-top">
+<span id="htAddr"></span>
+<span id="htHours"></span>
+<a href="tel:+79510973873" id="htPhone"></a>
+</div>
+<div class="head-main">
+<button class="icon-btn burger" data-action="menu-open" aria-label="Открыть меню" id="burgerBtn"></button>
+<a href="#/" class="brand" aria-label="Мега Суши 73 — на главную">
+<svg class="brand-badge"><use href="#logoBadge"/></svg>
+<span class="brand-txt"><b>МЕГА СУШИ <i>73</i></b><small>Вкусное рядом · с 2013</small></span>
+</a>
+<nav class="main-nav" aria-label="Основная навигация">
+<a href="#/">Меню</a><a href="#/catalog/pitstsa">Пицца</a><a href="#/catalog/sety">Сеты</a><a href="#/aktsii">Акции</a><a href="#/dostavka">Доставка</a><a href="#/kontakty">Контакты</a>
+</nav>
+<button class="head-cart" data-action="cart-open" aria-label="Открыть корзину" id="headCartBtn"></button>
+</div>
+</div>
+</header>
+
+<!-- Сюда рендерятся страницы -->
+<main id="app"></main>
+
+<!-- ===== Подвал ===== -->
+<footer class="site-foot">
+<div class="container">
+<div class="foot-grid">
+<div class="foot-brand">
+<svg><use href="#logoBadge"/></svg>
+<div><b>МЕГА СУШИ 73</b><p>Вкусное рядом. Готовим и доставляем в Ульяновске с 2013 года.</p></div>
+</div>
+<div>
+<h4>Меню</h4>
+<div class="foot-links">
+<a href="#/catalog/pitstsa">Пицца</a><a href="#/catalog/sety">Сеты</a><a href="#/catalog/rimskaya-pitstsa">Римская пицца</a><a href="#/aktsii">Акции</a>
+</div>
+</div>
+<div>
+<h4>Информация</h4>
+<div class="foot-links">
+<a href="#/dostavka">Доставка</a><a href="#/kontakty">Контакты</a><a href="tel:+79510973873">+7 (951) 097-38-73</a><span>Ульяновск, ул. Водопроводная, 4</span><span>Ежедневно 10:00–23:00</span>
+</div>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2013–2026 «Мега Суши 73» · Ульяновск</span>
+<span>Демоверсия. Фото товаров — временные, будут заменены фирменными.</span>
+</div>
+</div>
+</footer>
+
+<!-- ===== Панели и модальные окна ===== -->
+<div class="scrim" id="scrim" data-action="panels-close"></div>
+
+<aside class="drawer drawer-left" id="menuDrawer" aria-label="Меню сайта">
+<div class="drawer-head"><h3>Меню</h3><button class="icon-btn" data-action="panels-close" aria-label="Закрыть меню" id="menuCloseBtn"></button></div>
+<nav class="mnav">
+<a href="#/" data-action="panels-close">Главная</a>
+<a href="#/catalog/pitstsa" data-action="panels-close">Пицца</a>
+<a href="#/catalog/sety" data-action="panels-close">Сеты</a>
+<a href="#/catalog/rimskaya-pitstsa" data-action="panels-close">Римская пицца</a>
+<a href="#/aktsii" data-action="panels-close">Акции</a>
+<a href="#/dostavka" data-action="panels-close">Доставка</a>
+<a href="#/kontakty" data-action="panels-close">Контакты</a>
+</nav>
+<div class="mnav-foot"><a href="tel:+79510973873">97-38-73</a><small>Ежедневно с 10:00 до 23:00</small></div>
+</aside>
+
+<aside class="drawer" id="cartDrawer" aria-label="Корзина">
+<div class="drawer-head">
+<h3>Корзина <span id="cartCount" style="color:var(--muted);font-weight:600;font-size:14px"></span></h3>
+<div style="display:flex;gap:4px;align-items:center">
+<button class="link-del" data-action="clear" id="clearBtn" hidden>Очистить</button>
+<button class="icon-btn" data-action="panels-close" aria-label="Закрыть корзину" id="cartCloseBtn"></button>
+</div>
+</div>
+<div class="drawer-body" id="cartBody"></div>
+<div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="mcart" data-action="cart-open" id="mcart"></button>
+<noscript><div style="padding:30px;text-align:center">Для работы демоверсии включите JavaScript.</div></noscript>
+
+<script>
+/* =========================================================
+   МЕГА СУШИ 73 — демоверсия. Данные взяты с mega-sushi-73.ru
+   ========================================================= */
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const plural=n=>{const a=n%10,b=n%100;if(a===1&&b!==11)return'товар';if(a>=2&&a<=4&&(b<12||b>14))return'товара';return'товаров'};
+const FREE_FROM=700; /* бесплатная доставка от 700 ₽ — действующее условие, не меняем */
+const PIZZA_PRICE={25:1049,30:1449};
+
+/* ----- Иконки ----- */
+const ICONS={
+cart:'<path d="M3 4h2l2.3 12.3a1 1 0 0 0 1 .7h9.4a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/>',
+phone:'<path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.2 2 2 0 0 1 4.1 1h2a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.1 9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+burger:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+box:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+pizza:'<path d="M12 22 2.5 4.5C8 1.8 16 1.8 21.5 4.5L12 22z"/><path d="M4.5 8c4.5-2 10.5-2 15 0"/><circle cx="10" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>',
+roll:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+sushi:'<rect x="4" y="12" width="16" height="6" rx="3"/><path d="M5 12c0-3 3-5 7-5s7 2 7 5"/>',
+flame:'<path d="M12 3s5 4.5 5 9.5a5 5 0 0 1-10 0C7 10 8.5 8 9.5 6.5c.5 2 1.5 3 2.5 3.5-.5-3 0-5 0-7z"/>',
+bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M7 21h10"/>',
+sandwich:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M3 12h18"/>',
+wrap:'<path d="M12 21c-5 0-9-4-9-9L12 3l9 9c0 5-4 9-9 9z"/><path d="M7.5 12.5c1.5 1.5 7.5 1.5 9 0"/>',
+soup:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M9 3c0 2 1 2 1 4M15 3c0 2 1 2 1 4"/>',
+leaf:'<path d="M19 3h-4C8 3 4 8 4 14c0 3 2 5 5 5 6 0 10-5 10-12V3z"/><path d="M5 19C7 13 11 8 17 5"/>',
+cup:'<path d="M6 3h12l-1.6 18H7.6L6 3z"/><path d="M6.6 9h10.8"/>',
+set:'<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><circle cx="12" cy="8" r="4"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/>'
+};
+const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+
+/* ----- Фото (временные плейсхолдеры; при недоступности — аккуратная SVG-заглушка) ----- */
+const IMGS={
+ hero:'assets/set.jpg', band:'assets/pizza.jpg',
+ pz:['assets/pizza-ham.jpg',null,null,'assets/pizza-country.jpg','assets/pizza-mexican.jpg','assets/pizza-burger.jpg','assets/pizza-hawaii.jpg','assets/pizza-diablo.jpg','assets/pizza-assorti.png','assets/pizza-julienne.jpg','assets/pizza-meat.jpg','assets/pizza.jpg'],
+ sushi:'assets/philadelphia.png',rolls:'assets/rolls.jpg',set:'assets/set.jpg',wrap:'assets/rolls.jpg',soup:'assets/soup.jpg',salad:'assets/salad.jpg',wok:'assets/noodles.jpg'
+};
+const FALLBACK=t=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2a2622'/><stop offset='1' stop-color='#4a3a2e'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><circle cx='400' cy='265' r='88' fill='#20241c'/><circle cx='400' cy='265' r='66' fill='#f3ede2'/><circle cx='400' cy='265' r='28' fill='#c4704f'/><text x='400' y='430' font-family='Arial' font-size='28' fill='#f3ede2' text-anchor='middle'>${t}</text><text x='400' y='465' font-family='Arial' font-size='16' fill='#b9ac97' text-anchor='middle'>фото будет заменено</text></svg>`);
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.dataset.fb){t.dataset.fb='1';t.src=FALLBACK(t.dataset.ph||'Мега Суши 73');}},true);
+
+/* ----- Товары: пицца (все 12 с действующего сайта) ----- */
+const PIZZA=[
+['Ветчина и сыр','1 кг','Два вида сыра, ветчина, помидоры, маринованные огурцы, болгарский перец, фирменный соус лечо'],
+['ШашлычОк с Курицей','1 кг','Куриный шашлык, помидоры, болгарский перец, фирменный соус на основе демигласа, два вида сыра, зелень'],
+['ШашлычОк со Свининой','1 кг','Свиной шашлык, помидоры, болгарский перец, фирменный соус на основе демигласа, два вида сыра, зелень'],
+['Деревенская','1 кг','Копчёная куриная грудка, копчёные колбаски, свежий помидор, грибы, чесночный соус, соус барбекю, болгарский перец, зелень, два вида сыра'],
+['Мексиканская','1 кг','Два вида сыра, фарш свинина-говядина, болгарский перец, помидоры, острый перец чили, кукуруза, соус сальса'],
+['Бургер',null,'Соус бургер, фарш домашний, маринованные огурцы, красный лук, два вида сыра, томаты, кунжут'],
+['Гавайская',null,'Ананас консервированный, куриная грудка, два вида сыра, томатный соус, томаты'],
+['Эль-диябло',null,'Ранч соус, ветчина, колбаски пепперони, два вида сыра, острый соус, фарш домашний, перец чили'],
+['Ассорти',null,'Ветчина, помидоры, куриная грудка, соус ранч, болгарский перец, маринованные огурцы, два вида сыра, томатный соус'],
+['Жульенн',null,'Соус сырный, куриное филе, два вида сыра, соус жульен, свежие шампиньоны'],
+['Мясная',null,'Соус гриль, ветчина, два вида сыра, фарш домашний, колбаска пепперони, томатный соус'],
+['Цезарь с курицей',null,'Соус цезарь, куриная грудка, два вида сыра, томаты, бекон, салат, гренки']
+].map((p,i)=>({id:'pz'+(i+1),name:'Пицца '+p[0],cat:'pitstsa',price:PIZZA_PRICE[25],weight:p[1],comp:p[2],img:IMGS.pz[i]||FALLBACK('Фото пока нет'),demo:i<3}));
+
+/* ----- Остальные товары-примеры (реальные позиции и цены) ----- */
+const OTHER=[
+{id:'sd1',name:'Суши Сэндвич с Лососем',cat:'roll-dogi',price:419,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rd1',name:'Хрустящий ролл дог с Курицей',cat:'roll-dogi',price:450,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'sh1',name:'Шаверма с курицей Темпура',cat:'shaurma',price:310,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'tr1',name:'Три моря',cat:'sushi-gunkany',price:499,weight:'0.48 кг',comp:'Лосось, креветка тигровая, сыр сливочный, огурец, сухари, соус унаги, кунжут',img:FALLBACK('Фото пока нет')},
+{id:'ph1',name:'Филадельфия с огурцом',cat:'sushi-gunkany',price:489,weight:'300 г',comp:null,img:'assets/philadelphia.png'},
+{id:'zk1',name:'Запечённый ролл Катана',cat:'zapechennye-rolly',price:389,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'st1',name:'Королевский сет',cat:'sety',price:1949,weight:'2.1 кг',comp:'Чикен ролл, краб темпура, техас, тейсти ролл, вегас, бекон темпура',img:'assets/royal.jpg'},
+{id:'st2',name:'Сет Все включено',cat:'sety',price:1849,weight:'2 кг',comp:'Бекон темпура, нежный лосось, три самурая, ролл с копчёной курицей, запечённый острый краб, тейсти ролл',img:'assets/set-vse.jpg'},
+{id:'st3',name:'Сет Темпурный микс',cat:'sety',price:1499,weight:'1.5 кг',comp:'Калифорния темпура, бекон темпура, темпурный с курицей, лосось темпура',img:'assets/set-tempura.jpg'},
+{id:'st4',name:'Сет Тануки',cat:'sety',price:729,weight:'0.51 кг',comp:'Мажор гриль, мидия хот',img:FALLBACK('Фото пока нет')},
+{id:'st5',name:'Сет Бинго',cat:'sety',price:1129,weight:'0.76 кг',comp:'Мидийный, такуан маки, классика с лососем',img:FALLBACK('Фото пока нет')},
+{id:'st6',name:'Для друзей',cat:'sety',price:1249,weight:'0.78 кг',comp:'Филадельфия с огурцом, унаги хот, Осака',img:FALLBACK('Фото пока нет')},
+{id:'st7',name:'Сет Филадельфия',cat:'sety',price:2100,weight:'1.2 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'st8',name:'Сет Выгодный',cat:'sety',price:1379,weight:'1.1 кг',comp:'Филадельфия с огурцом, сытный, классика мидия с сыром, дуэт',img:FALLBACK('Фото пока нет')},
+{id:'rm1',name:'Копчёный ранч',cat:'rimskaya-pitstsa',price:609,weight:'0.45 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm2',name:'Маргарита',cat:'rimskaya-pitstsa',price:479,weight:'0.36 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm3',name:'Грибная',cat:'rimskaya-pitstsa',price:529,weight:'0.38 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm4',name:'Ветчина в сыре',cat:'rimskaya-pitstsa',price:539,weight:'0.36 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm5',name:'Пепперони классик',cat:'rimskaya-pitstsa',price:549,weight:'0.35 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm6',name:'Колизей',cat:'rimskaya-pitstsa',price:649,weight:'0.375 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm7',name:'Мясная',cat:'rimskaya-pitstsa',price:649,weight:'0.45 кг',comp:null,img:FALLBACK('Фото пока нет')},
+{id:'rm8',name:'Пицца четыре сыра',cat:'rimskaya-pitstsa',price:649,weight:'0.35 кг',comp:null,img:FALLBACK('Фото пока нет')}
+];
+const PRODUCTS={};[...PIZZA,...OTHER].forEach(p=>PRODUCTS[p.id]=p);
+const byCat=c=>[...PIZZA,...OTHER].filter(p=>p.cat===c);
+
+/* ----- Категории (как на действующем сайте) ----- */
+const CATS=[
+{slug:'sety',name:'Сеты',icon:'set',count:35},
+{slug:'pitstsa',name:'Пицца',icon:'pizza',count:12},
+{slug:'rimskaya-pitstsa',name:'Римская пицца',icon:'pizza',count:23},
+{slug:'sushi-gunkany',name:'Суши / гунканы',icon:'sushi'},
+{slug:'zapechennye-rolly',name:'Запечённые роллы',icon:'flame'},
+{slug:'tempurnye-rolly',name:'Темпурные роллы',icon:'roll'},
+{slug:'roll-dogi',name:'Ролл доги и суши сэндвичи',icon:'sandwich'},
+{slug:'wok',name:'Wok',icon:'bowl'},
+{slug:'shaurma',name:'Шаурма',icon:'wrap'},
+{slug:'supy',name:'Супы',icon:'soup'},
+{slug:'zakuski-salaty',name:'Закуски и салаты',icon:'leaf'},
+{slug:'tyahon',name:'Тяхон',icon:'bowl'},
+{slug:'postnoe-menyu',name:'Постное меню',icon:'leaf'},
+{slug:'napitki',name:'Напитки',icon:'cup'}
+];
+const POPULAR=['sd1','rd1','tr1','sh1','st1','st2','st3','rm1'].map(id=>PRODUCTS[id]);
+
+/* =========================================================
+   Компоненты
+   ========================================================= */
+function card(p){
+const isPz=p.cat==='pitstsa',openable=isPz&&p.demo;
+return `<article class="card reveal ${openable?'clickable':''}" ${openable?`data-action="open-pizza" data-id="${p.id}" role="button" tabindex="0" aria-label="Открыть карточку: ${p.name}"`:''}>
+<div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy" data-ph="${p.name}">${openable?'<span class="chip">Подробнее</span>':''}</div>
+<div class="card-body">
+<h3>${p.name}</h3>
+<div class="meta">${[p.weight,isPz?'25 / 30 см':null].filter(Boolean).join(' · ')||'&nbsp;'}</div>
+${p.comp?`<p class="comp">${p.comp}</p>`:''}
+<div class="card-foot"><div class="price">${isPz?'от ':''}${fmt(p.price)}</div>
+<button class="btn btn-accent btn-sm" data-action="add" data-id="${p.id}" aria-label="Добавить ${p.name} в корзину">${icon('plus')}<span>В корзину</span></button></div>
+</div></article>`;
+}
+const grid=items=>`<div class="grid">${items.map(card).join('')}</div>`;
+const pizzaGrid=()=>grid(PIZZA);
+
+function promoGrid(){
+return `<div class="promos">
+<div class="promo promo-dark reveal"><span class="tag">Действующие условия</span><h3>Доставка — 0 ₽</h3><p>При заказе от ${fmt(FREE_FROM)} по Ульяновску. Условия сохранены без изменений.</p><a class="btn btn-light btn-sm" href="#/dostavka">Условия доставки</a></div>
+<div class="promo promo-photo px reveal" data-px="26"><img class="px-img" src="${IMGS.band}" alt="" loading="lazy" data-ph="Пицца"><div class="px-shade"></div><span class="tag">Пицца</span><h3>Два размера</h3><p>25 см — 1 049 ₽ · 30 см — 1 449 ₽. Размер выбирается в карточке товара.</p><a class="btn btn-accent btn-sm" href="#/catalog/pitstsa">Выбрать пиццу</a></div>
+<div class="promo promo-empty reveal"><span class="tag">Демо</span><h3>Место для вашей акции</h3><p>Оформление блока готово — контент подключим из действующих акций.</p></div>
+</div>`;
+}
+function deliveryCards(){
+return `<div class="deliv">
+<div class="adv-card reveal"><div class="ic">${icon('pin')}</div><div><b>По Ульяновску</b><p>Доставка на дом и в офис</p></div></div>
+<div class="adv-card reveal"><div class="ic">${icon('wallet')}</div><div><b>Бесплатно от ${fmt(FREE_FROM)}</b><p>Действующее условие, без изменений</p></div></div>
+<div class="adv-card reveal"><div class="ic">${icon('clock')}</div><div><b>10:00–23:00</b><p>Приём заказов ежедневно</p></div></div>
+<div class="adv-card reveal"><div class="ic">${icon('box')}</div><div><b>Самовывоз</b><p>ул. Водопроводная, 4</p></div></div>
+</div>`;
+}
+
+/* =========================================================
+   Страницы (все переходы — внутри нового сайта)
+   ========================================================= */
+function homeView(){
+return `
+<section class="px hero" data-px="70">
+<img class="px-img" src="${IMGS.hero}" alt="" fetchpriority="high" data-ph="Мега Суши 73">
+<div class="px-shade"></div>
+<div class="container">
+<span class="eyebrow">Ульяновск · с 2013 года</span>
+<h1>Мега Суши 73</h1>
+<p>Вкусное рядом. Роллы, суши, сеты и пицца — готовим после заказа и доставляем по Ульяновску.</p>
+<div class="hero-cta">
+<button class="btn btn-accent" data-action="scroll" data-to="cats">Смотреть меню</button>
+<a class="btn btn-light" href="#/catalog/pitstsa">${icon('pizza')} Пицца</a>
+</div>
+<div class="hero-chips">
+<span class="hchip">${icon('clock')} 10:00–23:00</span>
+<span class="hchip">${icon('wallet')} Доставка 0 ₽ от ${fmt(FREE_FROM)}</span>
+<a class="hchip" href="tel:+79510973873" style="text-decoration:none;color:inherit">${icon('phone')} 97-38-73</a>
+</div>
+</div>
+</section>
+
+<section class="section" style="padding-bottom:0"><div class="container">
+<div class="adv">
+<div class="adv-card reveal"><div class="ic">${icon('check')}</div><div><b>Свежее и честное</b><p>Повара тщательно отбирают продукты и следят за качеством на каждом этапе.</p></div></div>
+<div class="adv-card reveal"><div class="ic">${icon('box')}</div><div><b>Доставка по городу</b><p>Бесплатно при заказе от ${fmt(FREE_FROM)}. Условия — как на действующем сайте.</p></div></div>
+<div class="adv-card reveal"><div class="ic">${icon('pin')}</div><div><b>Самовывоз</b><p>ул. Водопроводная, 4 — заберите заказ по пути домой или в офис.</p></div></div>
+</div>
+</div></section>
+
+<section class="section" id="cats"><div class="container">
+<div class="sec-head reveal"><div><h2>Категории меню</h2><p class="sub">Все разделы открываются здесь, на новом сайте</p></div></div>
+<div class="cats">${CATS.map(c=>`<a class="cat reveal" href="#/catalog/${c.slug}"><span class="ic">${icon(c.icon)}</span><b>${c.name}</b><small>${c.count?c.count+' позиций':'раздел меню'}</small></a>`).join('')}</div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Акции</h2><p class="sub">Спокойный блок без кричащих баннеров</p></div><a class="link-more" href="#/aktsii">Все акции ${icon('arrow')}</a></div>
+${promoGrid()}
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Популярное</h2><p class="sub">Реальные позиции и цены из действующего меню — для демонстрации корзины</p></div></div>
+${grid(POPULAR)}
+</div></section>
+
+<section class="px band" data-px="60">
+<img class="px-img" src="${IMGS.band}" alt="" loading="lazy" data-ph="Вкусное рядом">
+<div class="px-shade"></div>
+<div class="container">
+<h2 class="reveal">Вкусное рядом — с 2013 года</h2>
+<p class="reveal">Суши, роллы, горячие сеты и римская пицца. Заберите заказ на Водопроводной, 4 или закажите доставку.</p>
+<a class="btn btn-accent reveal" href="#/catalog/sety">Смотреть сеты</a>
+</div>
+</section>
+
+<section class="section" id="pizza-home"><div class="container">
+<div class="sec-head reveal"><div><h2>Пицца</h2><p class="sub">Все 12 пицц из действующего меню · 25 и 30 см. В демоверсии первые три карточки открываются окном: вес, состав и КБЖУ.</p></div><a class="link-more" href="#/catalog/pitstsa">Раздел пиццы ${icon('arrow')}</a></div>
+${pizzaGrid()}
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Доставка</h2><p class="sub">Условия и стоимость не менялись</p></div><a class="link-more" href="#/dostavka">Подробнее ${icon('arrow')}</a></div>
+${deliveryCards()}
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+<div class="about reveal">
+<svg class="about-badge"><use href="#logoBadge"/></svg>
+<div><h2>О доставке</h2><p>«Мега Суши 73» работает в Ульяновске с 2013 года. Роллы, суши, сеты, пицца, wok и не только — на дом, в офис или самовывозом. Логотип перерисован в векторе по оригинальной аватарке: чёрная основа, суши, название, слоган и год основания сохранены.</p>
+<div class="about-chips"><span class="achip">с 2013 года</span><span class="achip">Водопроводная, 4</span><span class="achip">10:00–23:00</span><span class="achip">Вкусное рядом</span></div></div>
+</div>
+</div></section>`;
+}
+
+function categoryView(slug){
+const c=CATS.find(x=>x.slug===slug);
+if(!c)return stubView('Раздел не найден','Возможно, ссылка устарела.');
+const items=byCat(slug);
+const head=`<div class="page-head"><div class="container">
+<div class="crumbs"><a href="#/">Меню</a> / ${c.name}</div>
+<h1>${c.name}</h1>
+<p class="sub">${c.count?'В действующем меню: '+c.count+' позиций':''}</p>
+</div></div>`;
+if(!items.length)return head+`<section class="section" style="padding-top:14px"><div class="container">${stubInner(c.name)}</div></section>`;
+const note=slug==='pitstsa'
+?`Все 12 пицц с действующего сайта. Первые три карточки открываются окном — вес, состав и блок КБЖУ (данные появятся позже).`
+:`Демоверсия: показаны ${items.length} из ${c.count||items.length} позиций. Остальные товары подключим позже.`;
+return head+`<section class="section" style="padding-top:14px"><div class="container">
+<div class="demo-note">${icon('info')}<span>${note}</span></div>
+${slug==='pitstsa'?pizzaGrid():grid(items)}
+</div></section>`;
+}
+function stubInner(name){
+return `<div class="stub reveal"><div class="ic">${icon('box')}</div><h3>Раздел наполняется</h3><p>«${name}» есть в действующем меню. В демоверсии товары этого раздела ещё не перенесены — вы остаётесь на новом сайте.</p><div class="stub-btns"><a class="btn btn-accent" href="#/catalog/pitstsa">Открыть пиццу</a><a class="btn btn-ghost" href="#/">На главную</a></div></div>`;
+}
+function stubView(t,p){
+return `<div class="page-head"><div class="container"><h1>${t}</h1><p class="sub">${p}</p></div></div><section class="section" style="padding-top:14px"><div class="container">${stubInner(t)}</div></section>`;
+}
+function promoView(){
+return `<div class="page-head"><div class="container"><div class="crumbs"><a href="#/">Меню</a> / Акции</div><h1>Акции</h1><p class="sub">Оформление готово, контент подключим из действующих акций</p></div></div>
+<section class="section" style="padding-top:14px"><div class="container">
+${promoGrid()}
+<div class="demo-note" style="margin-top:26px">${icon('info')}<span>Первая карточка — действующее условие доставки. Третья — пример места под сезонную акцию: сет, подарок к заказу или скидка на самовывоз.</span></div>
+</div></section>`;
+}
+function deliveryView(){
+return `<div class="page-head"><div class="container"><div class="crumbs"><a href="#/">Меню</a> / Доставка</div><h1>Доставка и самовывоз</h1><p class="sub">Условия и стоимость сохранены без изменений</p></div></div>
+<section class="section" style="padding-top:14px"><div class="container">
+${deliveryCards()}
+<div class="info-grid" style="margin-top:16px">
+<div class="info-card reveal"><div class="ic">${icon('wallet')}</div><div><b>Стоимость</b><p>При заказе от ${fmt(FREE_FROM)} — бесплатно. При заказе меньшей суммы стоимость доставки — по действующим условиям, её подтвердит оператор.</p></div></div>
+<div class="info-card reveal"><div class="ic">${icon('phone')}</div><div><b>Заказ по телефону</b><p>Пока онлайн-оформление в разработке, заказ можно оформить по телефону:</p><a class="big" href="tel:+79510973873">97-38-73</a></div></div>
+</div>
+<div class="demo-note" style="margin-top:26px">${icon('info')}<span>Эта страница переносит действующие условия доставки. Полноценное оформление заказа, зоны и точный расчёт стоимости будут подключены на следующем этапе.</span></div>
+</div></section>`;
+}
+function contactsView(){
+return `<div class="page-head"><div class="container"><div class="crumbs"><a href="#/">Меню</a> / Контакты</div><h1>Контакты</h1><p class="sub">Ульяновск · работаем с 2013 года</p></div></div>
+<section class="section" style="padding-top:14px"><div class="container">
+<div class="info-grid">
+<div class="info-card reveal"><div class="ic">${icon('phone')}</div><div><b>Телефон</b><a class="big" href="tel:+79510973873">+7 (951) 097-38-73</a><p>Короткий номер: 97-38-73</p></div></div>
+<div class="info-card reveal"><div class="ic">${icon('pin')}</div><div><b>Адрес</b><p style="font-size:16px;color:var(--ink);font-weight:700">ул. Водопроводная, 4</p><p>Самовывоз и кафе</p></div></div>
+<div class="info-card reveal"><div class="ic">${icon('clock')}</div><div><b>Режим работы</b><p style="font-size:16px;color:var(--ink);font-weight:700">Ежедневно 10:00–23:00</p><p>Приём заказов на доставку</p></div></div>
+<div class="info-card reveal"><div class="ic">${icon('info')}</div><div><b>Мы на связи</b><p>Группа ВКонтакте: <a href="https://vk.com/public124964062" target="_blank" rel="noopener">МЕГАСУШИ 73</a></p><p>Онлайн-оформление заказа появится в следующей версии.</p></div></div>
+</div>
+</div></section>`;
+}
+
+/* =========================================================
+   Роутер
+   ========================================================= */
+const routes={'/':homeView,'/aktsii':promoView,'/dostavka':deliveryView,'/kontakty':contactsView};
+const titles={'/':'Мега Суши 73 — доставка суши, роллов и пиццы в Ульяновске','/aktsii':'Акции — Мега Суши 73','/dostavka':'Доставка — Мега Суши 73','/kontakty':'Контакты — Мега Суши 73'};
+function render(){
+const h=(location.hash.replace(/^#/,'')||'/');
+let html;
+if(h.startsWith('/catalog/')){html=categoryView(h.split('/')[2]);}
+else html=(routes[h]||homeView)();
+$('#app').innerHTML=html;
+window.scrollTo(0,0);
+const c=CATS.find(x=>'/catalog/'+x.slug===h);
+document.title=c?c.name+' — Мега Суши 73':(titles[h]||titles['/']);
+$$('.main-nav a,.mnav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h));
+afterRender();
+}
+window.addEventListener('hashchange',render);
+
+/* =========================================================
+   Корзина (демо, с сохранением в localStorage)
+   ========================================================= */
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('ms73demo1')||'{}')}catch(e){cart={}}
+Object.keys(cart).forEach(k=>{if(!PRODUCTS[cart[k].id])delete cart[k]});
+const cartCount=()=>Object.values(cart).reduce((s,i)=>s+i.qty,0);
+const cartTotal=()=>Object.values(cart).reduce((s,i)=>s+i.price*i.qty,0);
+function saveCart(){try{localStorage.setItem('ms73demo1',JSON.stringify(cart))}catch(e){}updateCartUI();}
+function addToCart(id,size){
+const p=PRODUCTS[id];if(!p)return;
+if(p.cat==='pitstsa'&&!size)size=25;
+const key=size?id+':'+size:id;
+const price=size?PIZZA_PRICE[size]:p.price;
+if(cart[key])cart[key].qty++;else cart[key]={id,size:size||null,qty:1,price};
+saveCart();toast(p.name+(size?', '+size+' см':'')+' — в корзине');
+}
+function changeQty(key,d){const it=cart[key];if(!it)return;it.qty+=d;if(it.qty<=0)delete cart[key];saveCart();}
+function updateCartUI(){
+const n=cartCount(),t=cartTotal();
+$('#headCartBtn').innerHTML=icon('cart')+'<span>Корзина</span>'+(n?`<span class="badge">${n}</span>`:'');
+document.body.classList.toggle('has-items',n>0);
+$('#mcart').innerHTML=`<span><b>Корзина · ${n} ${plural(n)}</b><small>${t>=FREE_FROM?'Бесплатная доставка':'До бесплатной доставки '+fmt(FREE_FROM-t)}</small></span><span class="mcart-sum">${fmt(t)} ${icon('arrow')}</span>`;
+if(openDrawer==='cart')renderCart();
+}
+function renderCart(){
+const n=cartCount(),t=cartTotal();
+$('#cartCount').textContent=n?'· '+n:'';
+$('#clearBtn').hidden=!n;
+if(!n){
+$('#cartBody').innerHTML=`<div class="empty">${icon('cart')}<h3>Пока пусто</h3><p>Добавьте что-нибудь вкусное из меню.</p><a class="btn btn-accent" href="#/" data-action="panels-close">Перейти в меню</a></div>`;
+$('#cartFoot').innerHTML='';return;
+}
+$('#cartBody').innerHTML=Object.entries(cart).map(([key,it])=>{
+const p=PRODUCTS[it.id];
+return `<div class="ci">
+<img class="ci-img" src="${p.img}" alt="" data-ph="${p.name}">
+<div class="ci-info"><h4>${p.name}</h4><div class="meta">${[it.size?it.size+' см':null,fmt(it.price)].filter(Boolean).join(' · ')}</div>
+<div class="qty"><button data-action="qty" data-key="${key}" data-d="-1" aria-label="Убавить">${icon('minus')}</button><b>${it.qty}</b><button data-action="qty" data-key="${key}" data-d="1" aria-label="Прибавить">${icon('plus')}</button></div></div>
+<div class="ci-right"><span class="ci-sum">${fmt(it.price*it.qty)}</span><button class="link-del" data-action="remove" data-key="${key}">Убрать</button></div>
+</div>`;}).join('');
+const need=Math.max(0,FREE_FROM-t),pct=Math.min(100,Math.round(t/FREE_FROM*100));
+$('#cartFoot').innerHTML=`
+<div class="freebar"><p>${need>0?`До бесплатной доставки ещё <b>${fmt(need)}</b>`:'<span class="ok">Бесплатная доставка включена ✓</span>'}</p><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+<div class="totals"><span>Товары</span><span>${fmt(t)}</span></div>
+<div class="totals"><span>Доставка</span><span>${t>=FREE_FROM?'Бесплатно':'по действующим условиям'}</span></div>
+<div class="totals big"><span>Итого</span><span>${fmt(t)}</span></div>
+<button class="btn btn-accent btn-block" data-action="checkout">Оформить заказ</button>
+<p class="cart-note">Демо-корзина: оформление заказа будет подключено позже</p>`;
+}
+
+/* =========================================================
+   Панели, модальные окна, тосты
+   ========================================================= */
+let openDrawer=null,modalOpen=false,lastFocus=null;
+function openPanel(name){
+openDrawer=name;
+$('#scrim').classList.add('show');
+$(name==='cart'?'#cartDrawer':'#menuDrawer').classList.add('open');
+document.body.classList.add('lock','panel-open');
+if(name==='cart')renderCart();
+}
+function closePanels(){
+openDrawer=null;
+$('#scrim').classList.remove('show');
+$$('.drawer').forEach(d=>d.classList.remove('open'));
+document.body.classList.remove('panel-open');
+if(!modalOpen)document.body.classList.remove('lock');
+}
+function openModal(html){
+lastFocus=document.activeElement;
+$('#modalRoot').innerHTML=html;modalOpen=true;
+document.body.classList.add('lock');
+const c=$('#modalRoot .m-close');if(c)c.focus();
+}
+function closeModal(){
+$('#modalRoot').innerHTML='';modalOpen=false;
+if(!openDrawer)document.body.classList.remove('lock');
+if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function toast(msg){
+const el=document.createElement('div');el.className='toast';
+el.innerHTML=icon('check')+'<span>'+msg+'</span>';
+$('#toasts').appendChild(el);
+setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),320)},2400);
+}
+
+/* ----- Карточка пиццы: компактное окно поверх страницы ----- */
+let currentSize=25;
+function openPizza(id){
+const p=PRODUCTS[id];if(!p||!p.demo)return;
+currentSize=25;
+openModal(`<div class="modal-scrim" data-action="modal-close">
+<div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}" onclick="event.stopPropagation()">
+<div class="m-img"><img src="${p.img}" alt="${p.name}" data-ph="${p.name}"><button class="m-close" data-action="modal-close" aria-label="Закрыть">${icon('x')}</button></div>
+<div class="m-body">
+<h3>${p.name}</h3>
+<div class="meta" id="mWeight">Вес: ${p.weight} · 25 см</div>
+<div class="sizes" role="radiogroup" aria-label="Размер пиццы">
+<input type="radio" name="pzsize" id="s25" value="25" checked><label for="s25">25 см<small>${fmt(PIZZA_PRICE[25])}</small></label>
+<input type="radio" name="pzsize" id="s30" value="30"><label for="s30">30 см<small>${fmt(PIZZA_PRICE[30])}</small></label>
+</div>
+<div class="m-sec"><h4>Состав</h4><p>${p.comp}</p></div>
+<div class="kbju">
+<div class="m-sec" style="margin-bottom:8px"><h4 style="margin:0">КБЖУ · на 100 г</h4></div>
+<div class="kbju-grid">
+<div><b>—</b><span>Ккал</span></div><div><b>—</b><span>Белки</span></div><div><b>—</b><span>Жиры</span></div><div><b>—</b><span>Углеводы</span></div>
+</div>
+<p class="kbju-note">Блок подготовлен, данные заполним позже</p>
+</div>
+<div class="m-foot"><span class="price" id="mPrice">${fmt(PIZZA_PRICE[25])}</span>
+<button class="btn btn-accent" id="mAdd" data-action="add" data-id="${p.id}" data-size="25">${icon('cart')} В корзину</button></div>
+</div></div></div>`);
+}
+document.addEventListener('change',e=>{
+if(e.target.name==='pzsize'){
+currentSize=+e.target.value;
+const p=PRODUCTS[$('#mAdd').dataset.id];
+$('#mPrice').textContent=fmt(PIZZA_PRICE[currentSize]);
+$('#mWeight').textContent='Вес: '+(currentSize===25&&p.weight?p.weight:'уточняется')+' · '+currentSize+' см';
+$('#mAdd').dataset.size=currentSize;
+}
+});
+function openCheckout(){
+openModal(`<div class="modal-scrim" data-action="modal-close">
+<div class="modal" role="dialog" aria-modal="true" aria-label="Демо-режим" onclick="event.stopPropagation()">
+<button class="m-close" data-action="modal-close" aria-label="Закрыть" style="background:var(--line);color:var(--ink)">${icon('x')}</button>
+<div class="m-demo">
+<div class="ic">${icon('info')}</div>
+<h3>Это демоверсия</h3>
+<p>Корзина показывает, как будет работать заказ. Онлайн-оформление подключим на следующем этапе, а сейчас заказ можно оформить по телефону.</p>
+<a class="btn btn-accent btn-block" href="tel:+79510973873">${icon('phone')} Позвонить: 97-38-73</a>
+<button class="btn btn-ghost btn-block" data-action="modal-close">Вернуться к покупкам</button>
+</div></div></div>`);
+}
+
+/* ----- Единый обработчик кликов ----- */
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-action]');if(!el)return;
+const a=el.dataset.action;
+if(a==='add'){addToCart(el.dataset.id,el.dataset.size?+el.dataset.size:null);}
+else if(a==='open-pizza'){openPizza(el.dataset.id);}
+else if(a==='cart-open'){closePanels();openPanel('cart');}
+else if(a==='menu-open'){closePanels();openPanel('menu');}
+else if(a==='panels-close'){closePanels();}
+else if(a==='qty'){changeQty(el.dataset.key,+el.dataset.d);}
+else if(a==='remove'){delete cart[el.dataset.key];saveCart();}
+else if(a==='clear'){cart={};saveCart();}
+else if(a==='checkout'){openCheckout();}
+else if(a==='modal-close'){closeModal();}
+else if(a==='scroll'){e.preventDefault();const t=document.getElementById(el.dataset.to);if(t)t.scrollIntoView({behavior:'smooth'});}
+});
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'){if(modalOpen)closeModal();else closePanels();return;}
+if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"][data-action]')){e.preventDefault();e.target.click();}
+});
+
+/* =========================================================
+   Параллакс и появление секций
+   ========================================================= */
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pxEls=[],ticking=false,io=null;
+function pxUpdate(){
+ticking=false;
+if(reduceMotion)return;
+const vh=innerHeight;
+for(const el of pxEls){
+const r=el.getBoundingClientRect();
+if(r.bottom<-120||r.top>vh+120)continue;
+const img=el.querySelector('.px-img');if(!img)continue;
+const c=(r.top+r.height/2-vh/2)/(vh+r.height); /* -0.5…0.5 */
+const sp=+el.dataset.px||60;
+img.style.transform='translate3d(0,'+(c*sp*2).toFixed(1)+'px,0)';
+}
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(pxUpdate);}}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll,{passive:true});
+function afterRender(){
+pxEls=$$('[data-px]');pxUpdate();
+if(io)io.disconnect();
+if(reduceMotion||!('IntersectionObserver'in window)){$$('.reveal').forEach(el=>el.classList.add('in'));return;}
+io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+}
+
+/* ----- Инициализация ----- */
+$('#htAddr').innerHTML=icon('pin')+' Ульяновск, ул. Водопроводная, 4';
+$('#htHours').innerHTML=icon('clock')+' Ежедневно 10:00–23:00';
+$('#htPhone').innerHTML=icon('phone')+' +7 (951) 097-38-73';
+$('#burgerBtn').innerHTML=icon('burger');
+$('#menuCloseBtn').innerHTML=icon('x');
+$('#cartCloseBtn').innerHTML=icon('x');
+render();
+updateCartUI();
+</script>
+</body>
+</html>
