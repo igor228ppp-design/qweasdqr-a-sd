@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#181614">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <title>Мега Суши 73 — доставка суши, роллов и пиццы в Ульяновске</title>
 <meta name="description" content="Мега Суши 73 — вкусное рядом с 2013 года. Роллы, суши, сеты и пицца с доставкой по Ульяновску. Демоверсия сайта.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,8 +93,18 @@ a{color:var(--accent-d)}
 .cat .ic{width:42px;height:42px}
 .cat b{font-size:14px;line-height:1.3}
 .cat small{color:var(--muted);font-size:12.5px;margin-top:auto}
+/* Фотографии разделов */
+.cat{position:relative;overflow:hidden;isolation:isolate;background:#292721;color:#fff;border-color:transparent;min-height:154px}
+.cat-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s ease}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(24,22,19,.87),rgba(24,22,19,.46))}
+.cat:hover .cat-photo{transform:scale(1.06)}
+.cat .ic{background:rgba(255,255,255,.16);color:#fff}
+.cat b{font-size:15px;color:#fff;text-shadow:0 1px 4px #0009}
+.cat small{color:#f2eee8;text-shadow:0 1px 4px #0009}
+@media(prefers-reduced-motion:reduce){.cat-photo{transition:none}.cat:hover .cat-photo{transform:none}}
 /* Акции */
-.promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.promos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.offer-disclaimer{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
 .promo{border-radius:20px;padding:26px;min-height:216px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .promo h3{font-size:22px}
 .promo p{font-size:14.5px;opacity:.85}
@@ -242,10 +255,13 @@ a{color:var(--accent-d)}
 .mcart small{color:#b9ac97;font-size:12px}
 .mcart-sum{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;white-space:nowrap}
 /* ===== Анимации появления ===== */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.menu-category{padding:38px 0;scroll-margin-top:90px}.menu-anchor,#cats{scroll-margin-top:90px}.cat b{margin-top:auto}.cat small{margin-top:0}.menu-intro{padding-bottom:0}.menu-empty{padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--muted)}
+.grid .reveal:nth-child(4n+2),.cats .reveal:nth-child(4n+2){transition-delay:.06s}.grid .reveal:nth-child(4n+3),.cats .reveal:nth-child(4n+3){transition-delay:.12s}.grid .reveal:nth-child(4n+4),.cats .reveal:nth-child(4n+4){transition-delay:.18s}
 .reveal.in{opacity:1;transform:none}
 /* ===== Адаптив ===== */
 @media (max-width:1024px){
+.promos{grid-template-columns:repeat(2,1fr)}
 .cats{grid-template-columns:repeat(4,1fr)}
 .grid{grid-template-columns:repeat(3,1fr)}
 .deliv{grid-template-columns:repeat(2,1fr)}
@@ -327,7 +343,7 @@ body.has-items .toasts{bottom:86px}
 <span class="brand-txt"><b>МЕГА СУШИ <i>73</i></b><small>Вкусное рядом · с 2013</small></span>
 </a>
 <nav class="main-nav" aria-label="Основная навигация">
-<a href="#/">Меню</a><a href="#/catalog/pitstsa">Пицца</a><a href="#/catalog/sety">Сеты</a><a href="#/aktsii">Акции</a><a href="#/dostavka">Доставка</a><a href="#/kontakty">Контакты</a>
+<a href="#/menu/cats">Меню</a><a href="#/menu/originalnye-rolly">Роллы</a><a href="#/menu/pitstsa">Пицца</a><a href="#/menu/sety">Сеты</a><a href="#/menu/aktsii">Акции</a><a href="#/menu/dostavka">Доставка</a><a href="#/menu/kontakty">Контакты</a>
 </nav>
 <button class="head-cart" data-action="cart-open" aria-label="Открыть корзину" id="headCartBtn"></button>
 </div>
@@ -348,13 +364,13 @@ body.has-items .toasts{bottom:86px}
 <div>
 <h4>Меню</h4>
 <div class="foot-links">
-<a href="#/catalog/pitstsa">Пицца</a><a href="#/catalog/sety">Сеты</a><a href="#/catalog/rimskaya-pitstsa">Римская пицца</a><a href="#/aktsii">Акции</a>
+<a href="#/menu/pitstsa">Пицца</a><a href="#/menu/sety">Сеты</a><a href="#/menu/rimskaya-pitstsa">Римская пицца</a><a href="#/menu/aktsii">Акции</a>
 </div>
 </div>
 <div>
 <h4>Информация</h4>
 <div class="foot-links">
-<a href="#/dostavka">Доставка</a><a href="#/kontakty">Контакты</a><a href="tel:+79510973873">+7 (951) 097-38-73</a><span>Ульяновск, ул. Водопроводная, 4</span><span>Ежедневно 10:00–23:00</span>
+<a href="#/menu/dostavka">Доставка</a><a href="#/menu/kontakty">Контакты</a><a href="tel:+79510973873">+7 (951) 097-38-73</a><span>Ульяновск, ул. Водопроводная, 4</span><span>Ежедневно 10:00–23:00</span>
 </div>
 </div>
 </div>
@@ -372,12 +388,13 @@ body.has-items .toasts{bottom:86px}
 <div class="drawer-head"><h3>Меню</h3><button class="icon-btn" data-action="panels-close" aria-label="Закрыть меню" id="menuCloseBtn"></button></div>
 <nav class="mnav">
 <a href="#/" data-action="panels-close">Главная</a>
-<a href="#/catalog/pitstsa" data-action="panels-close">Пицца</a>
-<a href="#/catalog/sety" data-action="panels-close">Сеты</a>
-<a href="#/catalog/rimskaya-pitstsa" data-action="panels-close">Римская пицца</a>
-<a href="#/aktsii" data-action="panels-close">Акции</a>
-<a href="#/dostavka" data-action="panels-close">Доставка</a>
-<a href="#/kontakty" data-action="panels-close">Контакты</a>
+<a href="#/menu/originalnye-rolly" data-action="panels-close">Роллы</a>
+<a href="#/menu/pitstsa" data-action="panels-close">Пицца</a>
+<a href="#/menu/sety" data-action="panels-close">Сеты</a>
+<a href="#/menu/rimskaya-pitstsa" data-action="panels-close">Римская пицца</a>
+<a href="#/menu/aktsii" data-action="panels-close">Акции</a>
+<a href="#/menu/dostavka" data-action="panels-close">Доставка</a>
+<a href="#/menu/kontakty" data-action="panels-close">Контакты</a>
 </nav>
 <div class="mnav-foot"><a href="tel:+79510973873">97-38-73</a><small>Ежедневно с 10:00 до 23:00</small></div>
 </aside>
@@ -466,12 +483,14 @@ const PIZZA=[
 
 /* ----- Остальные товары-примеры (реальные позиции и цены) ----- */
 const OTHER=[
-{id:'sd1',name:'Суши Сэндвич с Лососем',cat:'roll-dogi',price:419,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
-{id:'rd1',name:'Хрустящий ролл дог с Курицей',cat:'roll-dogi',price:450,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'sd1',name:'Суши Сэндвич с Лососем',cat:'roll-dogi',price:419,weight:null,comp:null,img:'https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3168.jpeg?fit=800%2C600&ssl=1'},
+{id:'rd1',name:'Хрустящий ролл дог с Курицей',cat:'roll-dogi',price:450,weight:null,comp:null,img:'https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3171.jpeg?fit=800%2C600&ssl=1'},
 {id:'sh1',name:'Шаверма с курицей Темпура',cat:'shaurma',price:310,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
-{id:'tr1',name:'Три моря',cat:'sushi-gunkany',price:499,weight:'0.48 кг',comp:'Лосось, креветка тигровая, сыр сливочный, огурец, сухари, соус унаги, кунжут',img:FALLBACK('Фото пока нет')},
-{id:'ph1',name:'Филадельфия с огурцом',cat:'sushi-gunkany',price:489,weight:'300 г',comp:null,img:'assets/philadelphia.png'},
-{id:'zk1',name:'Запечённый ролл Катана',cat:'zapechennye-rolly',price:389,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
+{id:'tr1',name:'Три моря',cat:'tempurnye-rolly',price:499,weight:'0.48 кг',comp:'Лосось, креветка тигровая, сыр сливочный, огурец, сухари, соус унаги, кунжут',img:FALLBACK('Фото пока нет')},
+{id:'ph1',name:'Филадельфия с огурцом',cat:'originalnye-rolly',price:509,weight:'300 г',comp:null,img:'assets/philadelphia.png'},
+{id:'mega-roll',name:'Ролл Мега',cat:'tempurnye-rolly',price:449,weight:'250 г',comp:'Курица, помидор, болгарский перец, сливочный сыр, сухари',img:'assets/roll-mega.jpg'},
+{id:'rumyany-roll',name:'Румяный ролл',cat:'zapechennye-rolly',price:419,weight:'250 г',comp:'Копчёная курица, огурец, соус шрирача, унаги соус, кунжут',img:'assets/roll-rumyany.jpg'},
+{id:'zk1',name:'Запечённый ролл катана',cat:'zapechennye-rolly',price:459,weight:null,comp:null,img:FALLBACK('Фото пока нет')},
 {id:'st1',name:'Королевский сет',cat:'sety',price:1949,weight:'2.1 кг',comp:'Чикен ролл, краб темпура, техас, тейсти ролл, вегас, бекон темпура',img:'assets/royal.jpg'},
 {id:'st2',name:'Сет Все включено',cat:'sety',price:1849,weight:'2 кг',comp:'Бекон темпура, нежный лосось, три самурая, ролл с копчёной курицей, запечённый острый краб, тейсти ролл',img:'assets/set-vse.jpg'},
 {id:'st3',name:'Сет Темпурный микс',cat:'sety',price:1499,weight:'1.5 кг',comp:'Калифорния темпура, бекон темпура, темпурный с курицей, лосось темпура',img:'assets/set-tempura.jpg'},
@@ -489,19 +508,26 @@ const OTHER=[
 {id:'rm7',name:'Мясная',cat:'rimskaya-pitstsa',price:649,weight:'0.45 кг',comp:null,img:FALLBACK('Фото пока нет')},
 {id:'rm8',name:'Пицца четыре сыра',cat:'rimskaya-pitstsa',price:649,weight:'0.35 кг',comp:null,img:FALLBACK('Фото пока нет')}
 ];
+const OFFICIAL_ROLLS=[{"id":"official-original-0","name":"Калифорния с креветкой","cat":"originalnye-rolly","price":479,"weight":"0.27 кг","comp":null,"img":"assets/kalifornia-krevetka.jpg"},{"id":"official-original-1","name":"Острый с креветкой","cat":"originalnye-rolly","price":489,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2024/07/ostryi-s-krevetkoi-.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-2","name":"Торонто","cat":"originalnye-rolly","price":469,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2024/07/toronto.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-3","name":"Американо","cat":"originalnye-rolly","price":479,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/amerikano.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-4","name":"Блэк ролл","cat":"originalnye-rolly","price":419,"weight":"0.24 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2020/11/blek-roll-losos-terriyaki-luk-frichernyj-kunzhutogurets210r.240gr.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-5","name":"Гурман","cat":"originalnye-rolly","price":459,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/gurman.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-6","name":"Дабл хит","cat":"originalnye-rolly","price":469,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2020/11/dabl-hit-losos-terriyaki-syr-oguretstobiko-krassnaya-tobiko-chernaya240r.260gr.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-7","name":"Европа","cat":"originalnye-rolly","price":459,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/evropa.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-8","name":"Изобилие","cat":"originalnye-rolly","price":529,"weight":"0.31 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/izobilie.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-9","name":"Император","cat":"originalnye-rolly","price":479,"weight":"0.31 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/01/Imperator.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-10","name":"Империя вкуса","cat":"originalnye-rolly","price":539,"weight":"0.33 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kanada.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-11","name":"Инь-янь","cat":"originalnye-rolly","price":459,"weight":"0.275 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/inyan.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-12","name":"Искушение","cat":"originalnye-rolly","price":489,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/iskushenie.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-13","name":"Калифорния","cat":"originalnye-rolly","price":429,"weight":"0.27 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kaliforniya.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-14","name":"Каприз","cat":"originalnye-rolly","price":539,"weight":"0.31 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kapriz.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-15","name":"Монако","cat":"originalnye-rolly","price":429,"weight":"0.24 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2020/11/monako-kalmar-tempurasyroguretschernyj-kunzhut220r-240gr.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-16","name":"Огни Японии","cat":"originalnye-rolly","price":449,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/ogni-yaponii.png?fit=800%2C600&ssl=1"},{"id":"official-original-17","name":"Пирамида","cat":"originalnye-rolly","price":479,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/piramida.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-18","name":"Ролл Love","cat":"originalnye-rolly","price":589,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/01/Roll-Love.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-19","name":"Ролл Карибский","cat":"originalnye-rolly","price":429,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.21.29.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-20","name":"ролл Черная жемчужина","cat":"originalnye-rolly","price":479,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2020/11/chernaya-zhemchuzhina-chernaya-tobikougor-syr-ogurets-230r.260gr.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-21","name":"Сливочный лосось","cat":"originalnye-rolly","price":449,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/slivochnyj-losos.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-22","name":"Снежный барс","cat":"originalnye-rolly","price":459,"weight":"0.25 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/snezhnyj-bars.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-23","name":"Сырная креветка","cat":"originalnye-rolly","price":439,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.25.39.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-24","name":"Тёмная ночь","cat":"originalnye-rolly","price":479,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/temnaya-noch.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-25","name":"Три самурая","cat":"originalnye-rolly","price":469,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/tri-samuraya.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-26","name":"Филадельфия","cat":"originalnye-rolly","price":489,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/1C9732D7-DBEB-4559-AF38-64537732742A.png?fit=800%2C600&ssl=1"},{"id":"official-original-27","name":"Филадельфия люкс","cat":"originalnye-rolly","price":579,"weight":"0.36 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/filadelfiya-lyuks.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-28","name":"Филадельфия с креветкой","cat":"originalnye-rolly","price":509,"weight":"0.3 кг","comp":null,"img":"assets/rolls.jpg"},{"id":"official-original-29","name":"Эби ролл","cat":"originalnye-rolly","price":419,"weight":"0.250 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.09.09.jpg?fit=800%2C600&ssl=1"},{"id":"official-original-30","name":"Японские тропики","cat":"originalnye-rolly","price":479,"weight":"0.36 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/0352C718-0F01-4D03-A987-D91B43247A8F.png?fit=800%2C600&ssl=1"},{"id":"official-small-0","name":"Ролл с лососем","cat":"malenkie-rolly","price":309,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1599-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-1","name":"Ролл с лососем и огурцом","cat":"malenkie-rolly","price":329,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1606-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-2","name":"Ролл с огурцом","cat":"malenkie-rolly","price":240,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1601-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-3","name":"Ролл с тигровой креветкой","cat":"malenkie-rolly","price":280,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1607-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-4","name":"Ролл с тунцом","cat":"malenkie-rolly","price":309,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1610-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-5","name":"Ролл с угрём","cat":"malenkie-rolly","price":300,"weight":"0.14 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1602-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-6","name":"Ролл с угрём и огурцом","cat":"malenkie-rolly","price":300,"weight":"0.13 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/yOai0sZ95HI.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-7","name":"Спайс ролл с креветкой","cat":"malenkie-rolly","price":280,"weight":"0.14 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1620-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-8","name":"Спайс ролл с лососем","cat":"malenkie-rolly","price":309,"weight":"0.14 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1619-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-9","name":"Спайс ролл с тунцом","cat":"malenkie-rolly","price":309,"weight":"0.14 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1611-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"},{"id":"official-small-10","name":"Спайс ролл с угрём","cat":"malenkie-rolly","price":300,"weight":"0.14 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1621-24-05-19-09-03.jpg?fit=600%2C600&ssl=1"}];
+OTHER.push(...OFFICIAL_ROLLS);
+OTHER.push(...[{"id":"official-tempurnye-rolly-0","name":"Креветка Темпура","cat":"tempurnye-rolly","price":369,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0517.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-1","name":"Курица Темпура","cat":"tempurnye-rolly","price":309,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0522.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-2","name":"Лосось Терияки темпура","cat":"tempurnye-rolly","price":409,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0516.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-3","name":"Мидии Темпура","cat":"tempurnye-rolly","price":329,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0515.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-4","name":"Тунец Темпура","cat":"tempurnye-rolly","price":359,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0523.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-5","name":"Угорь Темпура","cat":"tempurnye-rolly","price":369,"weight":"0.23 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/IMG_0524.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-6","name":"Весёлая креветка","cat":"tempurnye-rolly","price":449,"weight":"0.25 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/veselaya-krevetka.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-7","name":"Гавайский","cat":"tempurnye-rolly","price":489,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/gavajskij.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-8","name":"Гейша","cat":"tempurnye-rolly","price":479,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/468359E2-1DBF-441C-9ADE-0C1DD55B42C5.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-9","name":"Киото маки","cat":"tempurnye-rolly","price":509,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kioto-maki.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-10","name":"Майами","cat":"tempurnye-rolly","price":489,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/gavajskij.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-11","name":"Морской бриз","cat":"tempurnye-rolly","price":529,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/morskoj-briz.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-12","name":"Нежность","cat":"tempurnye-rolly","price":429,"weight":"0.27 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/EE74C5C9-DC50-4A5D-960A-661BFEF931BD.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-13","name":"Нежный лосось","cat":"tempurnye-rolly","price":479,"weight":"0.32 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/nezhnyj-losos.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-14","name":"Ролл Горячий бекон","cat":"tempurnye-rolly","price":449,"weight":"0.34 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/12/goryachij-bekon.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-15","name":"Ролл испанский","cat":"tempurnye-rolly","price":449,"weight":"0.31 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/ispanskij.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-16","name":"Ролл Цезарь в темпуре","cat":"tempurnye-rolly","price":449,"weight":"0.35 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/tsezar-v-tempure.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-17","name":"Спайси маки","cat":"tempurnye-rolly","price":509,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/spajsi-maki.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-18","name":"Султан","cat":"tempurnye-rolly","price":469,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/50D2AA16-A64D-42B8-82EC-7D6C3D27E4C3.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-19","name":"Чикаго","cat":"tempurnye-rolly","price":459,"weight":"0.45 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/0DF852E3-8235-462F-8335-A42FB4FA3D6D.jpeg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-20","name":"Чикен краб","cat":"tempurnye-rolly","price":439,"weight":"0.38 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/chiken-krab.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-21","name":"Чикен ролл","cat":"tempurnye-rolly","price":439,"weight":"0.25 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/chiken-roll.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-22","name":"Шанхай","cat":"tempurnye-rolly","price":439,"weight":"0.38 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/shanhaj.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-23","name":"Шеф ролл","cat":"tempurnye-rolly","price":499,"weight":"0.45 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/shef-roll.jpg?fit=800%2C600&ssl=1"},{"id":"official-tempurnye-rolly-24","name":"Якудза","cat":"tempurnye-rolly","price":489,"weight":"0.48 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/yakudza.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-0","name":"Горящий вулкан","cat":"zapechennye-rolly","price":489,"weight":"0.31 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/vulkan.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-1","name":"Запечённая креветка","cat":"zapechennye-rolly","price":469,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/59EBB742-C749-44D2-A2DE-BDC718B45791.jpeg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-2","name":"Запечённая курица","cat":"zapechennye-rolly","price":459,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/zapechyonnaya-kuritsa.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-3","name":"Запечённая Филадельфия","cat":"zapechennye-rolly","price":529,"weight":"0.32 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/2FC23D24-2E94-43B2-8C16-B7F569ABEFD6.jpeg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-4","name":"Запечённый лосось","cat":"zapechennye-rolly","price":479,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/zapechyonnyj-losos.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-5","name":"Запечённый ролл от шефа","cat":"zapechennye-rolly","price":479,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/ot-shefa.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-6","name":"Запечённый тунец","cat":"zapechennye-rolly","price":479,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/zapechyonnaya-tunets.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-7","name":"Запечённый угорь","cat":"zapechennye-rolly","price":469,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/zapechyonnyj-ugor.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-8","name":"Камикадзе","cat":"zapechennye-rolly","price":469,"weight":"0.24 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kamikadze.png?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-9","name":"Кантри","cat":"zapechennye-rolly","price":469,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kantri.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-10","name":"Осака ролл","cat":"zapechennye-rolly","price":439,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.32.35.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-11","name":"Ролл Антураж","cat":"zapechennye-rolly","price":459,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/anturazh.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-12","name":"Ролл безумный ананас","cat":"zapechennye-rolly","price":399,"weight":"0.25 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.40.53.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-13","name":"Ролл Биг Тейсти","cat":"zapechennye-rolly","price":479,"weight":"0.310 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/12/big-tejsti.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-14","name":"Ролл Венера","cat":"zapechennye-rolly","price":459,"weight":"0.3 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/12/rol-venera.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-15","name":"Ролл Лава","cat":"zapechennye-rolly","price":459,"weight":"0.32 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/lava.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-16","name":"Ролл Легенда","cat":"zapechennye-rolly","price":489,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/legenda-1.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-17","name":"Ролл Прайм","cat":"zapechennye-rolly","price":409,"weight":"0.26 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.35.28.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-18","name":"Ролл Татами","cat":"zapechennye-rolly","price":479,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/12/rol-tatami.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-19","name":"Фудзияма","cat":"zapechennye-rolly","price":479,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/fudziyama.jpg?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-20","name":"Цезарь премиум","cat":"zapechennye-rolly","price":469,"weight":"0.29 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/tsezar-premium.png?fit=800%2C600&ssl=1"},{"id":"official-zapechennye-rolly-21","name":"Ясай эби ролл","cat":"zapechennye-rolly","price":439,"weight":"0.28 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/04/Izobrazhenie-WhatsApp-2023-04-14-v-16.38.26.jpg?fit=800%2C600&ssl=1"}]);
+OTHER.push(...[{"id":"official-extra-0","name":"Тяхон с креветками","cat":"tyahon","price":469,"weight":"0.28 кг","comp":null,"img":"assets/tyahon-shrimp.jpg"},{"id":"official-extra-1","name":"Тяхон с курицей","cat":"tyahon","price":439,"weight":"0.28 кг","comp":null,"img":"assets/tyahon-chicken.jpg"},{"id":"official-extra-2","name":"Тяхон с лососем","cat":"tyahon","price":479,"weight":"0.28 кг","comp":null,"img":"assets/tyahon-salmon.jpg"},{"id":"official-extra-3","name":"Овощной ролл","cat":"postnoe-menyu","price":279,"weight":"0.230 кг","comp":null,"img":"assets/vegetable-roll.jpg"},{"id":"official-extra-4","name":"Ролл Чука","cat":"postnoe-menyu","price":220,"weight":"0.15 кг","comp":null,"img":"assets/roll-chuka.jpg"},{"id":"official-extra-5","name":"Сет Вегетарианский","cat":"postnoe-menyu","price":670,"weight":"0.8 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/02/0F7082E2-41AB-4201-97D3-8FC608F8537C.jpeg?fit=800%2C600&ssl=1"},{"id":"official-extra-6","name":"Тяхан с овощами(рис)","cat":"postnoe-menyu","price":329,"weight":"0.250 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2023/02/Izobrazhenie-WhatsApp-2023-02-28-v-14.40.47.jpg?fit=800%2C600&ssl=1"},{"id":"official-extra-7","name":"Coca-Cola","cat":"napitki","price":190,"weight":"0.5 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2018/11/kola.jpg?fit=800%2C600&ssl=1"},{"id":"official-extra-8","name":"Fanta","cat":"napitki","price":190,"weight":"0.5 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1615-24-05-19-09-03.jpg?fit=800%2C600&ssl=1"},{"id":"official-extra-9","name":"Fuze tea (зеленый чай, цитрус)","cat":"napitki","price":190,"weight":"0.5 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1616-24-05-19-09-03.png?fit=800%2C600&ssl=1"},{"id":"official-extra-10","name":"Fuze Tea (черный чай, лимон)","cat":"napitki","price":190,"weight":"0.5 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1617-24-05-19-09-03.png?fit=800%2C600&ssl=1"},{"id":"official-extra-11","name":"Sprite","cat":"napitki","price":190,"weight":"0.5 кг","comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2019/05/IMG_1614-24-05-19-09-03.jpg?fit=800%2C600&ssl=1"},{"id":"official-extra-12","name":"Суши Сэндвич с Крабом","cat":"roll-dogi","price":409,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3175.jpeg?fit=800%2C600&ssl=1"},{"id":"official-extra-13","name":"Суши Сэндвич с Угрем","cat":"roll-dogi","price":419,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3173.jpeg?fit=800%2C600&ssl=1"},{"id":"official-extra-14","name":"Хрустящий ролл дог с Крабом","cat":"roll-dogi","price":450,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3170.jpeg?fit=800%2C600&ssl=1"},{"id":"official-extra-15","name":"Хрустящий ролл дог с Лососем х/к","cat":"roll-dogi","price":490,"weight":null,"comp":null,"img":"https://i0.wp.com/mega-sushi-73.ru/wp-content/uploads/2026/11/IMG_3219.jpeg?fit=800%2C600&ssl=1"}]);
 const PRODUCTS={};[...PIZZA,...OTHER].forEach(p=>PRODUCTS[p.id]=p);
 const byCat=c=>[...PIZZA,...OTHER].filter(p=>p.cat===c);
+const positionCount=n=>`${n} ${n%10===1&&n%100!==11?'позиция':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'позиции':'позиций'} в демо`;
 
 /* ----- Категории (как на действующем сайте) ----- */
 const CATS=[
 {slug:'sety',name:'Сеты',icon:'set',count:35},
+{slug:'originalnye-rolly',name:'Оригинальные роллы',icon:'roll'},
+{slug:'malenkie-rolly',name:'Маленькие роллы',icon:'roll',count:11},
+{slug:'novinki',name:'Новинки',icon:'roll',count:9},
 {slug:'pitstsa',name:'Пицца',icon:'pizza',count:12},
 {slug:'rimskaya-pitstsa',name:'Римская пицца',icon:'pizza',count:23},
-{slug:'sushi-gunkany',name:'Суши / гунканы',icon:'sushi'},
 {slug:'zapechennye-rolly',name:'Запечённые роллы',icon:'flame'},
 {slug:'tempurnye-rolly',name:'Темпурные роллы',icon:'roll'},
 {slug:'roll-dogi',name:'Ролл доги и суши сэндвичи',icon:'sandwich'},
-{slug:'wok',name:'Wok',icon:'bowl'},
+{slug:'lapsha',name:'Лапша и Паста',icon:'bowl'},
 {slug:'shaurma',name:'Шаурма',icon:'wrap'},
 {slug:'supy',name:'Супы',icon:'soup'},
 {slug:'zakuski-salaty',name:'Закуски и салаты',icon:'leaf'},
@@ -509,14 +535,22 @@ const CATS=[
 {slug:'postnoe-menyu',name:'Постное меню',icon:'leaf'},
 {slug:'napitki',name:'Напитки',icon:'cup'}
 ];
+const CATEGORY_IMAGES={
+ 'sety':'assets/set.jpg','originalnye-rolly':'assets/philadelphia.png','pitstsa':'assets/pizza-ham.jpg','rimskaya-pitstsa':'assets/pizza.jpg',
+ 'malenkie-rolly':'assets/philadelphia.png','novinki':'assets/set.jpg','zapechennye-rolly':'assets/category-baked.jpg',
+ 'tempurnye-rolly':'assets/category-tempura.jpg','roll-dogi':'assets/category-rolldog.jpg',
+ 'lapsha':'assets/noodles.jpg','shaurma':'assets/category-shawarma.jpg','supy':'assets/soup.jpg',
+ 'zakuski-salaty':'assets/salad.jpg','tyahon':'assets/category-rice.jpg',
+ 'postnoe-menyu':'assets/category-vegetarian.jpg','napitki':'assets/category-drinks.jpg'
+};
 const POPULAR=['sd1','rd1','tr1','sh1','st1','st2','st3','rm1'].map(id=>PRODUCTS[id]);
 
 /* =========================================================
    Компоненты
    ========================================================= */
 function card(p){
-const isPz=p.cat==='pitstsa',openable=isPz&&p.demo;
-return `<article class="card reveal ${openable?'clickable':''}" ${openable?`data-action="open-pizza" data-id="${p.id}" role="button" tabindex="0" aria-label="Открыть карточку: ${p.name}"`:''}>
+const isPz=p.cat==='pitstsa',openable=byCat(p.cat).slice(0,3).some(item=>item.id===p.id);
+return `<article class="card reveal ${openable?'clickable':''}" ${openable?`data-action="open-product" data-id="${p.id}" role="button" tabindex="0" aria-label="Открыть карточку: ${p.name}"`:''}>
 <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy" data-ph="${p.name}">${openable?'<span class="chip">Подробнее</span>':''}</div>
 <div class="card-body">
 <h3>${p.name}</h3>
@@ -530,11 +564,13 @@ const grid=items=>`<div class="grid">${items.map(card).join('')}</div>`;
 const pizzaGrid=()=>grid(PIZZA);
 
 function promoGrid(){
-return `<div class="promos">
-<div class="promo promo-dark reveal"><span class="tag">Действующие условия</span><h3>Доставка — 0 ₽</h3><p>При заказе от ${fmt(FREE_FROM)} по Ульяновску. Условия сохранены без изменений.</p><a class="btn btn-light btn-sm" href="#/dostavka">Условия доставки</a></div>
-<div class="promo promo-photo px reveal" data-px="26"><img class="px-img" src="${IMGS.band}" alt="" loading="lazy" data-ph="Пицца"><div class="px-shade"></div><span class="tag">Пицца</span><h3>Два размера</h3><p>25 см — 1 049 ₽ · 30 см — 1 449 ₽. Размер выбирается в карточке товара.</p><a class="btn btn-accent btn-sm" href="#/catalog/pitstsa">Выбрать пиццу</a></div>
-<div class="promo promo-empty reveal"><span class="tag">Демо</span><h3>Место для вашей акции</h3><p>Оформление блока готово — контент подключим из действующих акций.</p></div>
-</div>`;
+const offers=[
+ {title:'Ролл «Нежность» в подарок',condition:'При заказе от 900 ₽',img:'assets/category-tempura.jpg'},
+ {title:'«Классик топ» в подарок',condition:'При заказе от 1 500 ₽',img:'assets/set-tempura.jpg'},
+ {title:'Любой ролл в подарок',condition:'При заказе от 1 200 ₽',img:'assets/philadelphia.png'},
+ {title:'Сет «Дакота» в подарок',condition:'При заказе от 1 500 ₽',img:'assets/set-vse.jpg'}
+];
+return `<div class="promos">${offers.map(offer=>`<div class="promo promo-photo reveal"><img class="px-img" src="${offer.img}" alt="" loading="lazy"><div class="px-shade"></div><span class="tag">Подарок к заказу</span><h3>${offer.title}</h3><p>${offer.condition}</p><a class="btn btn-light btn-sm" href="#/menu/cats">Выбрать в меню</a></div>`).join('')}</div><p class="offer-disclaimer">Условия перенесены по предоставленному скриншоту; актуальность необходимо подтвердить. Фото использованы для оформления и могут отличаться от подарка.</p>`;
 }
 function deliveryCards(){
 return `<div class="deliv">
@@ -559,7 +595,7 @@ return `
 <p>Вкусное рядом. Роллы, суши, сеты и пицца — готовим после заказа и доставляем по Ульяновску.</p>
 <div class="hero-cta">
 <button class="btn btn-accent" data-action="scroll" data-to="cats">Смотреть меню</button>
-<a class="btn btn-light" href="#/catalog/pitstsa">${icon('pizza')} Пицца</a>
+<a class="btn btn-light" href="#/menu/originalnye-rolly">${icon('roll')} Роллы и суши</a>
 </div>
 <div class="hero-chips">
 <span class="hchip">${icon('clock')} 10:00–23:00</span>
@@ -578,39 +614,37 @@ return `
 </div></section>
 
 <section class="section" id="cats"><div class="container">
-<div class="sec-head reveal"><div><h2>Категории меню</h2><p class="sub">Все разделы открываются здесь, на новом сайте</p></div></div>
-<div class="cats">${CATS.map(c=>`<a class="cat reveal" href="#/catalog/${c.slug}"><span class="ic">${icon(c.icon)}</span><b>${c.name}</b><small>${c.count?c.count+' позиций':'раздел меню'}</small></a>`).join('')}</div>
+<div class="sec-head reveal"><div><h2>Категории меню</h2><p class="sub">Выберите раздел — меню находится ниже на этой странице</p></div></div>
+<div class="cats">${CATS.map(c=>`<a class="cat reveal" href="#/menu/${c.slug}"><img class="cat-photo" src="${CATEGORY_IMAGES[c.slug]}" alt="" loading="lazy" aria-hidden="true"><b>${c.name}</b><small>${positionCount(byCat(c.slug).length)}</small></a>`).join('')}</div>
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="container">
-<div class="sec-head reveal"><div><h2>Акции</h2><p class="sub">Спокойный блок без кричащих баннеров</p></div><a class="link-more" href="#/aktsii">Все акции ${icon('arrow')}</a></div>
+<section class="section menu-anchor" id="menu-aktsii" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Акции</h2><p class="sub">Предложения и акции</p></div></div>
 ${promoGrid()}
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="container">
-<div class="sec-head reveal"><div><h2>Популярное</h2><p class="sub">Реальные позиции и цены из действующего меню — для демонстрации корзины</p></div></div>
-${grid(POPULAR)}
-</div></section>
+<section class="section menu-intro" id="all-menu"><div class="container"><div class="sec-head reveal"><div><h2>Наше меню</h2><p class="sub">Все разделы собраны на одной странице. Каталог заполняется: данные и фотографии перенесены не для всех разделов.</p></div></div></div></section>
+${CATS.map(c=>{
+const dishes=byCat(c.slug);
+return `<section class="section menu-category" id="menu-${c.slug}"><div class="container"><div class="sec-head reveal"><div><h2>${c.name}</h2><p class="sub">${dishes.length?'Первые три карточки открываются с информацией о блюде':'Товары этого раздела будут добавлены позже'}</p></div><a class="link-more" href="#/menu/cats">К категориям ↑</a></div>${dishes.length?grid(dishes):'<div class="menu-empty reveal">Этот раздел пока наполняется</div>'}</div></section>`;
+}).join('')}
 
-<section class="px band" data-px="60">
-<img class="px-img" src="${IMGS.band}" alt="" loading="lazy" data-ph="Вкусное рядом">
-<div class="px-shade"></div>
-<div class="container">
-<h2 class="reveal">Вкусное рядом — с 2013 года</h2>
-<p class="reveal">Суши, роллы, горячие сеты и римская пицца. Заберите заказ на Водопроводной, 4 или закажите доставку.</p>
-<a class="btn btn-accent reveal" href="#/catalog/sety">Смотреть сеты</a>
-</div>
-</section>
-
-<section class="section" id="pizza-home"><div class="container">
-<div class="sec-head reveal"><div><h2>Пицца</h2><p class="sub">Все 12 пицц из действующего меню · 25 и 30 см. В демоверсии первые три карточки открываются окном: вес, состав и КБЖУ.</p></div><a class="link-more" href="#/catalog/pitstsa">Раздел пиццы ${icon('arrow')}</a></div>
-${pizzaGrid()}
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="container">
-<div class="sec-head reveal"><div><h2>Доставка</h2><p class="sub">Условия и стоимость не менялись</p></div><a class="link-more" href="#/dostavka">Подробнее ${icon('arrow')}</a></div>
+<section class="section menu-anchor" id="menu-dostavka" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Доставка и самовывоз</h2><p class="sub">Условия и стоимость не менялись</p></div></div>
 ${deliveryCards()}
-</div></section>
+<div class="info-grid" style="margin-top:16px">
+<div class="info-card reveal"><div><b>Стоимость</b><p>При заказе от ${fmt(FREE_FROM)} — бесплатно. При заказе меньшей суммы стоимость доставки подтвердит оператор.</p></div></div>
+<div class="info-card reveal"><div><b>Заказ по телефону</b><p>Пока онлайн-оформление в разработке, заказ можно оформить по телефону:</p><a class="big" href="tel:+79510973873">97-38-73</a></div></div>
+</div></div></section>
+
+<section class="section menu-anchor" id="menu-kontakty" style="padding-top:0"><div class="container">
+<div class="sec-head reveal"><div><h2>Контакты</h2><p class="sub">Ульяновск · работаем с 2013 года</p></div></div>
+<div class="info-grid">
+<div class="info-card reveal"><div><b>Телефон</b><a class="big" href="tel:+79510973873">+7 (951) 097-38-73</a><p>Короткий номер: 97-38-73</p></div></div>
+<div class="info-card reveal"><div><b>Адрес</b><p style="font-size:16px;color:var(--ink);font-weight:700">ул. Водопроводная, 4</p><p>Самовывоз и кафе</p></div></div>
+<div class="info-card reveal"><div><b>Режим работы</b><p style="font-size:16px;color:var(--ink);font-weight:700">Ежедневно 10:00–23:00</p><p>Приём заказов на доставку</p></div></div>
+<div class="info-card reveal"><div><b>Мы на связи</b><p>Группа ВКонтакте: <a href="https://vk.com/public124964062" target="_blank" rel="noopener">МЕГАСУШИ 73</a></p><p>Онлайн-оформление заказа появится в следующей версии.</p></div></div>
+</div></div></section>
 
 <section class="section" style="padding-top:0"><div class="container">
 <div class="about reveal">
@@ -640,7 +674,7 @@ ${slug==='pitstsa'?pizzaGrid():grid(items)}
 </div></section>`;
 }
 function stubInner(name){
-return `<div class="stub reveal"><div class="ic">${icon('box')}</div><h3>Раздел наполняется</h3><p>«${name}» есть в действующем меню. В демоверсии товары этого раздела ещё не перенесены — вы остаётесь на новом сайте.</p><div class="stub-btns"><a class="btn btn-accent" href="#/catalog/pitstsa">Открыть пиццу</a><a class="btn btn-ghost" href="#/">На главную</a></div></div>`;
+return `<div class="stub reveal"><div class="ic">${icon('box')}</div><h3>Раздел наполняется</h3><p>«${name}» есть в действующем меню. В демоверсии товары этого раздела ещё не перенесены — вы остаётесь на новом сайте.</p><div class="stub-btns"><a class="btn btn-accent" href="#/menu/pitstsa">Открыть пиццу</a><a class="btn btn-ghost" href="#/">На главную</a></div></div>`;
 }
 function stubView(t,p){
 return `<div class="page-head"><div class="container"><h1>${t}</h1><p class="sub">${p}</p></div></div><section class="section" style="padding-top:14px"><div class="container">${stubInner(t)}</div></section>`;
@@ -682,15 +716,20 @@ const routes={'/':homeView,'/aktsii':promoView,'/dostavka':deliveryView,'/kontak
 const titles={'/':'Мега Суши 73 — доставка суши, роллов и пиццы в Ульяновске','/aktsii':'Акции — Мега Суши 73','/dostavka':'Доставка — Мега Суши 73','/kontakty':'Контакты — Мега Суши 73'};
 function render(){
 const h=(location.hash.replace(/^#/,'')||'/');
-let html;
-if(h.startsWith('/catalog/')){html=categoryView(h.split('/')[2]);}
-else html=(routes[h]||homeView)();
-$('#app').innerHTML=html;
-window.scrollTo(0,0);
-const c=CATS.find(x=>'/catalog/'+x.slug===h);
-document.title=c?c.name+' — Мега Суши 73':(titles[h]||titles['/']);
+const menuMatch=h.match(/^\/menu\/([a-z0-9-]+)$/);
+const legacyMatch=h.match(/^\/catalog\/([a-z0-9-]+)$/);
+const oldSections={'/aktsii':'aktsii','/dostavka':'dostavka','/kontakty':'kontakty'};
+const destination=menuMatch?.[1]||legacyMatch?.[1]||oldSections[h];
+const app=$('#app');
+if(destination){
+ if(app.dataset.view!=='home'){app.innerHTML=homeView();app.dataset.view='home';afterRender();}
+ document.title=titles['/'];
+ requestAnimationFrame(()=>{const target=document.getElementById(destination==='cats'?'cats':'menu-'+destination); if(target) target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+}else{
+ app.innerHTML=(routes[h]||homeView)();app.dataset.view=h==='/'?'home':h;
+ window.scrollTo(0,0);document.title=titles[h]||titles['/'];afterRender();
+}
 $$('.main-nav a,.mnav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h));
-afterRender();
 }
 window.addEventListener('hashchange',render);
 
@@ -808,6 +847,22 @@ openModal(`<div class="modal-scrim" data-action="modal-close">
 <button class="btn btn-accent" id="mAdd" data-action="add" data-id="${p.id}" data-size="25">${icon('cart')} В корзину</button></div>
 </div></div></div>`);
 }
+function openProduct(id){
+const p=PRODUCTS[id];
+if(!p||!byCat(p.cat).slice(0,3).some(item=>item.id===p.id))return;
+if(p.cat==='pitstsa'){openPizza(id);return;}
+openModal(`<div class="modal-scrim" data-action="modal-close">
+<div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}" onclick="event.stopPropagation()">
+<div class="m-img"><img src="${p.img}" alt="${p.name}" data-ph="${p.name}"><button class="m-close" data-action="modal-close" aria-label="Закрыть">${icon('x')}</button></div>
+<div class="m-body"><h3>${p.name}</h3>
+<div class="meta">Вес: ${p.weight||'не указан'}</div>
+<div class="m-sec"><h4>Состав</h4><p>${p.comp||'Информация пока не добавлена'}</p></div>
+<div class="kbju"><div class="m-sec" style="margin-bottom:8px"><h4 style="margin:0">КБЖУ · на 100 г</h4></div>
+<div class="kbju-grid"><div><b>—</b><span>Ккал</span></div><div><b>—</b><span>Белки</span></div><div><b>—</b><span>Жиры</span></div><div><b>—</b><span>Углеводы</span></div></div>
+<p class="kbju-note">Блок подготовлен, данные заполним позже</p></div>
+<div class="m-foot"><span class="price">${fmt(p.price)}</span><button class="btn btn-accent" data-action="add" data-id="${p.id}">${icon('cart')} В корзину</button></div>
+</div></div></div>`);
+}
 document.addEventListener('change',e=>{
 if(e.target.name==='pzsize'){
 currentSize=+e.target.value;
@@ -832,10 +887,12 @@ openModal(`<div class="modal-scrim" data-action="modal-close">
 
 /* ----- Единый обработчик кликов ----- */
 document.addEventListener('click',e=>{
+const menuLink=e.target.closest('a[href^="#/menu/"]');
+if(menuLink && menuLink.getAttribute('href')===location.hash){e.preventDefault();closePanels();render();return;}
 const el=e.target.closest('[data-action]');if(!el)return;
 const a=el.dataset.action;
 if(a==='add'){addToCart(el.dataset.id,el.dataset.size?+el.dataset.size:null);}
-else if(a==='open-pizza'){openPizza(el.dataset.id);}
+else if(a==='open-product'){openProduct(el.dataset.id);}
 else if(a==='cart-open'){closePanels();openPanel('cart');}
 else if(a==='menu-open'){closePanels();openPanel('menu');}
 else if(a==='panels-close'){closePanels();}
