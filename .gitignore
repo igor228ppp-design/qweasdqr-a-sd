@@ -3,6 +3,3 @@ __pycache__/
 tools/fig/
 tools/pages.json
 tools/fonts/lib.tar.gz
-
-# собранный архив сайта (генерируется из site/)
-chertezhka-site.zip
