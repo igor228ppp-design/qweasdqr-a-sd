@@ -114,7 +114,7 @@ export function getItemIconUrl(item, star = 0) {
 
   const shape = item.shape || 'orb';
 
-  if (shape === 'twig') {
+  if (shape === 'branch') {
     g.strokeStyle = dark;
     g.lineWidth = 18;
     g.beginPath();

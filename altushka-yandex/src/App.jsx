@@ -355,7 +355,7 @@ export default function App() {
     showRewardedAd({
       simulateFallback: runSimulatedAdFallback,
       onRewarded: () => {
-        SFX.midas();
+        SFX.goldTouch();
         setRun((prev) =>
           prev
             ? {
@@ -380,7 +380,7 @@ export default function App() {
     showRewardedAd({
       simulateFallback: runSimulatedAdFallback,
       onRewarded: () => {
-        SFX.midas();
+        SFX.goldTouch();
         setRun((prev) => (prev ? { ...prev, gold: prev.gold + bonus } : prev));
         setWaveBanner((wb) => (wb ? { ...wb, pouchDoubled: true } : wb));
         showToast(`💰 Мешок монет удвоен! +${bonus} 🪙!`);
@@ -1107,8 +1107,8 @@ export default function App() {
           <div className="summary-modal comeback">
             <div className="summary-head retry">⚡ АЛЬТУХА УПАЛА В БОЮ!</div>
             <p className="summary-tip">
-              Мгновенно встать посреди боя со <strong>100% ХП, щитом и 3.5 сек Золотого Бессмертия БКБ</strong>!
-              Взрыв уничтожит обычных крипов <strong>только в ближнем круге</strong> вокруг Альтухи (боссов оттолкнёт и оглушит без урона).
+              Мгновенно встать посреди боя со <strong>100% ХП, щитом и 3.5 сек Золотого Бессмертия Аватара</strong>!
+              Взрыв уничтожит обычных призраков <strong>только в ближнем круге</strong> вокруг Альтухи (боссов оттолкнёт и оглушит без урона).
             </p>
             <div className="comeback-actions">
               <button
@@ -1116,7 +1116,7 @@ export default function App() {
                 className="btn-watch-ad big"
                 onClick={handleWatchComebackAd}
               >
-                🎬 ВОСКРЕСНУТЬ ЗА РЕКЛАМУ (100% ХП + БКБ!)
+                🎬 ВОСКРЕСНУТЬ ЗА РЕКЛАМУ (100% ХП + АВАТАР!)
               </button>
               <button
                 type="button"

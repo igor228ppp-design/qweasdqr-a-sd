@@ -128,8 +128,8 @@ export default function ArenaCanvas({
     slotCds: [0, 0, 0, 0, 0, 0],
     slotMaxCds: [1, 1, 1, 1, 1, 1],
     slotFlash: [0, 0, 0, 0, 0, 0],
-    bkbActive: false,
-    linkenReady: false,
+    avatarActive: false,
+    wardReady: false,
   });
 
   const stateRef = useRef(null);
@@ -144,9 +144,9 @@ export default function ArenaCanvas({
       st.awaitingRevive = false;
       st.hero.hp = st.stats.maxHp;
       st.hero.shield = Math.round(st.stats.maxHp * 0.35);
-      st.hero.bkbTimer = 3.5;
+      st.hero.avatarTimer = 3.5;
       st.shake = 14;
-      SFX.bkb();
+      SFX.avatar();
       // Tight protective blast ONLY in close radius (145px) — NEVER whole map & NEVER damages/one-shots Bosses!
       const REVIVE_KILL_RADIUS = 145;
       const BOSS_PUSH_RADIUS = 180;
@@ -186,7 +186,7 @@ export default function ArenaCanvas({
             });
           }
         } else if (dist <= REVIVE_KILL_RADIUS + e.r) {
-          // Only regular creeps inside the 145px ring are slain!
+          // Only regular spirits inside the 145px ring are slain!
           e.hp = 0;
         }
       }
@@ -317,8 +317,8 @@ export default function ArenaCanvas({
         hp: stats.maxHp,
         shield: 0,
         atkCd: 0.25,
-        bkbTimer: 0,
-        satanicTimer: 0,
+        avatarTimer: 0,
+        vampSurgeTimer: 0,
         hasteTimer: 0,
         slowTimer: 0,
         invulnTimer: 0.8,
@@ -362,7 +362,7 @@ export default function ArenaCanvas({
       beams: [],
       rings: [],
       vortexes: [],
-      chronoZones: [],
+      timeZones: [],
       particles: [],
       texts: [],
       spawnTimer: 0.4,
@@ -400,7 +400,7 @@ export default function ArenaCanvas({
         castCd: 2.8,
         hitCd: 0,
         stunTimer: 0,
-        hexTimer: 0,
+        polyTimer: 0,
         slowTimer: 0,
         goldVal: Math.round(18 + wave * 6),
       });
@@ -554,7 +554,7 @@ export default function ArenaCanvas({
         isCrit = true;
         dmg *= st.stats.critMult;
       }
-      if (e.hexTimer > 0) {
+      if (e.polyTimer > 0) {
         dmg *= 1.45; // Frogs take +45% bonus damage!
       }
       if (!isMagic) {
@@ -575,7 +575,7 @@ export default function ArenaCanvas({
 
       // Lifesteal & Spellvamp
       if (!isMagic && st.stats.lifestealPct > 0) {
-        const mult = st.hero.satanicTimer > 0 ? 3.2 : 1;
+        const mult = st.hero.vampSurgeTimer > 0 ? 3.2 : 1;
         addHeal((dmg * st.stats.lifestealPct * mult) / 100, false);
       }
       if (isMagic && st.stats.spellvampPct > 0) {
@@ -596,18 +596,18 @@ export default function ArenaCanvas({
     };
 
     const tryBlockIncomingControlOrSpell = (attacker) => {
-      // 1. Golden BKB Avatar blocks ALL control & magic!
-      if (st.hero.bkbTimer > 0) {
+      // 1. Golden Avatar blocks ALL control & magic!
+      if (st.hero.avatarTimer > 0) {
         st.texts.push({
           x: st.hero.x,
           y: st.hero.y - 34,
-          txt: 'ИММУНИТЕТ БКБ!',
+          txt: 'ИММУНИТЕТ АВАТАРА!',
           color: '#fde047',
           life: 0.75,
         });
         return true;
       }
-      // 2. Auto-Linken / Lotus Sphere (`spellblock`)!
+      // 2. Water Ward / Mirror Sphere (`spellblock`)!
       const sphereSlot = st.slotSkills.find((s) => s && s.skill.type === 'spellblock' && s.ready);
       if (sphereSlot) {
         sphereSlot.ready = false;
@@ -625,13 +625,13 @@ export default function ArenaCanvas({
         });
         const reflectMult = sphereSlot.skill.reflect || 0;
         if (reflectMult > 0 && attacker && attacker.hp > 0) {
-          attacker.hexTimer = Math.max(attacker.hexTimer, 2.5);
+          attacker.polyTimer = Math.max(attacker.polyTimer, 2.5);
           dealDamageToEnemy(
             attacker,
             (sphereSlot.skill.power + st.stats.magDmg * 2.2) * sphereSlot.mult * reflectMult,
             true,
             false,
-            'ОТРАЖЕНИЕ ХЕКСА!'
+            'ОТРАЖЕНИЕ ЧАР!'
           );
           st.beams.push({
             x1: st.hero.x,
@@ -660,7 +660,7 @@ export default function ArenaCanvas({
     const damageHero = (rawDmg, attacker = null, isMagicOrControl = false) => {
       const h = st.hero;
       if (h.invulnTimer > 0 || st.awaitingRevive || st.finished) return;
-      if (h.bkbTimer > 0) {
+      if (h.avatarTimer > 0) {
         if (Math.random() < 0.35) {
           st.texts.push({ x: h.x, y: h.y - 32, txt: 'АВАТАР 0', color: '#fde047', life: 0.5 });
         }
@@ -721,7 +721,7 @@ export default function ArenaCanvas({
           st.rebirthCd = 20;
           h.hp = Math.round(st.stats.maxHp * (st.stats.rebirthTier >= 8 ? 1.0 : 0.55));
           h.invulnTimer = 1.6;
-          SFX.bkb();
+          SFX.avatar();
           st.rings.push({ x: h.x, y: h.y, r: 15, maxR: 155, color: '#fb923c', alpha: 1, lw: 7 });
           st.texts.push({
             x: h.x,
@@ -798,9 +798,9 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'goldenBkb') {
-        h.bkbTimer = Math.max(h.bkbTimer, sk.dur || 2.0);
-        SFX.bkb();
+      if (sk.type === 'goldenAvatar') {
+        h.avatarTimer = Math.max(h.avatarTimer, sk.dur || 2.0);
+        SFX.avatar();
         st.rings.push({ x: h.x, y: h.y, r: 16, maxR: 135, color: '#facc15', alpha: 1, lw: 6 });
         st.texts.push({
           x: h.x,
@@ -830,10 +830,10 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'satanicSurge') {
-        h.satanicTimer = Math.max(h.satanicTimer, sk.dur || 2.5);
+      if (sk.type === 'vampSurge') {
+        h.vampSurgeTimer = Math.max(h.vampSurgeTimer, sk.dur || 2.5);
         st.rings.push({ x: h.x, y: h.y, r: 14, maxR: 120, color: '#f43f5e', alpha: 0.95, lw: 5 });
-        st.texts.push({ x: h.x, y: h.y - 36, txt: '🧛 САТАНИК ОТЖОР!', color: '#fb7185', life: 0.95 });
+        st.texts.push({ x: h.x, y: h.y - 36, txt: '🧛 КРОВАВЫЙ ПИР!', color: '#fb7185', life: 0.95 });
         return true;
       }
 
@@ -875,10 +875,10 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'chrono') {
+      if (sk.type === 'timeDome') {
         const t = toughest[0];
-        st.chronoZones.push({ x: t.x, y: t.y, r: 135, life: sk.dur || 1.6 });
-        st.texts.push({ x: t.x, y: t.y - 40, txt: '⏳ ХРОНОСФЕРА!', color: '#a5b4fc', life: 1.1, big: true });
+        st.timeZones.push({ x: t.x, y: t.y, r: 135, life: sk.dur || 1.6 });
+        st.texts.push({ x: t.x, y: t.y - 40, txt: '⏳ КУПОЛ ВРЕМЕНИ!', color: '#a5b4fc', life: 1.1, big: true });
         for (const e of living) {
           if (Math.hypot(e.x - t.x, e.y - t.y) < 140 + e.r) {
             e.stunTimer = Math.max(e.stunTimer, sk.dur || 1.6);
@@ -888,11 +888,11 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'hex') {
+      if (sk.type === 'polymorph') {
         const cnt = sk.targets || 1;
-        SFX.hex();
+        SFX.polymorph();
         toughest.slice(0, cnt).forEach((t) => {
-          t.hexTimer = Math.max(t.hexTimer, sk.dur || 2.2);
+          t.polyTimer = Math.max(t.polyTimer, sk.dur || 2.2);
           dealDamageToEnemy(t, pwr + magScale, true, false, '🐸 В ЖАБКУ!');
           st.rings.push({ x: t.x, y: t.y, r: 8, maxR: 48, color: '#e879f9', alpha: 1, lw: 4 });
         });
@@ -945,11 +945,11 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'autoBlink') {
-        // Blink away from closest threat or out of hazard circle!
+      if (sk.type === 'phaseStep') {
+        // Phase-step away from closest threat or out of hazard circle!
         const threat = nearest[0];
         if (Math.hypot(threat.x - h.x, threat.y - h.y) > 220 && st.hazards.length === 0) {
-          return false; // Hold Auto-Blink until threat is close!
+          return false; // Hold Phase-Step until threat is close!
         }
         st.rings.push({ x: h.x, y: h.y, r: 12, maxR: 110, color: '#e879f9', alpha: 1, lw: 5 });
         for (const e of nearest) {
@@ -962,7 +962,7 @@ export default function ArenaCanvas({
         h.y = Math.max(54, Math.min(st.worldH - 54, h.y + Math.sin(awayAng) * 165));
         h.invulnTimer = Math.max(h.invulnTimer, 0.55);
         st.rings.push({ x: h.x, y: h.y, r: 8, maxR: 70, color: '#f0abfc', alpha: 1, lw: 4 });
-        st.texts.push({ x: h.x, y: h.y - 34, txt: '✨ АВТО-БЛИНК!', color: '#f0abfc', life: 0.8 });
+        st.texts.push({ x: h.x, y: h.y - 34, txt: '✨ АВТО-СКАЧОК!', color: '#f0abfc', life: 0.8 });
         return true;
       }
 
@@ -1021,7 +1021,7 @@ export default function ArenaCanvas({
       }
 
       if (sk.type === 'frostNova') {
-        // Authentic Shiva's Guard expanding Arctic Frost Wave (compact balanced 195px radius!)
+        // Expanding Arctic Frost Wave (compact balanced 195px radius!)
         st.frostWaves.push({
           x: h.x,
           y: h.y,
@@ -1043,13 +1043,13 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'bashSlam') {
+      if (sk.type === 'quakeSlam') {
         const t = nearest[0];
         st.rings.push({ x: t.x, y: t.y, r: 12, maxR: 115, color: '#facc15', alpha: 1, lw: 6 });
         for (const e of living) {
           if (Math.hypot(e.x - t.x, e.y - t.y) <= 115 + e.r) {
             e.stunTimer = Math.max(e.stunTimer, sk.dur || 1.2);
-            dealDamageToEnemy(e, pwr + physScale * 1.35, false, true, 'БАШ!');
+            dealDamageToEnemy(e, pwr + physScale * 1.35, false, true, 'ОГЛУШЕНИЕ!');
           }
         }
         return true;
@@ -1076,8 +1076,8 @@ export default function ArenaCanvas({
         return true;
       }
 
-      if (sk.type === 'midas') {
-        SFX.midas();
+      if (sk.type === 'goldTouch') {
+        SFX.goldTouch();
         const nonBoss = living.filter((e) => !e.isBoss);
         const pool = nonBoss.length > 0 ? nonBoss : living;
         const targets = pool.slice(0, sk.targets || 1);
@@ -1212,7 +1212,7 @@ export default function ArenaCanvas({
         castCd: 1.3 + Math.random() * 1.5,
         hitCd: 0,
         stunTimer: 0,
-        hexTimer: 0,
+        polyTimer: 0,
         slowTimer: 0,
         dashTimer: 0,
         dashVx: 0,
@@ -1252,8 +1252,8 @@ export default function ArenaCanvas({
           slotCds: st.slotSkills.map((s) => (s ? s.cdLeft : 0)),
           slotMaxCds: st.slotSkills.map((s) => (s ? s.maxCd : 1)),
           slotFlash: st.slotSkills.map((s) => (s ? s.flash : 0)),
-          bkbActive: st.hero.bkbTimer > 0,
-          linkenReady: st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready),
+          avatarActive: st.hero.avatarTimer > 0,
+          wardReady: st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready),
         });
       }
     };
@@ -1286,15 +1286,15 @@ export default function ArenaCanvas({
         }
       }
 
-      // Solar Burn Aura (`Уголь Пламени` -> `Сверхновая Солнечного Бога`, Radiance-analog)
-      if (st.stats.radianceDps > 0) {
+      // Solar Burn Aura (`Уголь Пламени` -> `Сверхновая Солнечного Бога`, Solar Aura)
+      if (st.stats.solarBurnDps > 0) {
         const rad = 215;
         const radSlotIdx = st.slotReport.findIndex(
-          (r) => r && ITEMS_BY_ID[r.itemId]?.stats?.radianceDps > 0
+          (r) => r && ITEMS_BY_ID[r.itemId]?.stats?.solarBurnDps > 0
         );
         for (const e of st.enemies) {
           if (e.hp > 0 && Math.hypot(e.x - h.x, e.y - h.y) <= rad + e.r) {
-            const tickDmg = st.stats.radianceDps * dt * (st.shrineBuff ? 1.35 : 1);
+            const tickDmg = st.stats.solarBurnDps * dt * (st.shrineBuff ? 1.35 : 1);
             const dealt = Math.min(e.hp, tickDmg);
             e.hp -= tickDmg;
             if (radSlotIdx >= 0) st.slotReport[radSlotIdx].dmg += dealt;
@@ -1327,7 +1327,7 @@ export default function ArenaCanvas({
             castCd: 99,
             hitCd: 99,
             stunTimer: 0,
-            hexTimer: 0,
+            polyTimer: 0,
             slowTimer: 0,
             escapeTimer: 9.5,
             maxEscape: 9.5,
@@ -1397,8 +1397,8 @@ export default function ArenaCanvas({
       }
 
       // Hero timers
-      if (h.bkbTimer > 0) h.bkbTimer -= dt;
-      if (h.satanicTimer > 0) h.satanicTimer -= dt;
+      if (h.avatarTimer > 0) h.avatarTimer -= dt;
+      if (h.vampSurgeTimer > 0) h.vampSurgeTimer -= dt;
       if (h.hasteTimer > 0) h.hasteTimer -= dt;
       if (h.slowTimer > 0) h.slowTimer -= dt;
       if (h.invulnTimer > 0) h.invulnTimer -= dt;
@@ -1485,7 +1485,7 @@ export default function ArenaCanvas({
             vx: Math.cos(ang) * 560,
             vy: Math.sin(ang) * 560,
             dmg: baseShotDmg,
-            color: h.bkbTimer > 0 ? '#fde047' : '#f472b6',
+            color: h.avatarTimer > 0 ? '#fde047' : '#f472b6',
             r: 6,
             pierce: st.stats.cleavePct >= 65 ? 2 : 1,
             cleavePct: st.stats.cleavePct,
@@ -1539,7 +1539,7 @@ export default function ArenaCanvas({
         }
       }
 
-      // Sweep Shiva's-style Expanding Frost Waves!
+      // Sweep Expanding Frost Waves!
       for (let i = st.frostWaves.length - 1; i >= 0; i--) {
         const fw = st.frostWaves[i];
         fw.r += fw.speed * dt;
@@ -1574,25 +1574,25 @@ export default function ArenaCanvas({
         if (v.life <= 0) st.vortexes.splice(i, 1);
       }
 
-      // Chrono zones
-      for (let i = st.chronoZones.length - 1; i >= 0; i--) {
-        st.chronoZones[i].life -= dt;
-        if (st.chronoZones[i].life <= 0) st.chronoZones.splice(i, 1);
+      // Time dome zones
+      for (let i = st.timeZones.length - 1; i >= 0; i--) {
+        st.timeZones[i].life -= dt;
+        if (st.timeZones[i].life <= 0) st.timeZones.splice(i, 1);
       }
 
       // Boss / Charger ground hazard telegraphs
       for (let i = st.hazards.length - 1; i >= 0; i--) {
         const hz = st.hazards[i];
         hz.t += dt;
-        // If Altushka has Auto-Blink ready right before slam hits, Auto-Blink saves her!
+        // If Altushka has Phase-Step ready right before slam hits, Phase-Step saves her!
         if (hz.t >= hz.delay - 0.12 && Math.hypot(h.x - hz.x, h.y - hz.y) < hz.r) {
-          const blinkSlot = st.slotSkills.find((s) => s && s.skill.type === 'autoBlink' && s.cdLeft <= 0.4);
-          if (blinkSlot) {
-            st.activeSkillSlot = blinkSlot.slotIndex;
-            fireAutoSkill(blinkSlot);
+          const stepSlot = st.slotSkills.find((s) => s && s.skill.type === 'phaseStep' && s.cdLeft <= 0.4);
+          if (stepSlot) {
+            st.activeSkillSlot = stepSlot.slotIndex;
+            fireAutoSkill(stepSlot);
             st.activeSkillSlot = -1;
-            blinkSlot.cdLeft = blinkSlot.maxCd;
-            blinkSlot.flash = 1;
+            stepSlot.cdLeft = stepSlot.maxCd;
+            stepSlot.flash = 1;
           }
         }
         if (hz.t >= hz.delay) {
@@ -1704,7 +1704,7 @@ export default function ArenaCanvas({
           e.wanderAng += (Math.random() - 0.5) * 3.5 * dt;
           const awayAng = Math.atan2(e.y - h.y, e.x - h.x);
           const mixAng = Math.hypot(e.x - h.x, e.y - h.y) < 210 ? awayAng : e.wanderAng;
-          const gSpd = e.speed * (e.slowTimer > 0 ? 0.52 : 1) * (e.hexTimer > 0 ? 0.35 : 1);
+          const gSpd = e.speed * (e.slowTimer > 0 ? 0.52 : 1) * (e.polyTimer > 0 ? 0.35 : 1);
           if (e.stunTimer <= 0) {
             e.x = Math.max(45, Math.min(WORLD_W - 45, e.x + Math.cos(mixAng) * gSpd * dt));
             e.y = Math.max(45, Math.min(WORLD_H - 45, e.y + Math.sin(mixAng) * gSpd * dt));
@@ -1712,7 +1712,7 @@ export default function ArenaCanvas({
             e.stunTimer -= dt;
           }
           if (e.slowTimer > 0) e.slowTimer -= dt;
-          if (e.hexTimer > 0) e.hexTimer -= dt;
+          if (e.polyTimer > 0) e.polyTimer -= dt;
           continue;
         }
 
@@ -1721,19 +1721,19 @@ export default function ArenaCanvas({
           e.stunTimer -= dt;
           continue;
         }
-        if (e.hexTimer > 0) e.hexTimer -= dt;
+        if (e.polyTimer > 0) e.polyTimer -= dt;
         if (e.slowTimer > 0) e.slowTimer -= dt;
 
         const dx = h.x - e.x;
         const dy = h.y - e.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const spdMult = (e.hexTimer > 0 ? 0.35 : 1) * (e.slowTimer > 0 ? 0.52 : 1);
+        const spdMult = (e.polyTimer > 0 ? 0.35 : 1) * (e.slowTimer > 0 ? 0.52 : 1);
 
         if (e.dashTimer > 0) {
           e.dashTimer -= dt;
           e.x += e.dashVx * dt;
           e.y += e.dashVy * dt;
-        } else if (e.kind === 'archer' && dist < 235 && e.hexTimer <= 0) {
+        } else if (e.kind === 'archer' && dist < 235 && e.polyTimer <= 0) {
           // Keep slight range
           if (dist < 155) {
             e.x -= (dx / dist) * e.speed * 0.6 * spdMult * dt;
@@ -1750,8 +1750,8 @@ export default function ArenaCanvas({
           resolvePropCollisions(e, e.r * 0.85);
         }
 
-        // Enemy special attacks (disabled while Hexed into a Frog, and 42% slower when Chilled by Frost Wave!)
-        if (e.hexTimer <= 0) {
+        // Enemy special attacks (disabled while Polymorphed into a Frog, and 42% slower when Chilled by Frost Wave!)
+        if (e.polyTimer <= 0) {
           e.castCd -= dt * (e.slowTimer > 0 ? 0.58 : 1);
           if (e.kind === 'archer' && e.castCd <= 0 && dist < 370) {
             e.castCd = 2.85;
@@ -1768,7 +1768,7 @@ export default function ArenaCanvas({
               life: 2.2,
             });
           } else if (e.kind === 'shaman' && e.castCd <= 0 && dist < 410) {
-            // Swamp Shaman fires a purple HEX/CONTROL bolt -> Linken Sphere & Golden BKB counter it!
+            // Swamp Shaman fires a purple curse bolt -> Water Ward & Golden Avatar counter it!
             e.castCd = 3.9;
             st.enemyBullets.push({
               x: e.x,
@@ -1821,7 +1821,7 @@ export default function ArenaCanvas({
         }
 
         // Melee collision with Altushka (also slowed when Chilled!)
-        if (dist <= e.r + 18 && e.hitCd <= 0 && e.hexTimer <= 0) {
+        if (dist <= e.r + 18 && e.hitCd <= 0 && e.polyTimer <= 0) {
           e.hitCd = e.slowTimer > 0 ? 0.88 : 0.55;
           damageHero(e.dmg, e, false);
         }
@@ -1973,11 +1973,11 @@ export default function ArenaCanvas({
     }
 
     // 2.5D Volumetric Character Maquette of Altushka (3/4 perspective diorama style)
-    function drawAltushka25D(ctx, x, y, facing, anim, vx = 0, scale = 1, isClone = false, bkb = false) {
+    function drawAltushka25D(ctx, x, y, facing, anim, vx = 0, scale = 1, isClone = false, isAvatar = false) {
       ctx.save();
       ctx.translate(x, y);
       if (isClone) ctx.globalAlpha = 0.64;
-      const s = scale * (bkb ? 1.24 : 1.06);
+      const s = scale * (isAvatar ? 1.24 : 1.06);
       const lean = Math.max(-0.09, Math.min(0.09, (vx / 260) * 0.08));
       ctx.rotate(lean);
       ctx.scale(s * facing, s);
@@ -1991,7 +1991,7 @@ export default function ArenaCanvas({
       ctx.ellipse(0, 21, 18, 7.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = bkb ? 'rgba(253, 224, 71, 0.55)' : 'rgba(236, 72, 153, 0.28)';
+      ctx.strokeStyle = isAvatar ? 'rgba(253, 224, 71, 0.55)' : 'rgba(236, 72, 153, 0.28)';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.ellipse(0, 21, 15, 6, 0, 0, Math.PI * 2);
@@ -1999,14 +1999,14 @@ export default function ArenaCanvas({
 
       // BACK twin-tail (rendered behind body for true 2.5D depth!)
       const tailSwing = Math.sin(anim * 0.85) * 4.2;
-      ctx.strokeStyle = bkb ? '#b45309' : '#120e1c';
+      ctx.strokeStyle = isAvatar ? '#b45309' : '#120e1c';
       ctx.lineWidth = 8.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(-9, -12 + bounce);
       ctx.quadraticCurveTo(-22 - tailSwing * 0.35, -1 + bounce, -19, 12 + bounce);
       ctx.stroke();
-      ctx.strokeStyle = isClone ? '#2dd4bf' : bkb ? '#fde047' : '#be185d';
+      ctx.strokeStyle = isClone ? '#2dd4bf' : isAvatar ? '#fde047' : '#be185d';
       ctx.lineWidth = 6.5;
       ctx.beginPath();
       ctx.moveTo(-20, 4 + bounce);
@@ -2021,7 +2021,7 @@ export default function ArenaCanvas({
         ctx.roundRect(bx - 4, by + 4, 8.5, 5, 2);
         ctx.fill();
         // Boot upper leather
-        ctx.fillStyle = bkb ? '#92400e' : '#1c1629';
+        ctx.fillStyle = isAvatar ? '#92400e' : '#1c1629';
         ctx.strokeStyle = '#3b2d54';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
@@ -2038,7 +2038,7 @@ export default function ArenaCanvas({
 
       // 2.5D Volumetric Pleated Gothic Skirt (lit left, shaded right cone + elliptical hem!)
       const skirtGrad = ctx.createLinearGradient(-14, 0, 14, 14);
-      if (bkb) {
+      if (isAvatar) {
         skirtGrad.addColorStop(0, '#fef08a');
         skirtGrad.addColorStop(0.55, '#eab308');
         skirtGrad.addColorStop(1, '#854d0e');
@@ -2071,8 +2071,8 @@ export default function ArenaCanvas({
 
       // Fitted 2.5D Corset Torso & puffed sleeves
       const torsoGrad = ctx.createLinearGradient(-7, -8, 8, 2);
-      torsoGrad.addColorStop(0, bkb ? '#fde047' : '#2b2140');
-      torsoGrad.addColorStop(1, bkb ? '#a16207' : '#140e21');
+      torsoGrad.addColorStop(0, isAvatar ? '#fde047' : '#2b2140');
+      torsoGrad.addColorStop(1, isAvatar ? '#a16207' : '#140e21');
       ctx.fillStyle = torsoGrad;
       ctx.beginPath();
       ctx.roundRect(-6.8, -8.5 + bounce, 13.6, 9.5, 3);
@@ -2089,7 +2089,7 @@ export default function ArenaCanvas({
       ctx.stroke();
 
       // Swinging front arm in 2.5D
-      ctx.strokeStyle = bkb ? '#fef08a' : '#f5d5d8';
+      ctx.strokeStyle = isAvatar ? '#fef08a' : '#f5d5d8';
       ctx.lineWidth = 3.4;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -2107,16 +2107,16 @@ export default function ArenaCanvas({
 
       // 2.5D Shaded Sphere Head (3/4 turn offset toward facing!)
       const headGrad = ctx.createRadialGradient(-3, -19 + bounce, 2, 0, -16 + bounce, 13);
-      headGrad.addColorStop(0, bkb ? '#fef9c3' : '#fff1f2');
-      headGrad.addColorStop(0.7, bkb ? '#fde047' : '#f7d4d8');
-      headGrad.addColorStop(1, bkb ? '#ca8a04' : '#cfa2ab');
+      headGrad.addColorStop(0, isAvatar ? '#fef9c3' : '#fff1f2');
+      headGrad.addColorStop(0.7, isAvatar ? '#fde047' : '#f7d4d8');
+      headGrad.addColorStop(1, isAvatar ? '#ca8a04' : '#cfa2ab');
       ctx.fillStyle = headGrad;
       ctx.beginPath();
       ctx.arc(0, -16.5 + bounce, 11.2, 0, Math.PI * 2);
       ctx.fill();
 
       // Layered 3D Bangs & Crown Hair
-      ctx.fillStyle = bkb ? '#a16207' : '#171126';
+      ctx.fillStyle = isAvatar ? '#a16207' : '#171126';
       ctx.beginPath();
       ctx.arc(0, -18.5 + bounce, 11.8, Math.PI * 0.92, Math.PI * 2.08);
       ctx.fill();
@@ -2129,13 +2129,13 @@ export default function ArenaCanvas({
       ctx.fill();
 
       // FRONT twin-tail (in front of shoulder for 2.5D volume!)
-      ctx.strokeStyle = bkb ? '#ca8a04' : '#1d1630';
+      ctx.strokeStyle = isAvatar ? '#ca8a04' : '#1d1630';
       ctx.lineWidth = 8.2;
       ctx.beginPath();
       ctx.moveTo(10, -15 + bounce);
       ctx.quadraticCurveTo(22 + tailSwing * 0.4, -3 + bounce, 18.5, 11 + bounce);
       ctx.stroke();
-      ctx.strokeStyle = isClone ? '#5eead4' : bkb ? '#fef08a' : '#f43f5e';
+      ctx.strokeStyle = isClone ? '#5eead4' : isAvatar ? '#fef08a' : '#f43f5e';
       ctx.lineWidth = 6.2;
       ctx.beginPath();
       ctx.moveTo(19.5, 3 + bounce);
@@ -2172,8 +2172,8 @@ export default function ArenaCanvas({
       ctx.save();
       ctx.translate(e.x, e.y);
 
-      if (e.hexTimer > 0) {
-        // HEXED INTO A GREEN FROG!
+      if (e.polyTimer > 0) {
+        // POLYMORPHED INTO A GREEN FROG!
         const hop = Math.abs(Math.sin(elapsed * 10)) * 6;
         ctx.fillStyle = '#22c55e';
         ctx.strokeStyle = '#14532d';
@@ -2567,7 +2567,7 @@ export default function ArenaCanvas({
       ctx.strokeRect(4, 4, WORLD_W - 8, WORLD_H - 8);
 
       // Solar Burn Aura + Crisp Fiery Outline (`Аура Пекла` at 215px!)
-      if (st.stats.radianceDps > 0) {
+      if (st.stats.solarBurnDps > 0) {
         const burnRad = 215;
         const rg = ctx.createRadialGradient(h.x, h.y, 24, h.x, h.y, burnRad);
         rg.addColorStop(0, 'rgba(251, 146, 60, 0.02)');
@@ -2615,7 +2615,7 @@ export default function ArenaCanvas({
         ctx.restore();
       }
 
-      // Expanding Shiva's Guard Frost Waves (195px)!
+      // Expanding Frost Waves (195px)!
       for (const fw of st.frostWaves) {
         const fade = Math.max(0.18, 1 - fw.r / fw.maxR);
         ctx.save();
@@ -2633,8 +2633,8 @@ export default function ArenaCanvas({
         ctx.restore();
       }
 
-      // Chrono domes
-      for (const cz of st.chronoZones) {
+      // Time domes
+      for (const cz of st.timeZones) {
         ctx.fillStyle = 'rgba(99, 102, 241, 0.24)';
         ctx.strokeStyle = '#a5b4fc';
         ctx.lineWidth = 3;
@@ -2716,7 +2716,7 @@ export default function ArenaCanvas({
         } else if (item.kind === 'clone') {
           drawAltushka25D(ctx, item.cx, item.cy, h.facing, h.anim + item.c, h.vx, 0.86, true, false);
         } else {
-          drawAltushka25D(ctx, h.x, h.y, h.facing, h.anim, h.vx, 1.04, false, h.bkbTimer > 0);
+          drawAltushka25D(ctx, h.x, h.y, h.facing, h.anim, h.vx, 1.04, false, h.avatarTimer > 0);
         }
       }
 
@@ -2725,8 +2725,8 @@ export default function ArenaCanvas({
         if (p.kind === 'tree') drawTreeCanopy(ctx, p, h, activeBoss);
       }
 
-      // Active Golden BKB Halo
-      if (h.bkbTimer > 0) {
+      // Active Golden Avatar Halo
+      if (h.avatarTimer > 0) {
         ctx.strokeStyle = '#fde047';
         ctx.lineWidth = 3.5;
         ctx.beginPath();
@@ -2734,8 +2734,8 @@ export default function ArenaCanvas({
         ctx.stroke();
       }
 
-      // Active Satanic Crimson Aura
-      if (h.satanicTimer > 0) {
+      // Active Crimson Feast Aura
+      if (h.vampSurgeTimer > 0) {
         ctx.strokeStyle = '#f43f5e';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -2743,9 +2743,9 @@ export default function ArenaCanvas({
         ctx.stroke();
       }
 
-      // Active Linken Water Sphere Bubble
-      const hasReadyLinken = st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready);
-      if (hasReadyLinken) {
+      // Active Water Ward Bubble
+      const hasReadyWard = st.slotSkills.some((s) => s && s.skill.type === 'spellblock' && s.ready);
+      if (hasReadyWard) {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
         ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
         ctx.lineWidth = 2.5;
@@ -2898,8 +2898,8 @@ export default function ArenaCanvas({
             >
               {diffCfg.badge}
             </span>
-            {hudState.bkbActive && <span className="buff-pill gold">👑 АВАТАР БКБ</span>}
-            {hudState.linkenReady && <span className="buff-pill cyan">💧 СФЕРА ГОТОВА</span>}
+            {hudState.avatarActive && <span className="buff-pill gold">👑 ЗОЛОТОЙ АВАТАР</span>}
+            {hudState.wardReady && <span className="buff-pill cyan">💧 СФЕРА ГОТОВА</span>}
             {(activeRunes.damage || 0) > 0 && <span className="buff-pill red">⚔️ РУНА ×2 УР</span>}
             {(activeRunes.hp || 0) > 0 && <span className="buff-pill orange">🛡️ РУНА ХП</span>}
             {(activeRunes.arcane || 0) > 0 && <span className="buff-pill violet">🔮 РУНА КД</span>}

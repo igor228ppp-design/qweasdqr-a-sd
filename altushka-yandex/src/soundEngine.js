@@ -124,15 +124,15 @@ export const SFX = {
     playTone(980, 1480, 0.14, 'sine', 0.13, 0);
     playTone(1480, 1960, 0.16, 'triangle', 0.1, 0.05);
   },
-  hex() {
+  polymorph() {
     playTone(340, 190, 0.11, 'square', 0.07, 0);
     playTone(240, 420, 0.11, 'square', 0.07, 0.08);
   },
-  bkb() {
+  avatar() {
     playTone(293.66, 587.33, 0.32, 'triangle', 0.16, 0);
     playTone(440, 880, 0.35, 'sine', 0.14, 0.06);
   },
-  midas() {
+  goldTouch() {
     playTone(784, 1175, 0.11, 'triangle', 0.13, 0);
     playTone(1175, 1568, 0.16, 'sine', 0.13, 0.06);
     playTone(1568, 2093, 0.2, 'sine', 0.11, 0.12);

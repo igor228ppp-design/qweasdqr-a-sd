@@ -12,7 +12,7 @@ export const BRANCHES = [
     "unlockEarlyCost": 0,
     "starterCost": 15,
     "posterFile": "merge-tree-1-mana.png",
-    "desc": "Авто-сферы от хекса, красный лазер, метеоры, превращение в жабок и ускорение КД всех слотов",
+    "desc": "Авто-сферы от проклятий, красный лазер, метеоры, превращение в жабок и ускорение КД всех слотов",
     "title": "ВЕТКА №1: МАНА, КОНТРОЛЬ И ЗАЩИТНЫЕ СФЕРЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Старт с 1-й волны • Ствол (4 ступени) -> Развилка №1 (3 школы) -> Развилка №2 (6 Божественных Авто-Реликтов)",
     "accent": [
@@ -83,7 +83,7 @@ export const BRANCHES = [
     "unlockEarlyCost": 220,
     "starterCost": 19,
     "posterFile": "merge-tree-2-damage.png",
-    "desc": "Красные криты, Божественная Рапира, пробитие брони боссов, казнь и баш-кувалда",
+    "desc": "Красные криты, Солнечный Эспадон, пробитие брони боссов, казнь и молот оглушения",
     "title": "ВЕТКА №2: УРОН, КРИТЫ, ПРОБИТИЕ И СЕКИРЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 3-й волны • Ствол (4 ступени) -> Развилка №1 (3 стиля боя) -> 6 Божественных Орудий",
     "accent": [
@@ -154,7 +154,7 @@ export const BRANCHES = [
     "unlockEarlyCost": 520,
     "starterCost": 22,
     "posterFile": "merge-tree-3-speed.png",
-    "desc": "Быстрый бег Альтухи, цепные молнии, увороты, авто-блинк и армия из 3 клонов",
+    "desc": "Быстрый бег Альтухи, цепные молнии, увороты, авто-скачок и армия из 3 клонов",
     "title": "ВЕТКА №3: СКОРОСТЬ, УКЛОНЕНИЕ, МОЛНИИ И КЛОНЫ (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
     "subtitle": "Открывается с Босса 6-й волны • Быстрый бег Альтухи от кругов босса, пулемётная атака и армия иллюзий",
     "accent": [
@@ -219,15 +219,15 @@ export const BRANCHES = [
   {
     "index": 3,
     "key": "hp",
-    "shortName": "ХП, Шипы и БКБ",
+    "shortName": "ХП, Шипы и Аватар",
     "emoji": "🛡️",
     "unlockWave": 15,
     "unlockEarlyCost": 1200,
     "starterCost": 25,
     "posterFile": "merge-tree-4-hp.png",
-    "desc": "Прибавка ХП, шипы-возвратка, ледяная нова, Золотой Аватар (БКБ) и защита от ваншота",
+    "desc": "Прибавка ХП, шипы-возвратка, ледяная нова, Золотой Аватар и защита от ваншота",
     "title": "ВЕТКА №4: ХП, БРОНЯ, ШИПЫ-ВОЗВРАТКА И АВАТАР (28 ПРЕДМЕТОВ • ТИР 1 -> ТИР 9)",
-    "subtitle": "Открывается с Босса 10-й волны • Чтоб Босс не шотал: блок урона, возвратка шипами и Золотое БКБ на КД!",
+    "subtitle": "Открывается с Босса 10-й волны • Чтоб Босс не шотал: блок урона, возвратка шипами и Золотой Аватар на КД!",
     "accent": [
       251,
       146,
@@ -442,7 +442,7 @@ export const ITEMS_LIST = [
     "name": "Сухая Веточка",
     "st1": "+2 Маг • +4 ХП",
     "st2": "База (15 золота)",
-    "shape": "twig",
+    "shape": "branch",
     "c1": [
       94,
       234,
@@ -476,7 +476,7 @@ export const ITEMS_LIST = [
     "name": "Живой Росток",
     "st1": "+5 Маг • +8 ХП • +3% КД",
     "st2": "Копит ману с тычек",
-    "shape": "twig",
+    "shape": "branch",
     "c1": [
       56,
       189,
@@ -510,7 +510,7 @@ export const ITEMS_LIST = [
     "name": "Рунный Тотем",
     "st1": "+11 Маг • +15 ХП • +6% КД",
     "st2": "КД 10с: +40 ХП",
-    "shape": "twig",
+    "shape": "branch",
     "c1": [
       129,
       140,
@@ -828,7 +828,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Водная Линка",
+    "name": "Водный Оберег",
     "st1": "+226 Маг • +18% КД",
     "st2": "КД 6.5с: авто-блок стана",
     "shape": "orb",
@@ -867,9 +867,9 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Зеркальный Лотос",
+    "name": "Зеркальная Сфера",
     "st1": "+480 Маг • +24% КД",
-    "st2": "КД 5.5с: отражает хекс!",
+    "st2": "КД 5.5с: отражает чары!",
     "shape": "orb",
     "c1": [
       34,
@@ -969,7 +969,7 @@ export const ITEMS_LIST = [
       "maxHp": 140
     },
     "skill": {
-      "type": "chrono",
+      "type": "timeDome",
       "cd": 9.2,
       "dur": 1.2,
       "power": 1316,
@@ -1009,7 +1009,7 @@ export const ITEMS_LIST = [
       "maxHp": 260
     },
     "skill": {
-      "type": "chrono",
+      "type": "timeDome",
       "cd": 8.2,
       "dur": 1.6,
       "power": 2800,
@@ -1047,7 +1047,7 @@ export const ITEMS_LIST = [
       "maxHp": 480
     },
     "skill": {
-      "type": "chrono",
+      "type": "timeDome",
       "cd": 7.0,
       "dur": 2.1,
       "power": 6020,
@@ -1316,12 +1316,12 @@ export const ITEMS_LIST = [
       "cdrPct": 22
     },
     "skill": {
-      "type": "hex",
+      "type": "polymorph",
       "cd": 6.4,
       "targets": 1,
       "dur": 1.9,
       "power": 1410,
-      "label": "Хекс в жабку"
+      "label": "Чары жабки"
     }
   },
   {
@@ -1356,12 +1356,12 @@ export const ITEMS_LIST = [
       "cdrPct": 28
     },
     "skill": {
-      "type": "hex",
+      "type": "polymorph",
       "cd": 5.2,
       "targets": 2,
       "dur": 2.3,
       "power": 3000,
-      "label": "Хекс в жабку"
+      "label": "Чары жабки"
     }
   },
   {
@@ -1394,12 +1394,12 @@ export const ITEMS_LIST = [
       "cdrPct": 35
     },
     "skill": {
-      "type": "hex",
+      "type": "polymorph",
       "cd": 4.1,
       "targets": 3,
       "dur": 2.8,
       "power": 6450,
-      "label": "Хекс в жабку"
+      "label": "Чары жабки"
     }
   },
   {
@@ -1448,7 +1448,7 @@ export const ITEMS_LIST = [
     "pathIndex": 5,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Ядро Октарина",
+    "name": "Ядро Эфира",
     "st1": "+280 Маг • +38% КД",
     "st2": "Ускоряет ВСЕ слоты!",
     "shape": "orb",
@@ -1855,7 +1855,7 @@ export const ITEMS_LIST = [
       "cleavePct": 35
     },
     "skill": {
-      "type": "bashSlam",
+      "type": "quakeSlam",
       "cd": 5.5,
       "dur": 0.9,
       "power": 378,
@@ -1895,7 +1895,7 @@ export const ITEMS_LIST = [
       "cleavePct": 45
     },
     "skill": {
-      "type": "bashSlam",
+      "type": "quakeSlam",
       "cd": 4.8,
       "dur": 0.9,
       "power": 792,
@@ -2053,7 +2053,7 @@ export const ITEMS_LIST = [
       "type": "cleaveWave",
       "cd": 4.2,
       "power": 3008,
-      "label": "Луч Рапиры"
+      "label": "Луч Света"
     }
   },
   {
@@ -2092,7 +2092,7 @@ export const ITEMS_LIST = [
       "type": "cleaveWave",
       "cd": 3.6,
       "power": 6400,
-      "label": "Луч Рапиры"
+      "label": "Луч Света"
     }
   },
   {
@@ -2102,7 +2102,7 @@ export const ITEMS_LIST = [
     "pathIndex": 1,
     "tier": 9,
     "tierLabel": "Т9 БОГ",
-    "name": "Божественная Рапира",
+    "name": "Солнечный Эспадон",
     "st1": "+1750 Ур • +25% Крит",
     "st2": "Абсолютный рекорд тычки!",
     "shape": "sword",
@@ -2129,7 +2129,7 @@ export const ITEMS_LIST = [
       "type": "cleaveWave",
       "cd": 3.0,
       "power": 13760,
-      "label": "Луч Рапиры"
+      "label": "Луч Света"
     }
   },
   {
@@ -2251,7 +2251,7 @@ export const ITEMS_LIST = [
     "pathIndex": 3,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Теневой Клинок",
+    "name": "Сумеречный Меч",
     "st1": "+230 Ур",
     "st2": "Удар из тени х3 урон!",
     "shape": "dagger",
@@ -2289,7 +2289,7 @@ export const ITEMS_LIST = [
     "pathIndex": 3,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Серебряная Грань",
+    "name": "Лунное Лезвие",
     "st1": "+460 Ур",
     "st2": "КД 4.5с: отключает босса!",
     "shape": "dagger",
@@ -2475,7 +2475,7 @@ export const ITEMS_LIST = [
     "pathIndex": 5,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Крушитель Черепов",
+    "name": "Каменный Молот",
     "st1": "+240 Ур",
     "st2": "Сбивает каст боссам!",
     "shape": "axe",
@@ -2499,11 +2499,11 @@ export const ITEMS_LIST = [
       "physDmg": 240
     },
     "skill": {
-      "type": "bashSlam",
+      "type": "quakeSlam",
       "cd": 3.6,
       "dur": 1.0,
       "power": 2068,
-      "label": "Мега-Баш"
+      "label": "Удар Титана"
     }
   },
   {
@@ -2537,11 +2537,11 @@ export const ITEMS_LIST = [
       "physDmg": 480
     },
     "skill": {
-      "type": "bashSlam",
+      "type": "quakeSlam",
       "cd": 2.9,
       "dur": 1.3,
       "power": 4400,
-      "label": "Мега-Баш"
+      "label": "Удар Титана"
     }
   },
   {
@@ -2573,11 +2573,11 @@ export const ITEMS_LIST = [
       "physDmg": 1000
     },
     "skill": {
-      "type": "bashSlam",
+      "type": "quakeSlam",
       "cd": 2.1,
       "dur": 1.7,
       "power": 9460,
-      "label": "Мега-Баш"
+      "label": "Удар Титана"
     }
   },
   {
@@ -2920,7 +2920,7 @@ export const ITEMS_LIST = [
       "moveSpeedPct": 34
     },
     "skill": {
-      "type": "autoBlink",
+      "type": "phaseStep",
       "cd": 6.2,
       "power": 315,
       "label": "Турбо-рывок"
@@ -2933,7 +2933,7 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 6,
     "tierLabel": "Т6-В ★",
-    "name": "Реактивные Тревела",
+    "name": "Звёздные Скороходы",
     "st1": "+55% Атк • +46% Бег",
     "st2": "Турбо-скорость! (РАЗВИЛКА)",
     "shape": "boot",
@@ -2959,7 +2959,7 @@ export const ITEMS_LIST = [
       "moveSpeedPct": 46
     },
     "skill": {
-      "type": "autoBlink",
+      "type": "phaseStep",
       "cd": 5.2,
       "power": 660,
       "label": "Турбо-рывок"
@@ -3011,7 +3011,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Алебарды Иллюзий",
+    "name": "Зеркальные Глефы",
     "st1": "+125% Атк • +44% Бег • 2 Клон(а)",
     "st2": "Клоны бьют твоим уроном!",
     "shape": "twinblade",
@@ -3435,9 +3435,9 @@ export const ITEMS_LIST = [
     "pathIndex": 4,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Кинжал Мерцания",
+    "name": "Клинок Скачка",
     "st1": "+50% Атк • +52% Бег • +12% Уворот",
-    "st2": "Сам блинкает из круга босса!",
+    "st2": "Сам переносит из круга босса!",
     "shape": "boot",
     "c1": [
       192,
@@ -3461,10 +3461,10 @@ export const ITEMS_LIST = [
       "evasionPct": 12
     },
     "skill": {
-      "type": "autoBlink",
+      "type": "phaseStep",
       "cd": 5.2,
       "power": 1880,
-      "label": "Авто-Блинк"
+      "label": "Авто-Скачок"
     }
   },
   {
@@ -3500,10 +3500,10 @@ export const ITEMS_LIST = [
       "evasionPct": 18
     },
     "skill": {
-      "type": "autoBlink",
+      "type": "phaseStep",
       "cd": 3.8,
       "power": 4000,
-      "label": "Авто-Блинк"
+      "label": "Авто-Скачок"
     }
   },
   {
@@ -3537,10 +3537,10 @@ export const ITEMS_LIST = [
       "evasionPct": 26
     },
     "skill": {
-      "type": "autoBlink",
+      "type": "phaseStep",
       "cd": 3.0,
       "power": 8600,
-      "label": "Авто-Блинк"
+      "label": "Авто-Скачок"
     }
   },
   {
@@ -3772,7 +3772,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 4,
     "tierLabel": "Т4 ★",
-    "name": "Багровый Авангард",
+    "name": "Алый Заслон",
     "st1": "+145 ХП • +7 Брони",
     "st2": "РАЗВИЛКА №1 (3 ПУТИ)",
     "shape": "shield",
@@ -3991,11 +3991,11 @@ export const ITEMS_LIST = [
       "maxHp": 210
     },
     "skill": {
-      "type": "goldenBkb",
+      "type": "goldenAvatar",
       "cd": 11.5,
       "dur": 1.2,
       "power": 294,
-      "label": "Аватар БКБ"
+      "label": "Золотой Аватар"
     }
   },
   {
@@ -4030,11 +4030,11 @@ export const ITEMS_LIST = [
       "maxHp": 360
     },
     "skill": {
-      "type": "goldenBkb",
+      "type": "goldenAvatar",
       "cd": 10.0,
       "dur": 1.5,
       "power": 616,
-      "label": "Аватар БКБ"
+      "label": "Золотой Аватар"
     }
   },
   {
@@ -4522,7 +4522,7 @@ export const ITEMS_LIST = [
       "maxHp": 600
     },
     "skill": {
-      "type": "goldenBkb",
+      "type": "goldenAvatar",
       "cd": 9.0,
       "dur": 1.8,
       "power": 1692,
@@ -4538,7 +4538,7 @@ export const ITEMS_LIST = [
     "tierLabel": "Т8",
     "name": "Корона Божества",
     "st1": "+1020 ХП",
-    "st2": "Во время БКБ +50% урона!",
+    "st2": "В форме Аватара +50% урона!",
     "shape": "crown",
     "c1": [
       253,
@@ -4560,7 +4560,7 @@ export const ITEMS_LIST = [
       "maxHp": 1020
     },
     "skill": {
-      "type": "goldenBkb",
+      "type": "goldenAvatar",
       "cd": 7.5,
       "dur": 2.2,
       "power": 3600,
@@ -4596,7 +4596,7 @@ export const ITEMS_LIST = [
       "maxHp": 1750
     },
     "skill": {
-      "type": "goldenBkb",
+      "type": "goldenAvatar",
       "cd": 6.0,
       "dur": 2.7,
       "power": 7740,
@@ -4899,7 +4899,7 @@ export const ITEMS_LIST = [
       "atkSpeedPct": 14
     },
     "skill": {
-      "type": "satanicSurge",
+      "type": "vampSurge",
       "cd": 8.0,
       "dur": 2.0,
       "power": 336,
@@ -4913,7 +4913,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 6,
     "tierLabel": "Т6-А ★",
-    "name": "Маска Безумия",
+    "name": "Маска Ярости",
     "st1": "+28% Атк • +14% Вамп",
     "st2": "Бешеный отжор! (РАЗВИЛКА)",
     "shape": "fang",
@@ -4939,7 +4939,7 @@ export const ITEMS_LIST = [
       "atkSpeedPct": 28
     },
     "skill": {
-      "type": "satanicSurge",
+      "type": "vampSurge",
       "cd": 7.0,
       "dur": 2.0,
       "power": 704,
@@ -5030,7 +5030,7 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 5,
     "tierLabel": "Т5-В",
-    "name": "Урна Духов",
+    "name": "Чаша Духов",
     "st1": "+10 ХП/с",
     "st2": "+50 ХП за каждого моба!",
     "shape": "ankh",
@@ -5134,11 +5134,11 @@ export const ITEMS_LIST = [
       "physDmg": 140
     },
     "skill": {
-      "type": "satanicSurge",
+      "type": "vampSurge",
       "cd": 7.0,
       "dur": 2.4,
       "power": 2068,
-      "label": "Отжор Сатаника"
+      "label": "Кровавый Пир"
     }
   },
   {
@@ -5173,11 +5173,11 @@ export const ITEMS_LIST = [
       "physDmg": 290
     },
     "skill": {
-      "type": "satanicSurge",
+      "type": "vampSurge",
       "cd": 6.0,
       "dur": 2.4,
       "power": 4400,
-      "label": "Отжор Сатаника"
+      "label": "Кровавый Пир"
     }
   },
   {
@@ -5187,7 +5187,7 @@ export const ITEMS_LIST = [
     "pathIndex": 0,
     "tier": 9,
     "tierLabel": "Т9 БОГ",
-    "name": "Клык Сатаника",
+    "name": "Клык Древнего Вампира",
     "st1": "+620 Ур • +35% Вамп",
     "st2": "С 1 удара заливает фулл столб ХП!",
     "shape": "fang",
@@ -5210,11 +5210,11 @@ export const ITEMS_LIST = [
       "physDmg": 620
     },
     "skill": {
-      "type": "satanicSurge",
+      "type": "vampSurge",
       "cd": 5.2,
       "dur": 2.4,
       "power": 9460,
-      "label": "Отжор Сатаника"
+      "label": "Кровавый Пир"
     }
   },
   {
@@ -5224,7 +5224,7 @@ export const ITEMS_LIST = [
     "pathIndex": 1,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Камень Крови",
+    "name": "Рубин Жизни",
     "st1": "+180 ХП • +8% Вамп • +14% Маг-Вамп",
     "st2": "Лечится от лазеров и молний!",
     "shape": "fang",
@@ -5607,7 +5607,7 @@ export const ITEMS_LIST = [
     "pathIndex": 4,
     "tier": 8,
     "tierLabel": "Т8",
-    "name": "Эгида Бессмертия",
+    "name": "Печать Возрождения",
     "st1": "+55 ХП/с",
     "st2": "При вставании оглушает всех!",
     "shape": "ankh",
@@ -5681,7 +5681,7 @@ export const ITEMS_LIST = [
     "pathIndex": 5,
     "tier": 7,
     "tierLabel": "Т7",
-    "name": "Сосуд Теней",
+    "name": "Флакон Мрака",
     "st1": "+32 ХП/с",
     "st2": "Высасывает 8% ХП у босса!",
     "shape": "ankh",
@@ -5890,7 +5890,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 34
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 10.0,
       "mult": 2,
       "targets": 1,
@@ -5934,7 +5934,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 48
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 10.0,
       "mult": 2,
       "targets": 1,
@@ -5975,7 +5975,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 62
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 8.0,
       "mult": 3,
       "targets": 1,
@@ -6017,7 +6017,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 78
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 6.5,
       "mult": 4.5,
       "targets": 1,
@@ -6055,7 +6055,7 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 58,
       "goldPerSec": 8.5,
-      "radianceDps": 45,
+      "solarBurnDps": 45,
       "magnetBonus": 62
     },
     "skill": {
@@ -6096,7 +6096,7 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 85,
       "goldPerSec": 17,
-      "radianceDps": 105,
+      "solarBurnDps": 105,
       "magnetBonus": 78
     },
     "skill": {
@@ -6154,7 +6154,7 @@ export const ITEMS_LIST = [
     "pathIndex": 2,
     "tier": 6,
     "tierLabel": "Т6-В ★",
-    "name": "Ярость Фармилы",
+    "name": "Золотой Колун",
     "st1": "+120 Ур • +85% Голды",
     "st2": "Чистит стаи! (РАЗВИЛКА)",
     "shape": "axe",
@@ -6222,7 +6222,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 96
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 5.2,
       "mult": 6,
       "targets": 1,
@@ -6263,7 +6263,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 118
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 4.0,
       "mult": 8,
       "targets": 2,
@@ -6302,7 +6302,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 145
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 3.0,
       "mult": 11,
       "targets": 2,
@@ -6345,7 +6345,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 96
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 6.0,
       "mult": 4,
       "targets": 1,
@@ -6388,7 +6388,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 118
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 5.0,
       "mult": 4,
       "targets": 1,
@@ -6403,7 +6403,7 @@ export const ITEMS_LIST = [
     "pathIndex": 1,
     "tier": 9,
     "tierLabel": "Т9 БОГ",
-    "name": "Философский Камень",
+    "name": "Кристалл Изобилия",
     "st1": "+290% Голды",
     "st2": "С боссов сыпется готовый хай-тир!",
     "shape": "coin",
@@ -6429,7 +6429,7 @@ export const ITEMS_LIST = [
       "magnetBonus": 145
     },
     "skill": {
-      "type": "midas",
+      "type": "goldTouch",
       "cd": 4.0,
       "mult": 4,
       "targets": 1,
@@ -6467,7 +6467,7 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 125,
       "goldPerSec": 35,
-      "radianceDps": 250,
+      "solarBurnDps": 250,
       "magnetBonus": 96
     },
     "skill": {
@@ -6507,7 +6507,7 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 185,
       "goldPerSec": 72,
-      "radianceDps": 560,
+      "solarBurnDps": 560,
       "magnetBonus": 118
     },
     "skill": {
@@ -6545,7 +6545,7 @@ export const ITEMS_LIST = [
     "stats": {
       "goldBonusPct": 280,
       "goldPerSec": 150,
-      "radianceDps": 1300,
+      "solarBurnDps": 1300,
       "magnetBonus": 145
     },
     "skill": {
@@ -7003,7 +7003,7 @@ export function computeHeroStats(equippedSlots, activeRunes = {}) {
     healToDmg: 0,
     rebirthTier: 0,
     killHeal: 0,
-    radianceDps: 0,
+    solarBurnDps: 0,
     goldToDmgPct: 0,
     bankInterestPct: 0,
     lootDropTier: 0,
