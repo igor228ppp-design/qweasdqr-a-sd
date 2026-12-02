@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика обработки персональных данных — ЧЕРТЁЖКА</title>
+  <meta name="description" content="Как студия ЧЕРТЁЖКА обрабатывает и защищает персональные данные, оставленные в форме заявки.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F0ECE3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    .doc{padding:calc(var(--header-h) + 40px) 0 clamp(64px,8vw,110px)}
+    .doc__head{display:grid;gap:18px;padding-bottom:clamp(24px,3vw,40px);border-bottom:2px solid var(--ink);margin-bottom:clamp(24px,3vw,40px)}
+    .doc__title{font-family:var(--font-display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:.9}
+    .doc__title em{font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none}
+    .doc__meta{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 28px}
+    .doc__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+    .doc__body h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1;margin-bottom:10px}
+    .doc__card h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1;margin-bottom:10px}
+    .doc__card h2 span{color:var(--red);font-family:var(--font-mono);font-size:13px;font-weight:400;letter-spacing:.08em;margin-right:10px;vertical-align:top}
+    .doc__body h2 span{color:var(--red);font-family:var(--font-mono);font-size:13px;font-weight:400;letter-spacing:.08em;margin-right:10px;vertical-align:top}
+    .doc__body p,.doc__body li{font-size:15.5px;line-height:1.6;color:#2b2a26}
+    .doc__body p + p{margin-top:10px}
+    .doc__body ul{display:grid;gap:8px;margin-top:6px}
+    .doc__body ul li{display:flex;gap:10px}
+    .doc__body ul li::before{content:'+';color:var(--red);font-family:var(--font-mono);font-weight:700}
+    .doc__card p{max-width:62em}
+    .doc__card{border:2px solid var(--ink);background:var(--paper-3);padding:clamp(18px,2vw,26px);box-shadow:8px 8px 0 var(--ink)}
+    .doc__back{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin-top:clamp(28px,4vw,48px);font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
+    .doc__back:hover{color:var(--red)}
+    .doc__contacts{display:grid;gap:4px;font-family:var(--font-mono);font-size:13px;margin-top:8px}
+    .doc__contacts a{border-bottom:1px solid var(--line)}
+    @media (max-width:900px){.doc__body{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header is-scrolled">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Чертёжка — на главную">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8.5"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/></svg>
+        <span class="logo__name">ЧЕРТЁЖКА</span>
+        <span class="logo__tag">студия<br>веб-разработки</span>
+      </a>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="index.html">На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="container">
+      <div class="sheet-bar"><span>Документ 01</span><span>Персональные данные</span><span>Ред. 1.0</span><span>Чертёжка ©</span></div>
+
+      <div class="doc__head">
+        <h1 class="doc__title">Политика <em>обработки</em> персональных данных</h1>
+        <p class="doc__meta"><span>Действует с 1 января 2026 года</span><span>152-ФЗ</span><span>Студия ЧЕРТЁЖКА</span></p>
+      </div>
+
+      <div class="doc__body">
+        <div>
+          <h2><span>01</span>Общие положения</h2>
+          <p>Эта политика объясняет, какие данные студия «ЧЕРТЁЖКА» (далее — Студия) получает через сайт, зачем они нужны и что с ними происходит дальше. Мы собираем минимум: только то, без чего нельзя ответить на заявку и обсудить проект.</p>
+          <p>Отправляя форму на сайте, вы соглашаетесь с этой политикой. Если не согласны — просто напишите нам напрямую в Telegram или на почту, форма для этого не обязательна.</p>
+
+          <h2 style="margin-top:34px"><span>02</span>Какие данные мы собираем</h2>
+          <ul>
+            <li>имя, которым вы себя назвали в форме;</li>
+            <li>телефон, ник в Telegram или адрес почты — любой удобный вам контакт;</li>
+            <li>тип проекта, бюджет и текст описания задачи;</li>
+            <li>обезличенные технические данные: страницы, которые вы открыли, тип устройства и браузера.</li>
+          </ul>
+          <p style="margin-top:12px">Мы не запрашиваем паспортные данные, данные банковских карт и любую информацию, не связанную с проектом.</p>
+        </div>
+
+        <div>
+          <h2><span>03</span>Зачем мы это делаем</h2>
+          <ul>
+            <li>ответить на заявку и уточнить задачу;</li>
+            <li>подготовить оценку сроков и стоимости;</li>
+            <li>вести переписку по проекту и договору;</li>
+            <li>понимать, какие страницы сайта полезны, и улучшать их.</li>
+          </ul>
+          <p style="margin-top:12px">Мы не передаём данные для рекламы третьих лиц и не продаём базы контактов.</p>
+
+          <h2 style="margin-top:34px"><span>04</span>Кто имеет доступ</h2>
+          <p>Данные видят только сотрудники Студии, которые работают с вашей заявкой. Внешние сервисы могут обрабатывать их как технические подрядчики — хостинг, почта, мессенджеры, — в объёме, необходимом для доставки сообщения.</p>
+
+          <h2 style="margin-top:34px"><span>05</span>Сроки и защита</h2>
+          <p>Заявки храним, пока идёт обсуждение проекта, и до 12 месяцев после последнего контакта. Переписка по действующему договору хранится столько, сколько требует законодательство о бухгалтерском учёте.</p>
+          <p>Доступ к данным ограничен, передача идёт по защищённым каналам (HTTPS), резервные копии не содержат лишней информации.</p>
+        </div>
+      </div>
+
+      <div class="doc__card" style="margin-top:clamp(24px,4vw,48px)">
+        <h2><span>06</span>Ваши права</h2>
+        <p>Вы можете в любой момент попросить показать, исправить или удалить ваши данные, а также отозвать согласие на обработку. Достаточно написать нам — ответим в рабочее время и удалим всё, что не обязаны хранить по закону.</p>
+        <div class="doc__contacts">
+          <a href="mailto:hello@chertezhka.ru">hello@chertezhka.ru</a>
+          <a href="https://t.me/chertezhka_studio">Telegram @chertezhka_studio</a>
+          <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+        </div>
+      </div>
+
+      <a class="doc__back" href="index.html">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        Вернуться на сайт
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="container footer__bottom" style="border-top:0;margin-top:0">
+      <span>© 2026 ЧЕРТЁЖКА</span>
+      <span>Студия веб-разработки</span>
+      <a href="index.html">На главную</a>
+    </div>
+  </footer>
+</body>
+</html>
