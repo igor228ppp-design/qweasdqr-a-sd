@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЧЕРТЁЖКА — студия веб-разработки. Сайты, которые приносят заявки</title>
+  <meta name="description" content="Проектируем, рисуем, верстаем и запускаем сайты под ключ: лендинги, сайты услуг, корпоративные сайты и интернет-магазины. Сначала чертёж и логика, потом пиксели.">
+  <meta name="theme-color" content="#F0ECE3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="ЧЕРТЁЖКА — студия веб-разработки">
+  <meta property="og:description" content="Сайты, которые приносят заявки. Проектирование, дизайн, вёрстка, разработка, SEO.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/minis.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "ЧЕРТЁЖКА",
+    "description": "Студия веб-разработки: проектирование, дизайн, вёрстка, разработка и SEO.",
+    "areaServed": "RU",
+    "telephone": "+7-495-000-00-00",
+    "email": "hello@chertezhka.ru"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.5"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/></svg>
+      <span class="preloader__line"><i></i></span>
+      <span class="preloader__label">ЧЕРТЁЖКА</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Чертёжка — на главную">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8.5"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/></svg>
+        <span class="logo__name">ЧЕРТЁЖКА</span>
+        <span class="logo__tag">студия<br>веб-разработки</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#approach" data-nav>Подход</a>
+        <a href="#services" data-nav>Услуги</a>
+        <a href="#cases" data-nav>Кейсы</a>
+        <a href="#process" data-nav>Процесс</a>
+        <a href="#estimate" data-nav>Смета</a>
+        <a href="#faq" data-nav>Вопросы</a>
+      </nav>
+      <div class="header__actions">
+        <a class="status" href="#contact"><i aria-hidden="true"></i><span>Свободен 1 слот на январь</span></a>
+        <a class="btn btn--ink btn--sm" href="#contact" data-magnet>Обсудить проект <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__nav" aria-label="Мобильная навигация">
+      <a href="#approach"><span>01</span>Подход</a>
+      <a href="#services"><span>02</span>Услуги</a>
+      <a href="#cases"><span>03</span>Кейсы</a>
+      <a href="#process"><span>04</span>Процесс</a>
+      <a href="#estimate"><span>05</span>Смета</a>
+      <a href="#faq"><span>06</span>Вопросы</a>
+      <a href="#contact"><span>07</span>Контакты</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:hello@chertezhka.ru">hello@chertezhka.ru</a>
+      <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__meta">
+          <span><b>ЧЕРТЁЖКА</b> — студия веб-разработки</span>
+          <span>Москва · работаем по всей России</span>
+          <span class="hero__coords">55.75° N · 37.61° E</span>
+        </div>
+
+        <div class="hero__title-wrap">
+          <h1 class="hero__title display">
+            <span class="hl" style="--i:0"><span>ДЕЛАЕМ САЙТЫ,<br class="br-m"> КОТОРЫЕ</span></span>
+            <span class="hl" style="--i:1"><span><em>приносят</em><br class="br-m"> ЗАЯВКИ</span></span>
+          </h1>
+          <div class="hero__note" aria-hidden="true">
+            <svg viewBox="0 0 210 96" fill="none"><path class="note-arrow" d="M196 78C160 34 96 14 22 40"/><path class="note-arrow" d="M22 40l20-9M22 40l8 19"/></svg>
+            <span>не просто красивые</span>
+          </div>
+        </div>
+
+        <div class="hero__lead">
+          <p class="hero__text" data-reveal>Спроектируем, нарисуем, сверстаем и запустим сайт, который работает на продажи. Сначала чертёж и логика, потом пиксели — поэтому результат предсказуем, а не «красиво, но непонятно».</p>
+          <div class="hero__cta" data-reveal style="--d:1">
+            <a class="btn btn--ink btn--lg" href="#contact" data-magnet>Обсудить проект <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#cases">Смотреть кейсы</a>
+          </div>
+          <dl class="hero__stats" data-reveal style="--d:2">
+            <div><dt>проектов за 6 лет</dt><dd><span data-count="58">58</span></dd></div>
+            <div><dt>средняя конверсия в заявку</dt><dd><span data-count="3.4" data-decimals="1">3,4</span>%</dd></div>
+            <div><dt>среднее время загрузки</dt><dd><span data-count="1.2" data-decimals="1">1,2</span> с</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__stage" data-reveal style="--d:1">
+          <div class="stage" data-compare style="--pos:46%">
+            <div class="stage__frame">
+              <div class="stage__bar">
+                <span class="stage__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="stage__url">forma-kresla.ru</span>
+                <span class="stage__tag">ЧЕРТЁЖ ↔ САЙТ</span>
+              </div>
+              <div class="stage__view">
+                <div class="mock mock--final" id="mockFinal">
+                  <div class="mk-nav">
+                    <span class="mk-logo" data-w="ЛОГО">ФОРМА</span>
+                    <span class="mk-links"><span data-w="МЕНЮ">Каталог</span><span>Доставка</span><span>О фабрике</span><span>Отзывы</span></span>
+                    <span class="mk-cart" data-w="КОРЗИНА">Корзина · 2</span>
+                  </div>
+                  <div class="mk-body">
+                    <div class="mk-copy">
+                      <span class="mk-kicker" data-w="KICKER">Новая коллекция 2026</span>
+                      <h3 class="mk-title" data-w="H1 · 84 PX">КРЕСЛА, КОТОРЫЕ ПЕРЕЖИВУТ ВАШ РЕМОНТ</h3>
+                      <p class="mk-sub" data-w="ТЕКСТ · 2 СТРОКИ">Собираем вручную в Подмосковье. 40 тканей, доставка за 3 дня, гарантия 10 лет.</p>
+                      <div class="mk-actions">
+                        <span class="mk-btn mk-btn--primary" data-w="CTA">Выбрать кресло</span>
+                        <span class="mk-btn mk-btn--ghost" data-w="CTA 2">Смотреть каталог</span>
+                      </div>
+                    </div>
+                    <div class="mk-visual" data-w="ФОТО · 4:5">
+                      <img src="img/chair.jpg" alt="Синее кресло на оранжевом фоне" width="1200" height="655">
+                      <span class="mk-badge">−20%</span>
+                    </div>
+                  </div>
+                  <div class="mk-strip">
+                    <span data-w="USP">10 лет гарантии</span><span>40 тканей</span><span>Сборка за 15 минут</span>
+                  </div>
+                </div>
+                <span class="stage__handle" aria-hidden="true"><i class="stage__knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></span>
+                <input class="stage__range" type="range" min="0" max="100" value="46" aria-label="Сравнение: слева чертёж, справа готовый сайт">
+              </div>
+            </div>
+            <div class="stage__caption">
+              <span><b>← ЧЕРТЁЖ</b></span>
+              <span class="stage__hint">Потяните ползунок</span>
+              <span><b>САЙТ →</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#approach"><span>Листайте вниз</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__row">
+        <div class="marquee__track">
+          <span>Проектирование <i>✳</i> Дизайн <i>✳</i> Вёрстка <i>✳</i> Разработка <i>✳</i> Запуск <i>✳</i> SEO <i>✳</i> Поддержка <i>✳</i></span>
+          <span>Проектирование <i>✳</i> Дизайн <i>✳</i> Вёрстка <i>✳</i> Разработка <i>✳</i> Запуск <i>✳</i> SEO <i>✳</i> Поддержка <i>✳</i></span>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--outline">
+        <div class="marquee__track marquee__track--rev">
+          <span>Лендинги <i>✳</i> Сайты услуг <i>✳</i> Корпоративные <i>✳</i> Интернет-магазины <i>✳</i> Редизайн <i>✳</i></span>
+          <span>Лендинги <i>✳</i> Сайты услуг <i>✳</i> Корпоративные <i>✳</i> Интернет-магазины <i>✳</i> Редизайн <i>✳</i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 01 / ПОДХОД ============ -->
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 01/07</span><span>Подход</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <h2 class="approach__statement display">
+          <span class="hl"><span>САЙТ — ЭТО НЕ КАРТИНКА.</span></span>
+          <span class="hl"><span>ЭТО ИНСТРУМЕНТ, КОТОРЫЙ</span></span>
+          <span class="hl"><span>ДОЛЖЕН <em>работать</em></span></span>
+        </h2>
+
+        <div class="principles">
+          <article class="principle" data-reveal style="--d:0">
+            <span class="principle__n">01</span>
+            <h3 class="display">Сначала логика</h3>
+            <p>Структура, тексты и сценарии важнее цвета. Прототип согласуем до того, как откроем Figma.</p>
+          </article>
+          <article class="principle" data-reveal style="--d:1">
+            <span class="principle__n">02</span>
+            <h3 class="display">Без шаблонов</h3>
+            <p>Каждый проект с нуля: своя дизайн-система, своя вёрстка, свой код. Никаких стоковых тем.</p>
+          </article>
+          <article class="principle" data-reveal style="--d:2">
+            <span class="principle__n">03</span>
+            <h3 class="display">Быстро и чисто</h3>
+            <p>Оптимизируем всё, что можно: скорость, вес, адаптив, доступность. Цель — 95+ в Lighthouse.</p>
+          </article>
+          <article class="principle" data-reveal style="--d:3">
+            <span class="principle__n">04</span>
+            <h3 class="display">Остаётся вашим</h3>
+            <p>Открытый репозиторий, все доступы, документация и обучение. Вы не привязаны к нам.</p>
+          </article>
+        </div>
+
+        <div class="gauges" data-reveal>
+          <div class="gauges__text">
+            <span class="kicker">Контроль качества</span>
+            <p>Прогоняем каждый сайт через Lighthouse перед запуском. Ниже 95 баллов не выпускаем.</p>
+          </div>
+          <div class="gauges__row">
+            <div class="gauge" style="--v:98">
+              <div class="gauge__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge__bg" cx="50" cy="50" r="42"/><circle class="gauge__val" cx="50" cy="50" r="42" pathLength="100"/></svg><b data-count="98">98</b></div><span>Скорость</span>
+            </div>
+            <div class="gauge" style="--v:100">
+              <div class="gauge__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge__bg" cx="50" cy="50" r="42"/><circle class="gauge__val" cx="50" cy="50" r="42" pathLength="100"/></svg><b data-count="100">100</b></div><span>Доступность</span>
+            </div>
+            <div class="gauge" style="--v:100">
+              <div class="gauge__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge__bg" cx="50" cy="50" r="42"/><circle class="gauge__val" cx="50" cy="50" r="42" pathLength="100"/></svg><b data-count="100">100</b></div><span>Практики</span>
+            </div>
+            <div class="gauge" style="--v:100">
+              <div class="gauge__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge__bg" cx="50" cy="50" r="42"/><circle class="gauge__val" cx="50" cy="50" r="42" pathLength="100"/></svg><b data-count="100">100</b></div><span>SEO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 / УСЛУГИ ============ -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 02/07</span><span>Услуги</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="sec-head">
+          <h2 class="sec-head__title display">
+            <span class="hl"><span>ЧТО МЫ <em>делаем</em></span></span>
+          </h2>
+          <p class="sec-head__lead" data-reveal>Пять форматов под разные задачи. Внутри каждого — один и тот же подход: прототип, дизайн, чистая разработка и запуск под ключ.</p>
+        </div>
+
+        <div class="svc-list">
+          <!-- 01 -->
+          <div class="svc is-open">
+            <h3 class="svc__heading">
+              <button class="svc__head" type="button" aria-expanded="true" aria-controls="svc-1" id="svc-btn-1">
+                <span class="svc__num">01</span>
+                <span class="svc__title display">Лендинг</span>
+                <span class="svc__desc">Одна страница — одна цель. Превращаем трафик в заявки.</span>
+                <span class="svc__price"><b>от 90 000 ₽</b><i>7–10 дней</i></span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__panel" id="svc-1" role="region" aria-labelledby="svc-btn-1">
+              <div class="svc__panel-inner">
+                <div class="svc__body">
+                  <p class="svc__lead">Собираем страницу под конкретное действие: оставить заявку, записаться, купить. Пишем тексты, продумываем структуру и ставим аналитику, чтобы видеть, откуда приходят деньги.</p>
+                  <ul class="svc__list">
+                    <li>Прототип и тексты</li>
+                    <li>Дизайн под ваш бренд</li>
+                    <li>Адаптивная вёрстка</li>
+                    <li>Формы и аналитика</li>
+                    <li>Базовая SEO-разметка</li>
+                  </ul>
+                  <a class="btn btn--ink" href="#contact" data-order="Лендинг">Заказать лендинг <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="svc__schema">
+                  <svg class="schema" viewBox="0 0 360 240" aria-hidden="true">
+                    <rect x="28" y="14" width="170" height="212"/>
+                    <rect x="42" y="30" width="104" height="12"/>
+                    <rect x="42" y="48" width="142" height="5"/>
+                    <rect x="42" y="58" width="120" height="5"/>
+                    <rect x="42" y="76" width="76" height="22"/>
+                    <rect x="42" y="110" width="142" height="40"/>
+                    <rect x="42" y="160" width="67" height="26"/>
+                    <rect x="117" y="160" width="67" height="26"/>
+                    <rect x="42" y="198" width="142" height="14"/>
+                    <path d="M226 20v196M219 208l7 8 7-8"/>
+                    <path d="M262 34h74l-26 46v66l-22 9v-75z"/>
+                    <text x="262" y="182">ЗАЯВКА</text>
+                    <path d="M262 192h74"/>
+                  </svg>
+                </div>
+                <dl class="svc__meta">
+                  <div><dt>Срок</dt><dd>7–10 дней</dd></div>
+                  <div><dt>Стоимость</dt><dd>от 90 000 ₽</dd></div>
+                  <div><dt>Для кого</dt><dd>Услуги, продукты, мероприятия</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="svc">
+            <h3 class="svc__heading">
+              <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-btn-2">
+                <span class="svc__num">02</span>
+                <span class="svc__title display">Сайт услуг</span>
+                <span class="svc__desc">Для B2B и B2C: структура, SEO-база, формы и CRM.</span>
+                <span class="svc__price"><b>от 180 000 ₽</b><i>3–4 недели</i></span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__panel" id="svc-2" role="region" aria-labelledby="svc-btn-2" inert>
+              <div class="svc__panel-inner">
+                <div class="svc__body">
+                  <p class="svc__lead">Сайт, который объясняет, что вы делаете, почему вам можно верить и как с вами связаться. Собираем семантику, чтобы страницы приводили клиентов из поиска.</p>
+                  <ul class="svc__list">
+                    <li>Семантика и структура</li>
+                    <li>Прототип и дизайн всех страниц</li>
+                    <li>Вёрстка и удобная CMS</li>
+                    <li>Интеграция с CRM</li>
+                    <li>SEO-подготовка</li>
+                  </ul>
+                  <a class="btn btn--ink" href="#contact" data-order="Сайт услуг">Заказать сайт услуг <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="svc__schema">
+                  <svg class="schema" viewBox="0 0 360 240" aria-hidden="true">
+                    <rect x="28" y="14" width="304" height="212"/>
+                    <path d="M28 40h304"/>
+                    <rect x="40" y="24" width="40" height="8"/>
+                    <rect x="248" y="24" width="72" height="8"/>
+                    <rect x="40" y="56" width="150" height="12"/>
+                    <rect x="40" y="74" width="120" height="5"/>
+                    <rect x="40" y="84" width="136" height="5"/>
+                    <rect x="220" y="54" width="100" height="62"/>
+                    <path d="M220 54l100 62M320 54l-100 62"/>
+                    <rect x="40" y="128" width="88" height="44"/>
+                    <rect x="136" y="128" width="88" height="44"/>
+                    <rect x="232" y="128" width="88" height="44"/>
+                    <rect x="40" y="186" width="180" height="26"/>
+                    <rect x="232" y="186" width="88" height="26"/>
+                    <text x="48" y="203">ФОРМА</text>
+                    <text x="240" y="203">CTA</text>
+                  </svg>
+                </div>
+                <dl class="svc__meta">
+                  <div><dt>Срок</dt><dd>3–4 недели</dd></div>
+                  <div><dt>Стоимость</dt><dd>от 180 000 ₽</dd></div>
+                  <div><dt>Для кого</dt><dd>Компании, которые продают услуги</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="svc">
+            <h3 class="svc__heading">
+              <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-btn-3">
+                <span class="svc__num">03</span>
+                <span class="svc__title display">Корпоративный</span>
+                <span class="svc__desc">Представительство компании: разделы, новости, документы.</span>
+                <span class="svc__price"><b>от 300 000 ₽</b><i>5–8 недель</i></span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__panel" id="svc-3" role="region" aria-labelledby="svc-btn-3" inert>
+              <div class="svc__panel-inner">
+                <div class="svc__body">
+                  <p class="svc__lead">Большой сайт для компании, которой важно выглядеть убедительно: для клиентов, партнёров, сотрудников и тендеров. Продумываем структуру и дизайн-систему на годы вперёд.</p>
+                  <ul class="svc__list">
+                    <li>Многостраничная структура</li>
+                    <li>Дизайн-система и гайдлайн</li>
+                    <li>Удобная CMS для редакторов</li>
+                    <li>Личные кабинеты</li>
+                    <li>Мультиязычность по желанию</li>
+                  </ul>
+                  <a class="btn btn--ink" href="#contact" data-order="Корпоративный сайт">Заказать корпоративный сайт <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="svc__schema">
+                  <svg class="schema" viewBox="0 0 360 240" aria-hidden="true">
+                    <rect x="136" y="12" width="88" height="30"/>
+                    <text x="158" y="31">ГЛАВНАЯ</text>
+                    <path d="M180 42v22M52 64h256M52 64v14M148 64v14M212 64v14M308 64v14"/>
+                    <rect x="18" y="78" width="68" height="28"/>
+                    <rect x="114" y="78" width="68" height="28"/>
+                    <rect x="178" y="78" width="68" height="28"/>
+                    <rect x="274" y="78" width="68" height="28"/>
+                    <text x="33" y="96">УСЛУГИ</text>
+                    <text x="122" y="96">ПРОЕКТЫ</text>
+                    <text x="188" y="96">О НАС</text>
+                    <text x="279" y="96">КОНТАКТЫ</text>
+                    <path d="M52 106v14M148 106v14M212 106v14M308 106v14"/>
+                    <rect x="18" y="120" width="68" height="22"/><rect x="18" y="150" width="68" height="22"/><rect x="18" y="180" width="68" height="22"/>
+                    <rect x="114" y="120" width="68" height="22"/><rect x="114" y="150" width="68" height="22"/>
+                    <rect x="178" y="120" width="68" height="22"/><rect x="178" y="150" width="68" height="22"/><rect x="178" y="180" width="68" height="22"/>
+                    <rect x="274" y="120" width="68" height="22"/>
+                    <path d="M52 142v8M52 172v8M148 142v8M212 142v8M212 172v8"/>
+                  </svg>
+                </div>
+                <dl class="svc__meta">
+                  <div><dt>Срок</dt><dd>5–8 недель</dd></div>
+                  <div><dt>Стоимость</dt><dd>от 300 000 ₽</dd></div>
+                  <div><dt>Для кого</dt><dd>Средний и крупный бизнес</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="svc">
+            <h3 class="svc__heading">
+              <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-btn-4">
+                <span class="svc__num">04</span>
+                <span class="svc__title display">Интернет-магазин</span>
+                <span class="svc__desc">Каталог, корзина, оплата, доставка и синхронизация с 1С.</span>
+                <span class="svc__price"><b>от 450 000 ₽</b><i>8–12 недель</i></span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__panel" id="svc-4" role="region" aria-labelledby="svc-btn-4" inert>
+              <div class="svc__panel-inner">
+                <div class="svc__body">
+                  <p class="svc__lead">Магазин, в котором удобно покупать: быстрый каталог с фильтрами, понятная корзина, привычные способы оплаты и доставки. Интегрируем с учётной системой и CRM.</p>
+                  <ul class="svc__list">
+                    <li>Каталог с фильтрами и поиском</li>
+                    <li>Корзина и оформление заказа</li>
+                    <li>Оплата и доставка</li>
+                    <li>Интеграция с 1С и CRM</li>
+                    <li>SEO для категорий и товаров</li>
+                  </ul>
+                  <a class="btn btn--ink" href="#contact" data-order="Интернет-магазин">Заказать интернет-магазин <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="svc__schema">
+                  <svg class="schema" viewBox="0 0 360 240" aria-hidden="true">
+                    <rect x="28" y="14" width="190" height="212"/>
+                    <path d="M28 40h190"/>
+                    <rect x="40" y="24" width="44" height="8"/>
+                    <rect x="164" y="22" width="42" height="12"/>
+                    <rect x="40" y="54" width="50" height="44"/><rect x="98" y="54" width="50" height="44"/><rect x="156" y="54" width="50" height="44"/>
+                    <path d="M40 54l50 44M90 54l-50 44M98 54l50 44M148 54l-50 44M156 54l50 44M206 54l-50 44"/>
+                    <rect x="40" y="106" width="50" height="6"/><rect x="98" y="106" width="50" height="6"/><rect x="156" y="106" width="50" height="6"/>
+                    <rect x="40" y="126" width="50" height="44"/><rect x="98" y="126" width="50" height="44"/><rect x="156" y="126" width="50" height="44"/>
+                    <path d="M40 126l50 44M90 126l-50 44M98 126l50 44M148 126l-50 44M156 126l50 44M206 126l-50 44"/>
+                    <rect x="40" y="178" width="50" height="6"/><rect x="98" y="178" width="50" height="6"/><rect x="156" y="178" width="50" height="6"/>
+                    <rect x="40" y="196" width="166" height="16"/>
+                    <path d="M250 40h14l10 46h56l8-34h-60"/>
+                    <circle cx="278" cy="98" r="5"/><circle cx="304" cy="98" r="5"/>
+                    <text x="250" y="128">КОРЗИНА</text>
+                    <rect x="250" y="142" width="86" height="24"/><text x="271" y="158">ОПЛАТА</text>
+                    <rect x="250" y="176" width="86" height="24"/><text x="257" y="192">ДОСТАВКА</text>
+                    <path d="M293 166v10M293 200v6"/>
+                  </svg>
+                </div>
+                <dl class="svc__meta">
+                  <div><dt>Срок</dt><dd>8–12 недель</dd></div>
+                  <div><dt>Стоимость</dt><dd>от 450 000 ₽</dd></div>
+                  <div><dt>Для кого</dt><dd>Розница, опт, производители</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="svc">
+            <h3 class="svc__heading">
+              <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5" id="svc-btn-5">
+                <span class="svc__num">05</span>
+                <span class="svc__title display">Сайт-визитка</span>
+                <span class="svc__desc">Коротко о главном: кто вы, что делаете, как с вами связаться.</span>
+                <span class="svc__price"><b>от 60 000 ₽</b><i>5–7 дней</i></span>
+                <span class="svc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="svc__panel" id="svc-5" role="region" aria-labelledby="svc-btn-5" inert>
+              <div class="svc__panel-inner">
+                <div class="svc__body">
+                  <p class="svc__lead">Небольшой аккуратный сайт для тех, кому нужно быстро появиться в интернете: несколько страниц, форма связи и аналитика. Без лишнего, но с тем же качеством.</p>
+                  <ul class="svc__list">
+                    <li>3–5 страниц</li>
+                    <li>Дизайн и вёрстка</li>
+                    <li>Форма обратной связи</li>
+                    <li>Мобильная версия</li>
+                    <li>Настройка аналитики</li>
+                  </ul>
+                  <a class="btn btn--ink" href="#contact" data-order="Сайт-визитка">Заказать сайт-визитку <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="svc__schema">
+                  <svg class="schema" viewBox="0 0 360 240" aria-hidden="true">
+                    <rect x="60" y="34" width="240" height="150"/>
+                    <circle cx="96" cy="70" r="16"/>
+                    <path d="M96 54v32M80 70h32"/>
+                    <rect x="124" y="60" width="90" height="10"/>
+                    <rect x="124" y="76" width="60" height="6"/>
+                    <rect x="80" y="110" width="120" height="6"/>
+                    <rect x="80" y="122" width="90" height="6"/>
+                    <rect x="80" y="134" width="100" height="6"/>
+                    <rect x="226" y="130" width="54" height="26"/>
+                    <text x="237" y="147">CTA</text>
+                    <path d="M180 34V18M180 184v16M60 109H44M300 109h16"/>
+                    <text x="112" y="220">ВИЗИТКА · 3–5 СТРАНИЦ</text>
+                  </svg>
+                </div>
+                <dl class="svc__meta">
+                  <div><dt>Срок</dt><dd>5–7 дней</dd></div>
+                  <div><dt>Стоимость</dt><dd>от 60 000 ₽</dd></div>
+                  <div><dt>Для кого</dt><dd>Малый бизнес, специалисты</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 / КЕЙСЫ ============ -->
+    <section class="cases" id="cases">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 03/07</span><span>Кейсы</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="sec-head">
+          <h2 class="sec-head__title display">
+            <span class="hl"><span>ПРОЕКТЫ С <em>цифрами</em></span></span>
+          </h2>
+          <p class="sec-head__lead" data-reveal>Не скриншоты ради скриншотов. У каждого проекта есть задача, решение и результат, который можно посчитать. Нажмите на кейс, чтобы посмотреть разбор.</p>
+        </div>
+
+        <div class="cases__grid">
+          <!-- SEVER -->
+          <article class="case" data-case="sever" tabindex="0" role="button" aria-label="Открыть разбор кейса СЕВЕР" data-cursor="СМОТРЕТЬ">
+            <div class="case__frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span>sever-coffee.ru</span></div>
+              <div class="mini mini--sever">
+                <div class="mini__scroll"><div class="mini__inner">
+                  <div class="sv-nav">
+                    <span class="sv-logo">СЕВЕР</span>
+                    <span class="sv-links"><i>Зерно</i><i>Подписка</i><i>О нас</i><i>Блог</i></span>
+                    <span class="sv-cart">Корзина · 2</span>
+                  </div>
+                  <div class="sv-hero">
+                    <div class="sv-copy">
+                      <span class="sv-kicker">Свежая обжарка · Москва</span>
+                      <h4 class="sv-title">КОФЕ, КОТОРЫЙ ВАРИТСЯ С УТРА</h4>
+                      <p class="sv-sub">Обжариваем каждую неделю и отправляем в день обжарки. Подписка — минус 20%.</p>
+                      <div class="sv-actions"><span class="sv-btn sv-btn--main">Выбрать зерно</span><span class="sv-btn sv-btn--line">Подписка</span></div>
+                    </div>
+                    <div class="sv-visual"><img src="img/coffee.jpg" alt="Кофе в зёрнах и пакет без этикетки" loading="lazy" width="1200" height="655"><span class="sv-price">890 ₽<i>/ 250 г</i></span></div>
+                  </div>
+                  <div class="sv-usp"><span>Обжарка раз в неделю</span><span>Доставка за 2 дня</span><span>100% арабика</span></div>
+                  <div class="sv-hits">
+                    <span class="sv-hits__title">Хиты недели</span>
+                    <div class="sv-cards">
+                      <div class="sv-card"><i class="sv-bag" style="--c:#C8551B"></i><b>Эфиопия</b><span>ягоды, цветы</span><em>890 ₽</em></div>
+                      <div class="sv-card"><i class="sv-bag" style="--c:#2F5D50"></i><b>Колумбия</b><span>шоколад, орех</span><em>790 ₽</em></div>
+                      <div class="sv-card"><i class="sv-bag" style="--c:#D9A441"></i><b>Бразилия</b><span>карамель</span><em>690 ₽</em></div>
+                      <div class="sv-card"><i class="sv-bag" style="--c:#7A2E3A"></i><b>Кения</b><span>чёрная смородина</span><em>990 ₽</em></div>
+                    </div>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+            <div class="case__info">
+              <div>
+                <h3 class="case__title display">СЕВЕР</h3>
+                <p class="case__type">Обжарка кофе · интернет-магазин</p>
+              </div>
+              <ul class="case__tags"><li>E-commerce</li><li>Подписка</li><li>SEO</li></ul>
+            </div>
+            <dl class="case__metrics">
+              <div><dt>заказов за 3 месяца</dt><dd>+186%</dd></div>
+              <div><dt>конверсия в покупку</dt><dd>3,2%</dd></div>
+              <div><dt>загрузка</dt><dd>1,4 с</dd></div>
+            </dl>
+          </article>
+
+          <!-- ФАКТУРА -->
+          <article class="case" data-case="factura" tabindex="0" role="button" aria-label="Открыть разбор кейса ФАКТУРА" data-cursor="СМОТРЕТЬ">
+            <div class="case__frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span>factura-kitchen.ru</span></div>
+              <div class="mini mini--factura">
+                <div class="mini__scroll"><div class="mini__inner">
+                  <div class="fk-nav">
+                    <span class="fk-logo">Фактура</span>
+                    <span class="fk-links"><i>Проекты</i><i>Кухни</i><i>О фабрике</i></span>
+                    <span class="fk-phone">+7 (495) 000-00-00</span>
+                  </div>
+                  <div class="fk-hero">
+                    <h4 class="fk-title">Кухни на заказ<br><em>за 45 дней</em></h4>
+                    <p class="fk-sub">Собственное производство, 200+ оттенков фасадов, гарантия 10 лет.</p>
+                    <div class="fk-actions"><span class="fk-btn">Рассчитать стоимость</span><span class="fk-link">Смотреть проекты →</span></div>
+                  </div>
+                  <div class="fk-visual"><img src="img/kitchen.jpg" alt="Современная кухня с островом" loading="lazy" width="1200" height="670"><span class="fk-caption">Проект «Светлый дуб» · 14 м²</span></div>
+                  <div class="fk-steps">
+                    <div><b>01</b><span>Замер</span><i>Бесплатно, на следующий день</i></div>
+                    <div><b>02</b><span>Проект</span><i>3D-визуализация за 5 дней</i></div>
+                    <div><b>03</b><span>Монтаж</span><i>Сборка за 1 день</i></div>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+            <div class="case__info">
+              <div>
+                <h3 class="case__title display">ФАКТУРА</h3>
+                <p class="case__type">Мебельная фабрика · сайт услуг</p>
+              </div>
+              <ul class="case__tags"><li>Сайт услуг</li><li>Квиз</li><li>CRM</li></ul>
+            </div>
+            <dl class="case__metrics">
+              <div><dt>заявок в месяц</dt><dd>+74%</dd></div>
+              <div><dt>стоимость лида</dt><dd>−38%</dd></div>
+              <div><dt>срок запуска</dt><dd>45 дней</dd></div>
+            </dl>
+          </article>
+
+          <!-- М4 -->
+          <article class="case" data-case="m4" tabindex="0" role="button" aria-label="Открыть разбор кейса М4 ТЕХНОПАРК" data-cursor="СМОТРЕТЬ">
+            <div class="case__frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span>m4-techno.ru</span></div>
+              <div class="mini mini--m4">
+                <div class="mini__scroll"><div class="mini__inner">
+                  <div class="m4-nav">
+                    <span class="m4-logo">М4<b>ТЕХНОПАРК</b></span>
+                    <span class="m4-search">Поиск по 12 400 позициям</span>
+                    <span class="m4-btn">Запросить КП</span>
+                  </div>
+                  <div class="m4-hero">
+                    <h4 class="m4-title">ПРОМЫШЛЕННОЕ ОБОРУДОВАНИЕ С ПОСТАВКОЙ ПО РФ</h4>
+                    <p class="m4-sub">Насосы, компрессоры, шкафы управления. Склад в Подмосковье, отгрузка за 24 часа.</p>
+                  </div>
+                  <div class="m4-table">
+                    <div class="m4-row m4-row--head"><span>Артикул</span><span>Наименование</span><span>Наличие</span><span>Цена</span><span></span></div>
+                    <div class="m4-row"><span>НЦ-45</span><span>Насос центробежный 45 кВт</span><span class="m4-in">В наличии</span><span>184 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                    <div class="m4-row"><span>КВ-75</span><span>Компрессор винтовой 75 кВт</span><span class="m4-in">В наличии</span><span>412 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                    <div class="m4-row"><span>ШУ-3</span><span>Шкаф управления ШУ-3</span><span class="m4-out">Под заказ</span><span>96 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                  </div>
+                  <div class="m4-table m4-table--2">
+                    <div class="m4-row"><span>ТР-12</span><span>Трансформатор сухой 12 кВА</span><span class="m4-in">В наличии</span><span>148 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                    <div class="m4-row"><span>ВР-8</span><span>Вентилятор радиальный ВР-8</span><span class="m4-in">В наличии</span><span>72 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                    <div class="m4-row"><span>ДГ-30</span><span>Дизель-генератор 30 кВт</span><span class="m4-out">Под заказ</span><span>690 000 ₽</span><span class="m4-ask">Запросить</span></div>
+                  </div>
+                  <div class="m4-banner"><span>Нужна помощь с подбором?</span><b>Инженер перезвонит за 15 минут</b><i>Оставить заявку</i></div>
+                </div></div>
+              </div>
+            </div>
+            <div class="case__info">
+              <div>
+                <h3 class="case__title display">М4 ТЕХНОПАРК</h3>
+                <p class="case__type">Промышленное оборудование · B2B-каталог</p>
+              </div>
+              <ul class="case__tags"><li>B2B</li><li>Каталог</li><li>1С</li></ul>
+            </div>
+            <dl class="case__metrics">
+              <div><dt>позиций в каталоге</dt><dd>12 400</dd></div>
+              <div><dt>заявок в месяц из SEO</dt><dd>430</dd></div>
+              <div><dt>в ТОП-3 по запросам</dt><dd>180</dd></div>
+            </dl>
+          </article>
+
+          <!-- ПОТОК -->
+          <article class="case" data-case="potok" tabindex="0" role="button" aria-label="Открыть разбор кейса ПОТОК" data-cursor="СМОТРЕТЬ">
+            <div class="case__frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span>potok.fin</span></div>
+              <div class="mini mini--potok">
+                <div class="mini__scroll"><div class="mini__inner">
+                  <div class="pt-nav">
+                    <span class="pt-logo">ПОТОК</span>
+                    <span class="pt-links"><i>Счета</i><i>Выплаты</i><i>Тарифы</i></span>
+                    <span class="pt-login">Войти</span>
+                  </div>
+                  <div class="pt-hero">
+                    <div class="pt-copy">
+                      <h4 class="pt-title">СЧЕТА, ВЫПЛАТЫ И НАЛОГИ — В ОДНОМ ОКНЕ</h4>
+                      <p class="pt-sub">Сервис для бизнеса: расчётный счёт, зарплаты и отчётность без походов в банк.</p>
+                      <div class="pt-actions"><span class="pt-btn">Открыть счёт за 10 минут</span></div>
+                      <span class="pt-note">Бесплатно первые 3 месяца</span>
+                    </div>
+                    <div class="pt-app">
+                      <div class="pt-app__top"><span>Расчётный счёт</span><b>2 480 500 ₽</b></div>
+                      <div class="pt-app__row"><i style="--c:#fff"></i><span>ООО «Ромашка»</span><em>−48 200 ₽</em></div>
+                      <div class="pt-app__row"><i style="--c:#9BE564"></i><span>Поступление</span><em>+120 000 ₽</em></div>
+                      <div class="pt-app__row"><i style="--c:#fff"></i><span>Налоги</span><em>−16 400 ₽</em></div>
+                      <div class="pt-app__btn">Перевести</div>
+                    </div>
+                  </div>
+                  <div class="pt-logos"><span>12 000+ компаний</span><i>Ромашка</i><i>ТехноПром</i><i>Склады М</i><i>АгроСеть</i></div>
+                  <div class="pt-features">
+                    <div><b>01</b><span>Счета</span><i>Открытие за 10 минут</i></div>
+                    <div><b>02</b><span>Выплаты</span><i>Зарплата и подрядчики</i></div>
+                    <div><b>03</b><span>Налоги</span><i>Отчётность в один клик</i></div>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+            <div class="case__info">
+              <div>
+                <h3 class="case__title display">ПОТОК</h3>
+                <p class="case__type">Финтех-сервис · лендинг продукта</p>
+              </div>
+              <ul class="case__tags"><li>Лендинг</li><li>Анимации</li><li>A/B-тесты</li></ul>
+            </div>
+            <dl class="case__metrics">
+              <div><dt>конверсия в регистрацию</dt><dd>×2,3</dd></div>
+              <div><dt>отказов на первом экране</dt><dd>−41%</dd></div>
+              <div><dt>запуск</dt><dd>14 дней</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 / ПРОЦЕСС ============ -->
+    <section class="process" id="process">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 04/07</span><span>Процесс</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="process__grid">
+          <aside class="process__aside">
+            <div class="process__sticky">
+              <h2 class="sec-head__title display">
+                <span class="hl"><span>КАК МЫ <em>строим</em></span></span>
+                <span class="hl"><span>САЙТ</span></span>
+              </h2>
+              <p data-reveal>Шесть этапов, на каждом — понятный результат, который можно посмотреть и потрогать. Никаких «мы работаем, ждите».</p>
+              <div class="process__now" aria-hidden="true">
+                <b id="procNum">01</b>
+                <span id="procName">Исследование</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="steps-wrap"><i class="steps__fill" aria-hidden="true"></i>
+          <ol class="steps" id="steps">
+            <li class="step" data-step="01" data-name="Исследование">
+              <div class="step__head"><span class="step__n">01</span><h3 class="step__title display">Исследование</h3><span class="step__time">3–5 дней</span></div>
+              <p class="step__text">Разбираем бизнес, спрос и конкурентов. Собираем семантику и структуру — чтобы сайт отвечал на реальные запросы клиентов, а не на наши представления о прекрасном.</p>
+              <ul class="step__art"><li>Карта сайта</li><li>Семантическое ядро</li><li>ТЗ</li></ul>
+            </li>
+            <li class="step" data-step="02" data-name="Прототип">
+              <div class="step__head"><span class="step__n">02</span><h3 class="step__title display">Прототип</h3><span class="step__time">5–7 дней</span></div>
+              <p class="step__text">Продумываем логику, сценарии и тексты. Вы получаете кликабельный прототип и понимаете, как всё будет работать, ещё до того, как появится дизайн.</p>
+              <ul class="step__art"><li>Кликабельный прототип</li><li>Тексты</li><li>Сценарии</li></ul>
+            </li>
+            <li class="step" data-step="03" data-name="Дизайн">
+              <div class="step__head"><span class="step__n">03</span><h3 class="step__title display">Дизайн</h3><span class="step__time">7–14 дней</span></div>
+              <p class="step__text">Создаём дизайн-систему и макеты всех страниц: от главной до мобильной версии и состояний каждой кнопки. Показываем не слайдами, а живыми экранами.</p>
+              <ul class="step__art"><li>Макеты в Figma</li><li>Гайдлайн</li><li>Адаптив</li></ul>
+            </li>
+            <li class="step" data-step="04" data-name="Разработка">
+              <div class="step__head"><span class="step__n">04</span><h3 class="step__title display">Разработка</h3><span class="step__time">10–20 дней</span></div>
+              <p class="step__text">Верстаем, программируем, подключаем CRM, оплату и аналитику. Каждую неделю показываем прогресс на тестовом стенде — вы видите, как сайт растёт.</p>
+              <ul class="step__art"><li>Репозиторий</li><li>Тестовый стенд</li><li>Интеграции</li></ul>
+            </li>
+            <li class="step" data-step="05" data-name="Запуск">
+              <div class="step__head"><span class="step__n">05</span><h3 class="step__title display">Запуск</h3><span class="step__time">2–3 дня</span></div>
+              <p class="step__text">Тестируем на всех устройствах, ускоряем, настраиваем SEO, редиректы и аналитику. Переносим на боевой домен и обучаем вашу команду.</p>
+              <ul class="step__art"><li>Чек-лист из 120 пунктов</li><li>Доступы</li><li>Обучение</li></ul>
+            </li>
+            <li class="step" data-step="06" data-name="Поддержка">
+              <div class="step__head"><span class="step__n">06</span><h3 class="step__title display">Поддержка</h3><span class="step__time">постоянно</span></div>
+              <p class="step__text">Обновляем контент, следим за скоростью и безопасностью, запускаем рекламу и развиваем сайт дальше. Раз в месяц — отчёт с цифрами.</p>
+              <ul class="step__art"><li>Отчёт раз в месяц</li><li>Бэкапы</li><li>Развитие</li></ul>
+            </li>
+          </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 / СМЕТА ============ -->
+    <section class="estimate" id="estimate">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 05/07</span><span>Смета</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="sec-head">
+          <h2 class="sec-head__title display">
+            <span class="hl"><span>ПОСЧИТАЙТЕ <em>стоимость</em></span></span>
+          </h2>
+          <p class="sec-head__lead" data-reveal>Выберите тип проекта, объём и дополнительные задачи — смета соберётся на глазах. Это ориентир: точную цену зафиксируем в договоре после обсуждения.</p>
+        </div>
+
+        <div class="estimate__grid">
+          <form class="calc" id="calc" novalidate>
+            <fieldset class="calc__group">
+              <legend class="calc__legend"><span>01</span>Тип проекта</legend>
+              <div class="calc__types">
+                <label class="calc__type"><input type="radio" name="type" value="landing" checked><span><b>Лендинг</b><i>от 90 000 ₽</i></span></label>
+                <label class="calc__type"><input type="radio" name="type" value="service"><span><b>Сайт услуг</b><i>от 180 000 ₽</i></span></label>
+                <label class="calc__type"><input type="radio" name="type" value="corp"><span><b>Корпоративный</b><i>от 300 000 ₽</i></span></label>
+                <label class="calc__type"><input type="radio" name="type" value="shop"><span><b>Интернет-магазин</b><i>от 450 000 ₽</i></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc__group">
+              <legend class="calc__legend"><span>02</span><span id="calcCountLabel">Количество блоков</span></legend>
+              <div class="calc__range">
+                <input type="range" id="calcCount" min="1" max="12" value="5">
+                <output id="calcCountOut" for="calcCount">5</output>
+              </div>
+              <p class="calc__hint" id="calcHint">В базовую стоимость входит до 5 блоков.</p>
+            </fieldset>
+
+            <fieldset class="calc__group">
+              <legend class="calc__legend"><span>03</span>Дополнительно</legend>
+              <div class="calc__opts">
+                <label class="calc__opt"><input type="checkbox" name="opt" value="copy"><span>Копирайтинг<i>+25 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="seo"><span>SEO-база<i>+40 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="crm"><span>Интеграция с CRM<i>+30 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="pay"><span>Онлайн-оплата<i>+25 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="cabinet"><span>Личный кабинет<i>+90 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="motion"><span>Анимации и интерактив<i>+35 000 ₽</i></span></label>
+                <label class="calc__opt"><input type="checkbox" name="opt" value="photo"><span>Фотосъёмка<i>+45 000 ₽</i></span></label>
+                <label class="calc__opt calc__opt--rush"><input type="checkbox" id="calcRush"><span>Нужно срочно<i>+30%</i></span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="sheet" id="sheet" aria-live="polite">
+            <div class="sheet__head"><span>Смета</span><span id="sheetNo">№ 26/12</span></div>
+            <div class="sheet__title" id="sheetTitle">Лендинг</div>
+            <ul class="sheet__lines" id="sheetLines"></ul>
+            <div class="sheet__total"><span>Итого</span><b id="sheetTotal">90 000 ₽</b></div>
+            <div class="sheet__term"><span>Срок</span><b id="sheetTerm">~2 недели</b></div>
+            <div class="stamp" aria-hidden="true">Ориентир</div>
+            <button class="btn btn--ink btn--full" type="button" id="sheetSend">Отправить смету в заявку <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+            <p class="sheet__note">Расчёт ориентировочный. Точную стоимость зафиксируем в договоре.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 / ВОПРОСЫ ============ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 06/07</span><span>Вопросы</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="faq__grid">
+          <div class="faq__aside">
+            <h2 class="sec-head__title display">
+              <span class="hl"><span>ЧАСТЫЕ <em>вопросы</em></span></span>
+            </h2>
+            <p data-reveal>Собрали то, что обычно спрашивают перед стартом. Если вашего вопроса нет — напишите, ответим без «нужно приехать в офис».</p>
+            <a class="btn btn--ghost" href="#contact">Задать свой вопрос <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+
+          <div class="faq__list">
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="true" aria-controls="qa-1" id="qa-b1"><span>Сколько стоит сайт?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-1" role="region" aria-labelledby="qa-b1"><div><p>Лендинг — от 90 000 ₽, сайт услуг — от 180 000 ₽, интернет-магазин — от 450 000 ₽. Точная цена появляется после короткого созвона и составления ТЗ. Смета фиксируется в договоре и не растёт в процессе работы.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-2" id="qa-b2"><span>На чём вы делаете сайты?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-2" role="region" aria-labelledby="qa-b2" inert><div><p>Подбираем под задачу: Next.js или Astro для быстрых маркетинговых сайтов, React и Vue для сложных интерфейсов, WordPress или Bitrix, если важна привычная админка. Не тащим тяжёлые конструкторы туда, где нужна скорость.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-3" id="qa-b3"><span>А если нет текстов и фотографий?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-3" role="region" aria-labelledby="qa-b3" inert><div><p>Пишем тексты сами: интервью с вами, анализ конкурентов, семантика. Фотографии снимаем или подбираем на стоках. Вы не получите «рыбу» из lorem ipsum — только осмысленный контент.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-4" id="qa-b4"><span>Как я буду следить за работой?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-4" role="region" aria-labelledby="qa-b4" inert><div><p>Каждую неделю — демонстрация на тестовом стенде и короткий отчёт. Прототип и дизайн согласуем по этапам, правки вносим до перехода к следующему шагу. В любой момент видно, на каком этапе проект.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-5" id="qa-b5"><span>Что будет после запуска?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-b5" inert><div><p>Сайт остаётся вашим: все доступы, репозиторий и документация. Можем взять на поддержку — обновления, контент, реклама, SEO. А можете развивать его своей командой: мы обучим и поможем на старте.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-6" id="qa-b6"><span>Работаете с другими городами?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-6" role="region" aria-labelledby="qa-b6" inert><div><p>Да. Созвоны, общий чат и доступ к стенду — этого хватает для работы с клиентами из любого города России. Личные встречи нужны далеко не всегда.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-7" id="qa-b7"><span>Как устроена оплата?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-7" role="region" aria-labelledby="qa-b7" inert><div><p>Договор, 50% предоплата и 50% после приёмки. Для больших проектов — помесячные этапы с отдельными актами. Работаем как с юрлицами, так и с ИП.</p></div></div>
+            </div>
+            <div class="qa">
+              <h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-8" id="qa-b8"><span>Можно сначала лендинг, а потом большой сайт?</span><i aria-hidden="true"></i></button></h3>
+              <div class="qa__a" id="qa-8" role="region" aria-labelledby="qa-b8" inert><div><p>Да, так часто и делаем. Сначала лендинг — проверить спрос и связку, потом на той же дизайн-системе развиваем полноценный сайт. Ничего не придётся переделывать с нуля.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 / КОНТАКТЫ ============ -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="sheet-bar"><span>Лист 07/07</span><span>Контакты</span><span>М 1:1</span><span>Чертёжка ©</span></div>
+
+        <div class="contact__grid">
+          <div class="contact__info">
+            <h2 class="contact__title display">
+              <span class="hl"><span>ОБСУДИМ</span></span>
+              <span class="hl"><span><em>проект</em>?</span></span>
+            </h2>
+            <p class="contact__lead" data-reveal>Расскажите, что нужно сделать. Ответим в течение 30 минут в рабочее время, зададим несколько вопросов и пришлём ориентир по срокам и бюджету.</p>
+            <ul class="contact__links" data-reveal>
+              <li><span>Telegram</span><a href="https://t.me/chertezhka_studio">@chertezhka_studio</a></li>
+              <li><span>Почта</span><a href="mailto:hello@chertezhka.ru">hello@chertezhka.ru</a></li>
+              <li><span>Телефон</span><a href="tel:+79990000000">+7 (999) 000-00-00</a></li>
+            </ul>
+            <p class="contact__hours" data-reveal>Пн–Пт, 10:00–19:00 · Москва</p>
+          </div>
+
+          <div class="contact__form" data-reveal>
+            <form class="form" id="form" novalidate>
+              <div class="form__head"><span>Заявка</span><span>Лист 07</span></div>
+              <div class="form__row">
+                <label class="field"><span>Как вас зовут</span><input type="text" name="name" required autocomplete="name" placeholder="Иван"></label>
+                <label class="field"><span>Телефон или Telegram</span><input type="text" name="contact" required placeholder="+7 999 000-00-00 или @nickname"></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>Что нужно сделать</span>
+                  <select name="type">
+                    <option value="Лендинг">Лендинг</option>
+                    <option value="Сайт услуг">Сайт услуг</option>
+                    <option value="Корпоративный сайт">Корпоративный сайт</option>
+                    <option value="Интернет-магазин">Интернет-магазин</option>
+                    <option value="Сайт-визитка">Сайт-визитка</option>
+                    <option value="Редизайн / поддержка">Редизайн / поддержка</option>
+                    <option value="Пока не знаю">Пока не знаю</option>
+                  </select>
+                </label>
+                <label class="field"><span>Бюджет</span>
+                  <select name="budget">
+                    <option value="До 150 000 ₽">До 150 000 ₽</option>
+                    <option value="150 000 – 300 000 ₽" selected>150 000 – 300 000 ₽</option>
+                    <option value="300 000 – 600 000 ₽">300 000 – 600 000 ₽</option>
+                    <option value="От 600 000 ₽">От 600 000 ₽</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field"><span>О проекте</span><textarea name="message" rows="4" placeholder="Коротко: что за бизнес, какая задача, к какому сроку"></textarea></label>
+              <label class="check"><input type="checkbox" name="agree" required checked><span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a></span></label>
+              <button class="btn btn--ink btn--lg btn--full" type="submit">Отправить заявку <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+              <p class="form__note">Отвечаем в течение 30 минут в рабочее время.</p>
+            </form>
+            <div class="form__success" id="formSuccess" hidden>
+              <span class="form__ok" aria-hidden="true">✓</span>
+              <h3 class="display">Заявка принята</h3>
+              <p id="formSummary"></p>
+              <p>Мы свяжемся с вами в ближайшее время. Если удобнее в Telegram — нажмите кнопку ниже и отправьте заявку напрямую.</p>
+              <a class="btn btn--ink" id="formTg" href="https://t.me/chertezhka_studio" target="_blank" rel="noopener">Отправить в Telegram <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+              <button class="btn btn--ghost" type="button" id="formAgain">Отправить ещё одну</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__cta display">СДЕЛАЕМ САЙТ, КОТОРЫЙ <em>приносит</em> ЗАЯВКИ?</p>
+        <a class="btn btn--red btn--lg" href="#contact" data-magnet>Обсудить проект <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <span class="footer__label">Навигация</span>
+          <ul><li><a href="#approach">Подход</a></li><li><a href="#services">Услуги</a></li><li><a href="#cases">Кейсы</a></li><li><a href="#process">Процесс</a></li><li><a href="#estimate">Смета</a></li><li><a href="#faq">Вопросы</a></li></ul>
+        </div>
+        <div>
+          <span class="footer__label">Контакты</span>
+          <ul><li><a href="mailto:hello@chertezhka.ru">hello@chertezhka.ru</a></li><li><a href="tel:+79990000000">+7 (999) 000-00-00</a></li><li><a href="https://t.me/chertezhka_studio">Telegram @chertezhka_studio</a></li></ul>
+        </div>
+        <div>
+          <span class="footer__label">Документы</span>
+          <ul><li><a href="privacy.html">Политика конфиденциальности</a></li><li><a href="#estimate">Пример сметы</a></li></ul>
+        </div>
+        <div class="footer__about">
+          <span class="footer__label">О студии</span>
+          <p>Проектируем, рисуем, верстаем и запускаем сайты, которые работают на продажи. Сначала чертёж, потом пиксели.</p>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">
+        <svg viewBox="0 0 1000 210" preserveAspectRatio="xMidYMid meet"><text x="0" y="196" textLength="1000" lengthAdjust="spacingAndGlyphs">ЧЕРТЁЖКА</text></svg>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 ЧЕРТЁЖКА</span>
+        <span>Студия веб-разработки</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="progress" aria-hidden="true">
+    <div class="progress__track"><i class="progress__fill"></i></div>
+    <span class="progress__num" id="progressNum">00</span>
+  </div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-close><i></i><i></i></button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
