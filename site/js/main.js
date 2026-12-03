@@ -156,9 +156,14 @@
     view.insertBefore(wire, handle);
 
     function setPos(v) { stage.style.setProperty('--pos', v + '%'); }
+    // На узких экранах макет не сжимаем целиком (текст становится нечитаемым),
+    // а показываем правую часть с фото и кадрируем по ширине экрана.
     function fit() {
       var w = view.clientWidth;
-      stage.style.setProperty('--s', (w / (w < 560 ? 760 : 1440)).toFixed(4));
+      var nw = w < 560 ? 980 : 1440;
+      var s = w / nw;
+      stage.style.setProperty('--s', s.toFixed(4));
+      stage.style.setProperty('--tx', (-(1440 - nw) * s).toFixed(2) + 'px');
     }
     fit();
     window.addEventListener('resize', fit);

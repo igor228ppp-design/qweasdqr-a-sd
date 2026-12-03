@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* ---------- макет в первом экране ---------- */
-.mock{position:absolute;top:0;left:0;width:1440px;height:810px;transform:scale(var(--s,.5));transform-origin:0 0}
+.mock{position:absolute;top:0;left:0;width:1440px;height:810px;transform:translateX(var(--tx,0px)) scale(var(--s,.5));transform-origin:0 0}
 .mock--final{background:#F7F3EA;color:#111}
 .mk-nav{height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;border-bottom:1.5px solid rgba(17,17,17,.15)}
 .mk-logo{font-family:var(--font-display);font-weight:900;font-size:38px;letter-spacing:.02em;line-height:1}
@@ -43,6 +43,9 @@
 .mock--wire [data-w]{position:relative}
 .mock--wire .mk-visual[data-w]::before{top:0;margin-top:0}
 .mock--wire [data-w]::before{content:attr(data-w);position:absolute;z-index:3;left:0;top:100%;margin-top:3px;font-family:var(--font-mono);font-size:19px;font-weight:500;letter-spacing:.06em;line-height:1;color:var(--blue);background-color:#fff !important;padding:5px 8px;white-space:nowrap}
+
+/* на узких экранах подписи чертежа мелкие — прячем */
+@media (max-width:767px){.mock--wire [data-w]::before{display:none}}
 
 /* ---------- общие стили мини-сайтов ---------- */
 .mini{position:relative;overflow:hidden;aspect-ratio:1200/700;background:#111}
