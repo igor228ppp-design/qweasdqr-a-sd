@@ -211,7 +211,8 @@
     function fit() {
       minis.forEach(function (m) {
         var w = m.clientWidth;
-        m.style.setProperty('--s', (w / (w < 520 ? 760 : 1200)).toFixed(4));
+        // на телефоне показываем макет целиком, без обрезки правой части
+        m.style.setProperty('--s', (w / 1200).toFixed(4));
       });
     }
     fit();
