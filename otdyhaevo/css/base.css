@@ -1,0 +1,103 @@
+/* =========================================================
+   ЧЕРТЁЖКА — base: токены, сброс, типографика, кнопки, шапка
+   ========================================================= */
+
+@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url('../fonts/onest-cyrillic-wght-normal.woff2') format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url('../fonts/onest-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Playfair';font-style:normal;font-display:swap;font-weight:400 900;src:url('../fonts/playfair-display-cyrillic-wght-normal.woff2') format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Playfair';font-style:normal;font-display:swap;font-weight:400 900;src:url('../fonts/playfair-display-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Playfair';font-style:italic;font-display:swap;font-weight:400 900;src:url('../fonts/playfair-display-cyrillic-wght-italic.woff2') format('woff2-variations');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Playfair';font-style:italic;font-display:swap;font-weight:400 900;src:url('../fonts/playfair-display-latin-wght-italic.woff2') format('woff2-variations')}
+
+:root{
+  --coal:#12100D;
+  --coal-2:#1B1813;
+  --coal-3:#25211A;
+  --cream:#FAF5EA;
+  --cream-2:#F2EADA;
+  --cream-3:#FFFDF8;
+  --sand:#CFBA96;
+  --sand-2:#B79F76;
+  --honey:#B07A3E;
+  --pine:#2C4A3B;
+  --pine-2:#20372C;
+  --line:rgba(18,16,13,.14);
+  --line-2:rgba(250,245,234,.16);
+  --muted:#6E6558;
+  --font-sans:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-serif:'Playfair',Georgia,serif;
+  --gutter:clamp(16px,4vw,40px);
+  --container:1440px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --header-h:74px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{margin:0;background:var(--cream);color:var(--coal);font-family:var(--font-sans);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block}
+::selection{background:var(--sand);color:var(--coal)}
+
+.container{width:100%;max-width:calc(var(--container) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+
+h1,h2{font-family:var(--font-serif);font-weight:500;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,66px)}
+h3{font-weight:600;line-height:1.15;font-size:clamp(20px,1.6vw,24px)}
+em,.italic{font-family:var(--font-serif);font-style:italic;font-weight:400}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.eyebrow::before{content:'';width:26px;height:1px;background:currentColor;opacity:.6}
+.sec{padding:clamp(64px,7vw,112px) 0}
+.sec--dark{background:var(--coal);color:var(--cream)}
+.sec--dark .eyebrow{color:rgba(250,245,234,.6)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:100px;font-size:15px;font-weight:500;letter-spacing:.01em;white-space:nowrap;transition:transform .35s var(--ease-out),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn--dark{background:var(--coal);color:var(--cream)}
+.btn--dark:hover{background:var(--pine)}
+.btn--light{background:var(--cream);color:var(--coal)}
+.btn--line{border:1px solid var(--line);color:var(--coal)}
+.btn--line:hover{border-color:var(--coal)}
+.btn--line-light{border:1px solid rgba(250,245,234,.4);color:var(--cream)}
+.btn--line-light:hover{border-color:var(--cream)}
+.btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* шапка */
+.header{position:fixed;top:0;left:0;right:0;z-index:90;height:var(--header-h);display:flex;align-items:center;color:var(--cream);transition:background .4s,color .4s,box-shadow .4s}
+.header::after{content:'';position:absolute;inset:auto 0 0;height:1px;background:rgba(250,245,234,.18);transition:opacity .4s}
+.header.is-solid{background:rgba(250,245,234,.94);color:var(--coal);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(18,16,13,.08)}
+.header.is-solid::after{opacity:0}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.02em;font-size:17px}
+.logo__mark{width:30px;height:30px;flex:none;stroke:currentColor;fill:none;stroke-width:1.4}
+.logo__sub{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;opacity:.62}
+.nav{display:flex;gap:26px;font-size:14.5px}
+.nav a{position:relative;opacity:.82;transition:opacity .25s}
+.nav a:hover{opacity:1}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+.nav a:hover::after{transform:none}
+.header__side{display:flex;align-items:center;gap:14px}
+.header__phone{font-weight:500;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.header .btn{height:44px;padding:0 20px;font-size:14px}
+.burger{display:none;width:46px;height:46px;position:relative;flex:none}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger i:first-child{top:19px}
+.burger i:last-child{top:27px}
+.burger.is-open i:first-child{top:23px;transform:rotate(45deg)}
+.burger.is-open i:last-child{top:23px;transform:rotate(-45deg)}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .burger{display:block}
+}
+@media (max-width:620px){
+  .header__phone{display:none}
+  .header__side .btn{display:none}
+}
