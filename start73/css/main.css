@@ -97,6 +97,7 @@
 .fact{background:var(--ink-2);border-radius:12px;padding:20px}
 .fact span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,245,242,.5);margin-bottom:8px}
 .fact b{display:block;font-size:15.5px;line-height:1.35;font-weight:600;color:var(--paper)}
+.fact em{display:block;margin-top:9px;font-size:12px;font-style:normal;line-height:1.45;color:rgba(244,245,242,.55)}
 @media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- адреса ---------- */
